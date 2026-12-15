@@ -11,6 +11,7 @@ import { searchSignature } from './solana'
 import { BUY_COUNTS, ID_RE, SIG_RE, POOL_RE } from '../shared/types'
 import { identifier } from '../shared/lookup'
 import { brief } from '../shared/analysis'
+import { serveVideo } from './video'
 
 interface Env extends Config {
   ASSETS: Fetcher
@@ -338,6 +339,15 @@ const head = (res: Response) => {
 export default {
   async fetch(req: Request, env: Env) {
     const url = new URL(req.url)
+    // Keep browser-owned watches on the same origin when a link starts with www.
+    if (url.hostname === 'www.layover.watch') {
+      url.hostname = 'layover.watch'
+      url.protocol = 'https:'
+      return Response.redirect(url, 308)
+    }
+    if (url.pathname === '/layover-tour.mp4' || url.pathname === '/layover-demo.mp4') {
+      return head(await serveVideo(req, env.ASSETS))
+    }
     const desk = env.DESK.getByName('layover-v1')
     if (url.pathname.startsWith('/api/')) return head(await desk.fetch(req))
     const id = url.pathname.split('/')[2]

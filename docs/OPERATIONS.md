@@ -14,10 +14,14 @@ Quick checks use a per-pool cache for 25 seconds. A manual refresh is tied to th
 
 When configuring a dedicated Solana provider, enable finalized parsed transactions, address history and [batched account reads](https://solana.com/docs/rpc/http/getmultipleaccounts). The Worker checks the returned slot, owner, mint and decimals. A recheck can succeed during a market feed outage. In that case the latest pool price is left blank.
 
+## Production domains
+
+Both `layover.watch` and `www.layover.watch` are custom domains on the `layover-solana` Worker. Page visits to `www` redirect to the apex with the path and query intact. The original Workers URL stays available for older QR codes. The Worker uses the existing Desk binding on each host. Private follows use a host-specific browser cookie.
+
 ## Deploy a separate Worker
 
 1. Install dependencies, run `npm run check`, and sign in with `npx wrangler login` if needed.
-2. Inspect [wrangler.jsonc](../wrangler.jsonc). Choose a unique Worker name in your own Cloudflare account. The first deploy creates its SQLite Durable Object.
+2. In [wrangler.jsonc](../wrangler.jsonc), choose a unique Worker name and remove the production `routes` or replace them with your own domains. If using your own domain, update the preview image URL in [web/index.html](../web/index.html) and the `www` redirect in [the Worker](../src/server/worker.ts). The first deploy creates its SQLite Durable Object.
 3. Run `npm run deploy`. Use the URL printed by Wrangler as the public origin.
 4. For Pro history, run `npx wrangler secret put COINGECKO_API_KEY`. For a dedicated RPC, run `npx wrangler secret put SOLANA_RPC_URL`. Enter secrets at the prompt. Local secret files are never client settings.
 5. Open the deployed application and test a replay first. Then try a newly selected trade. A Worker and its object may briefly serve different versions during a [code rollout](https://developers.cloudflare.com/durable-objects/deployments/durable-objects-code-updates/).

@@ -24,11 +24,35 @@ test('shared replay opens at the advertised checkpoint with its own preview', as
   )
   const image = await page.locator('meta[property="og:image"]').getAttribute('content')
   const url = new URL(image!)
-  expect(url.protocol).toBe('https:')
+  expect(url.origin).toBe('https://layover.watch')
   const preview = await page.request.get(url.pathname)
   expect(preview.headers()['content-type']).toContain('image/png')
   const { width, height } = PNG.sync.read(await preview.body())
   expect([width, height]).toEqual([1600, 900])
+})
+test('both videos support the Safari probe, skips, suffixes, and invalid seeks', async ({ request }) => {
+  for (const name of ['layover-demo.mp4', 'layover-tour.mp4']) {
+    const video = await readFile(new URL('../web/public/' + name, import.meta.url))
+    const size = video.length
+    const fetchRange = (range: string) =>
+      request.get('/' + name, { headers: { Range: 'bytes=' + range } })
+    for (const [range, start, end] of [
+      ['0-1', 0, 1],
+      ['65525-65560', 65525, 65560],
+      ['-16', size - 16, size - 1],
+      [size - 19 + '-', size - 19, size - 1],
+    ] as const) {
+      const part = await fetchRange(range)
+      expect(part.status()).toBe(206)
+      expect(part.headers()['accept-ranges']).toBe('bytes')
+      expect(part.headers()['content-length']).toBe(String(end - start + 1))
+      expect(part.headers()['content-range']).toBe(`bytes ${start}-${end}/${size}`)
+      expect(await part.body()).toEqual(video.subarray(start, end + 1))
+    }
+    const pastEnd = await fetchRange(size + '-')
+    expect(pastEnd.status()).toBe(416)
+    expect(pastEnd.headers()['content-range']).toBe('bytes */' + size)
+  }
 })
 test('timeline, threshold, exclusion, path exploration, and direct receipt link', async ({ page }) => {
   const errors: string[] = []

@@ -32,7 +32,7 @@ Private source labels group the user’s saved results in Following. We show eac
 
 ## Work through a full replay
 
-The [santa replay](https://layover-solana.cagindonmez.workers.dev/r/santa?t=900&min=0) starts at the end of [slot 481820896](https://solscan.io/block/481820896), December 15, 2026 at 13:17:38 UTC. The selected [transaction](https://solscan.io/tx/DExhLU5C4YzxZrVzBBXfYRRryFFuxoDnCM9p7tzk6wWzjDJ4VpbRy3CnhBxs9bBeHE7zYwBnVeTtcb7yQ568Ght) is a routed buy in [this PumpSwap pool](https://www.geckoterminal.com/solana/pools/5fpCgbkRsH8n6kn8TpzqKZ9vqMrD7Axkcoz9MTkUwW5U). The [full receipt](../recordings/santa.json) includes its signatures, checkpoint prices and account steps.
+The [santa replay](https://layover.watch/r/santa?t=900&min=0) starts at the end of [slot 481820896](https://solscan.io/block/481820896), December 15, 2026 at 13:17:38 UTC. The selected [transaction](https://solscan.io/tx/DExhLU5C4YzxZrVzBBXfYRRryFFuxoDnCM9p7tzk6wWzjDJ4VpbRy3CnhBxs9bBeHE7zYwBnVeTtcb7yQ568Ght) is a routed buy in [this PumpSwap pool](https://www.geckoterminal.com/solana/pools/5fpCgbkRsH8n6kn8TpzqKZ9vqMrD7Axkcoz9MTkUwW5U). The [full receipt](../recordings/santa.json) includes its signatures, checkpoint prices and account steps.
 
 | Checkpoint | Qualifying originals | Qualifying later accounts | Pool price vs alert | Original group’s net additions vs alert | Excluding largest buyer |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -46,7 +46,7 @@ The [santa replay](https://layover-solana.cagindonmez.workers.dev/r/santa?t=900&
 
 The largest buyer’s account went from about 1.45 million tokens before its first sampled buy to 7.63 million at +15m, then to zero by +30m. A fall beyond 100% is possible because the group can also move tokens it owned before the first observed purchases. A falling token balance alone cannot distinguish a sale from a transfer.
 
-Data powered by [CoinGecko API](https://www.coingecko.com/en/api). Account balances come from finalized Solana transactions. Figures above use all positive increases. The $5 test is available as a [separate view](https://layover-solana.cagindonmez.workers.dev/r/santa?t=900&min=5).
+Data powered by [CoinGecko API](https://www.coingecko.com/en/api). Account balances come from finalized Solana transactions. Figures above use all positive increases. The $5 test is available as a [separate view](https://layover.watch/r/santa?t=900&min=5).
 
 ## Selecting a moment
 

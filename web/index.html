@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0c1215" />
+    <meta name="color-scheme" content="dark" />
     <meta
       name="description"
       content="Paste a Solana token. Check how many recent buyers still hold at least half of what they bought. Watch the same accounts for 24 hours."
@@ -15,9 +16,67 @@
     />
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
     <title>Layover · Who’s still holding?</title>
+    <style>
+      body {
+        margin: 0;
+      }
+      #startup {
+        background: #0d1417;
+        color: #f2f5ef;
+        font: 1rem/1.6 system-ui;
+        min-height: 100vh;
+        box-sizing: border-box;
+        padding: 16vh max(1.25rem, (100% - 27rem) / 2) 2rem;
+      }
+      #startup strong {
+        font-size: 1.6rem;
+      }
+      #startup a {
+        display: inline-block;
+        padding: 0.65rem 1rem;
+        background: #87efc2;
+        color: #0d1417;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/main.tsx"></script>
+    <div id="root">
+      <main id="startup">
+        <strong>Layover</strong>
+        <div id="opening">
+          <p role="status">Opening Layover…</p>
+          <noscript>Enable JavaScript to run the app.</noscript>
+          <a href="">Reload page</a>
+        </div>
+        <div id="local-start" hidden>
+          <p>Start the local server to check Solana buyers.</p>
+          <p>
+            Open Terminal in the <b>layover</b> folder. Run <code>npm ci</code> on first setup, then run
+            <code>npm start</code>. Keep Terminal open.
+          </p>
+          <a id="local-app" href="http://127.0.0.1:8788/" rel="noreferrer">Open Layover</a>
+        </div>
+      </main>
+    </div>
+    <script type="module">
+      if (location.protocol === 'file:') {
+        document.getElementById('opening').hidden = true
+        document.getElementById('local-start').hidden = false
+        const link = document.getElementById('local-app')
+        // Probe the app icon without sending the local path or requiring cross-origin API access.
+        const mark = new Image()
+        mark.referrerPolicy = 'no-referrer'
+        mark.onload = () => location.replace(link.href)
+        mark.src = new URL('mark.svg', link.href).href
+      } else {
+        import('/main.tsx').catch((error) => {
+          document.querySelector('#opening p').textContent = 'Layover couldn’t load. Please try again.'
+          console.error(error)
+        })
+      }
+    </script>
   </body>
 </html>

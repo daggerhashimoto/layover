@@ -69,6 +69,8 @@ npm run dev
 
 Visit [http://127.0.0.1:8788](http://127.0.0.1:8788). The command builds the web client and starts a local Cloudflare Worker with SQLite-backed Durable Object storage. Keep it running for scheduled checks. For live frontend development, start `npm run web` in another terminal. Otherwise, rebuild the web client with `npm run build` after frontend edits.
 
+Opening `web/index.html` from disk takes you to the local app when it’s running. If the server is stopped, run `npm start` in the Layover folder and select **Open Layover**.
+
 For optional server settings, copy [`.env.example`](.env.example) to `.dev.vars` and restart the Worker. Both local secret filenames are ignored. Keep keys off the client and out of Git.
 
 | Setting | Purpose |

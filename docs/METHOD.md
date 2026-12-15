@@ -2,7 +2,35 @@
 
 Layover asks how the **composition** of a group changed after an alert. It follows specific signer-owned token accounts in one Solana base mint. Token amounts use integer atomic units for balance differences. Prices, display conversions and percentages use floating point.
 
-## Work through a receipt
+## Quick buyer checks
+
+We select the exact pool address or the highest-liquidity indexed pool matching the pasted base mint. A symbol needs an explicit selection. The browser extracts a single address from pasted text. We ask for clarification if there is more than one.
+
+The first check uses up to ten distinct buy transactions in that pool, aiming to end about 15 minutes ago. The newest minute and trades older than 24 hours are excluded. With Pro access we try a historical range if a busy pool has already rolled past the target. With a shorter window we use the oldest available complete group, or five buys if fewer than ten are available. We display actual sample times and reject a window with fewer than five settled buys. The sample can omit intervening sales.
+
+For each sampled transaction, we check the signature, pool, slot and base mint. We require a single signer with a net increase in one identifiable receiving account. Additional buys by that signer count once, with their gains summed. We leave out signers with conflicting accounts or an ambiguous first slot, and distinguish unresolved transactions from those with no net signer gain. A signer is a wallet, which may be automated. Several wallets can belong to one person.
+
+The starting balance is the token amount immediately before that account’s first sampled buy. A buyer counts when twice the difference between its checked and starting balances is at least the sum of its sampled gains. The comparison uses integers. Someone who started at 20 and added 100 needs a balance of at least 70.
+
+We read all selected accounts in one finalized [Solana account batch](https://solana.com/docs/rpc/http/getmultipleaccounts). An absent account at that slot has a zero balance. A different owner, mint, token program or decimal precision produces an unknown. Unknowns remain visible in the denominator, suppress group size calculations and cannot confirm a crossover. The price is the latest available pool trade after the final sampled buy through the observed slot. A missing price leaves the balance result usable.
+
+**Buy size left** sums the increase for each buyer, bounded between zero and that buyer’s original sampled gain, then divides by all sampled gains of those buyers. This prevents a later deposit to one account from covering decreases in other accounts. **Exclude largest buyer** repeats that calculation after removing the signer with the largest sampled token increase. The count and diagram keep the full group. The dollar amounts beside buyers come from the sampled trades’ USD volume. This is a snapshot of balances. It cannot distinguish continuous ownership from leaving and returning.
+
+| December 15, 2026 UTC | Finalized slot | Buyers at half or more | Buy size left | Without the largest |
+| --- | ---: | ---: | ---: | ---: |
+| 16:55:05 | 481881098 | 6/10 | 15.7% | 38.0% |
+| 17:00:05 | 481882492 | 6/10 | 66.3% | 37.8% |
+| 17:10:05 | 481885245 | 6/10 | 66.3% | 37.8% |
+
+The [two observations](../recordings/shift.json) include the purchase signatures and before/after amounts. The [third reading](../recordings/confirmation.json) reuses the exact same group. [Tests](../tests/checks.test.ts) reconstruct both crossovers. The larger account changed from one atomic unit to 17,492,927.810951 tokens. Its starting balance was 6,724,481.131198 and it had added 12,496,802.137655, so its new balance covered 86.17% of that increase.
+
+## What a watch does
+
+The saved group runs after 5, 15 and 30 minutes and after 1, 2, 4, 8 and 24 hours. One early alert may fire if the same account is across the halfway mark from its saved state at two successive scheduled readings. Manual checks do not count toward that rule. The final recap compares against the saved reading even if the group is unchanged. Provider outages can delay readings. A failed last reading retries for up to an hour and the app marks an unfinished watch.
+
+Private source labels group the user’s saved results in Following. We show each call at save, +15 minutes and +24 hours. We leave out unresolved purchases, groups below five buyers, missing balances and scheduled checks more than five minutes late. These comparisons describe individual small samples with varying buy windows. They cannot rank an entire chat or predict an outcome.
+
+## Work through a full replay
 
 The [santa replay](https://layover-solana.cagindonmez.workers.dev/r/santa?t=900&min=0) starts at the end of [slot 481820896](https://solscan.io/block/481820896), December 15, 2026 at 13:17:38 UTC. The selected [transaction](https://solscan.io/tx/DExhLU5C4YzxZrVzBBXfYRRryFFuxoDnCM9p7tzk6wWzjDJ4VpbRy3CnhBxs9bBeHE7zYwBnVeTtcb7yQ568Ght) is a routed buy in [this PumpSwap pool](https://www.geckoterminal.com/solana/pools/5fpCgbkRsH8n6kn8TpzqKZ9vqMrD7Axkcoz9MTkUwW5U). The [full receipt](../recordings/santa.json) includes its signatures, checkpoint prices and account steps.
 

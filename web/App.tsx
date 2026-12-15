@@ -8,6 +8,9 @@ import { Following, Help, Inbox, Telegram } from './Watch'
 import type { Save } from './Watch'
 import { MarketPicker } from './MarketPicker'
 import { Receipt } from './Receipt'
+import { Home } from './Home'
+import { CheckView } from './CheckView'
+import { CHECK_ID } from '../src/shared/check'
 
 function ProgressView({
   job,
@@ -113,15 +116,22 @@ export function App() {
     url.searchParams.has('q') ? 'market' : undefined,
   )
   const [pick, setPool] = useState<string>()
+  const [query, setQuery] = useState(url.searchParams.get('q') ?? '')
   const [issue, warning] = useState('')
   const [success, notify] = useState('')
   const locationPath = url.pathname
   const tab =
     locationPath === '/inbox' ? 'Inbox' : locationPath === '/following' ? 'Following' : 'Explore'
+  const home = locationPath === '/' && !url.searchParams.has('t')
+  const quick = locationPath.startsWith('/check/') ? locationPath.split('/')[2] : ''
   const id =
-    locationPath === '/' ? 'santa' : locationPath.startsWith('/r/') ? locationPath.split('/')[2] : ''
+    locationPath === '/' && !home
+      ? 'santa'
+      : locationPath.startsWith('/r/')
+        ? locationPath.split('/')[2]
+        : ''
   const desk = useFeed<DeskData>('desk', (d) =>
-    dialog === 'telegram' || d.pending?.length ? 5000 : 30000,
+    dialog === 'telegram' || d.pending?.length ? 5000 : d.tracking?.some((x) => x.due) ? 15000 : 30000,
   )
   const feed = useFeed<Result>(ID_RE.test(id) ? 'moves/' + id : null, (d) =>
     'job' in d
@@ -133,7 +143,7 @@ export function App() {
         : 0,
   )
   const data = desk.data
-  const saved = (data?.watches.length ?? 0) + (data?.pending?.length ?? 0)
+  const saved = (data?.watches.length ?? 0) + (data?.pending?.length ?? 0) + (data?.tracking?.length ?? 0)
   const nowReady = feed.data && 'move' in feed.data && data?.pending?.some((x) => x.id === id)
   useEffect(() => {
     if (nowReady) desk.refresh()
@@ -146,6 +156,7 @@ export function App() {
   const close = () => {
     show(undefined)
     setPool(undefined)
+    setQuery('')
     if (url.searchParams.has('q')) history.replaceState({}, '', locationPath)
   }
   const save: Save = async (id, prefs) => {
@@ -187,13 +198,14 @@ export function App() {
   }, [success])
   useEffect(() => {
     const result = feed.data
+    if (quick) return
     document.title =
       (tab !== 'Explore'
         ? tab
         : result && 'move' in result
           ? result.move.pool.symbol + ' / ' + result.move.pool.quote
-          : 'Follow the move') + ' · Layover'
-  }, [tab, feed.data])
+          : 'Who’s still holding?') + ' · Layover'
+  }, [tab, feed.data, quick])
   return (
     <>
       <header>
@@ -204,7 +216,7 @@ export function App() {
           <nav className="nav" aria-label="Primary">
             <button aria-current={tab === 'Explore' ? 'page' : undefined} onClick={() => navigate('/')}>
               <Compass />
-              Explore
+              Home
             </button>
             <button
               aria-current={tab === 'Following' ? 'page' : undefined}
@@ -233,11 +245,28 @@ export function App() {
         {issue && <Warning message={issue} retry={() => warning('')} />}
         {desk.error && <Warning message={desk.error} retry={desk.refresh} />}
         {tab === 'Explore' ? (
-          !ID_RE.test(id) ? (
+          home ? (
+            <Home
+              open={(s) => {
+                setQuery(s)
+                open()
+              }}
+              tracking={data?.tracking ?? []}
+              refresh={desk.refresh}
+            />
+          ) : CHECK_ID.test(quick) ? (
+            <CheckView
+              key={quick}
+              id={quick}
+              tracking={data?.tracking}
+              refresh={desk.refresh}
+              market={open}
+            />
+          ) : !ID_RE.test(id) ? (
             <div className="blank">
               <h2>Receipt unavailable</h2>
               <button onClick={() => navigate('/')} className="btn">
-                Open the example
+                Check a token
               </button>
             </div>
           ) : (
@@ -269,9 +298,14 @@ export function App() {
         ) : !data ? (
           <Busy>Opening your private desk…</Busy>
         ) : tab === 'Following' ? (
-          <Following d={data} open={() => open()} telegram={() => show('telegram')} />
+          <Following
+            d={data}
+            open={() => navigate('/')}
+            telegram={() => show('telegram')}
+            refresh={desk.refresh}
+          />
         ) : (
-          <Inbox d={data} read={() => action('read')} />
+          <Inbox d={data} read={(key) => action(key ? 'read/' + key : 'read')} />
         )}
       </main>
       <footer className="wrap row between">
@@ -291,9 +325,7 @@ export function App() {
           </a>
         </div>
       </footer>
-      {dialog === 'market' && (
-        <MarketPicker close={close} pool={pick} query={url.searchParams.get('q') ?? ''} />
-      )}
+      {dialog === 'market' && <MarketPicker close={close} pool={pick} query={query} />}
       {dialog === 'help' && <Help close={close} clear={() => action('desk', 'DELETE')} />}
       {dialog === 'telegram' && data && <Telegram d={data} refresh={desk.refresh} close={close} />}
       {success && (

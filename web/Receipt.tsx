@@ -40,19 +40,19 @@ function primaryFact(m: Move, r: Reading, min: number) {
   if (!at)
     return {
       lead,
-      accent: n + ' ' + noun(n) + ' qualified.',
+      accent: n + ' buyer ' + noun(n) + '.',
       deck:
         'We found ' +
         n +
-        ' signer-owned token ' +
+        ' token ' +
         noun(n) +
         ' above ' +
         threshold +
         '. ' +
         (context ? context + ' buys ended with no signer gain. ' : '') +
         (m.points.length > 1
-          ? 'Play the follow-up to see who stayed.'
-          : 'Follow this move to check again after five minutes.'),
+          ? 'Press play to see whose balance stayed up.'
+          : 'Follow this group for the next check at five minutes.'),
     }
   if (!n)
     return {
@@ -62,23 +62,26 @@ function primaryFact(m: Move, r: Reading, min: number) {
         j +
         ' later ' +
         noun(j) +
-        ' now qualify. ' +
+        (j === 1 ? ' is' : ' are') +
+        ' now above ' +
+        threshold +
+        '. ' +
         (min
           ? 'Turn off the minimum to see all positive changes.'
-          : 'No original signer accounts ended the alert above their starting balances.'),
+          : 'No original buyer had a balance increase at the start.'),
     }
   const out = r.left.length
   const accent = r.missing
     ? 'Some data is missing.'
     : k === n
       ? n === 1
-        ? 'One still qualifies.'
-        : 'All ' + n + ' still qualify.'
+        ? 'The same buyer stayed.'
+        : 'All ' + n + ' stayed.'
       : k === 0
         ? 'None in common.'
         : (2 * k < n ? 'Only ' : '') + k + ' in common.'
   const initial = !out
-    ? 'Every original account still qualifies. '
+    ? 'Every original balance is still above ' + (min ? 'the minimum. ' : 'its starting point. ')
     : min
       ? out + ' of the original ' + n + ' fell below $' + min + '. '
       : r.left.every((a) => r.now(a) === 0)
@@ -92,7 +95,7 @@ function primaryFact(m: Move, r: Reading, min: number) {
       ' above ' +
       (j === 1 && !min ? 'its starting balance' : threshold) +
       '.'
-    : 'No later accounts qualify at this checkpoint.'
+    : 'No later buyers are above ' + threshold + '.'
   const back = r.returned.length
   if (back && !r.missing)
     return {
@@ -102,7 +105,9 @@ function primaryFact(m: Move, r: Reading, min: number) {
         k +
         ' of ' +
         n +
-        ' original accounts qualify now. ' +
+        ' original accounts are now above ' +
+        threshold +
+        '. ' +
         back +
         (back === 1 ? ' had dropped out at an earlier check. ' : ' had dropped out at earlier checks. ') +
         later,
@@ -181,7 +186,7 @@ function Stress({
             ) : !r.all.valid ? (
               'A balance is unknown. The group calculation is paused.'
             ) : single ? (
-              'Only one account qualified. We track its change against its balance before the first sampled buy.'
+              'There’s just one buyer account. We compare its balance with what it held before the first sampled buy.'
             ) : empty ? (
               <>
                 The account held {compact(Number(r.top.start) / 10 ** m.decimals)} tokens before the
@@ -296,8 +301,8 @@ function Insight({
           : last
             ? last.text
             : concentrated
-              ? 'Departure alerts require at least five original accounts. A second wave can still qualify.'
-              : 'We check whether the original group thins out, later buyers persist or one buyer changes the direction of net additions.'}
+              ? 'Departure alerts need at least five original accounts. We can still flag new buyers.'
+              : 'We check whether original buyers leave, new buyers stay, or one large buyer masks a drop in the rest of the group.'}
       </p>
       {active && !m.recorded && active.min !== min && (
         <p className="helper">
@@ -335,11 +340,9 @@ export function Receipt({ data: { move: m, next, delayed }, url, watch, save, ma
   const rail = useRef<HTMLDivElement>(null)
   const explain = () => {
     setTab('Method')
-    document
-      .getElementById('evidence')
-      ?.scrollIntoView({
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-      })
+    document.getElementById('evidence')?.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
   }
   const end = m.points.at(-1)!.elapsed
   const elapsed =
@@ -486,6 +489,11 @@ export function Receipt({ data: { move: m, next, delayed }, url, watch, save, ma
             <em>{accent}</em>
           </h1>
           <p>{deck}</p>
+          <div className="replayRule">
+            {min
+              ? 'This replay counts increases worth at least $5 at the starting price.'
+              : 'This replay counts any increase above the starting balance.'}
+          </div>
           <div className="facts">
             <div>
               <div className="minor">Pool price</div>

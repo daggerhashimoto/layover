@@ -1,6 +1,8 @@
 import { DurableObject } from 'cloudflare:workers'
 import { z } from 'zod'
 import { Jobs } from './jobs'
+import { labelTracking, listTracking, startTracking, stopTracking, updateLatest } from './tracking'
+import { bestPool, CHECK_ID, checkBrief, type Check } from '../shared/check'
 import { Repository } from './repository'
 import { now, Problem, token, hash } from './common'
 import type { Config } from './common'
@@ -20,15 +22,15 @@ const create = z.object({
   time: z.number().int().positive(),
   size: z.number().refine((n) => BUY_COUNTS.some((x) => x === n)),
 })
+const label = z
+  .string()
+  .trim()
+  .max(40)
+  .regex(/^[^\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]*$/)
 const settings = z.object({
   min: z.union([z.literal(0), z.literal(5)]),
   mode: z.enum(['arrival', 'departure', 'change']),
-  sourceLabel: z
-    .string()
-    .trim()
-    .max(40)
-    .regex(/^[^\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]*$/)
-    .optional(),
+  sourceLabel: label.optional(),
 })
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
@@ -81,6 +83,13 @@ export class Desk extends DurableObject<Env> {
     const update = z.object({ update_id: z.number().int() }).safeParse(payload)
     if (!update.success || r.get('update:' + update.data.update_id)) return json({ ok: true })
     r.put('update:' + update.data.update_id, true, 86400)
+    this.ctx.waitUntil(this.answerPrivate(payload))
+    return json({ ok: true })
+  }
+  private async answerPrivate(payload: unknown) {
+    const cfg = this.env,
+      r = this.repo
+    let guard: string | undefined
     const response = await reply(
       payload,
       {
@@ -91,10 +100,44 @@ export class Desk extends DurableObject<Env> {
         },
         list: (chat) => {
           const user = r.user(chat)
+          guard = user
           return user ? r.list(user) : undefined
+        },
+        tracking: (chat) => {
+          const user = r.user(chat)
+          return user ? listTracking(r, user) : []
+        },
+        check: async (chat, key, action) => {
+          const user = r.user(chat)
+          if (!user || user !== guard) throw new Problem(403, 'Link Telegram first.')
+          r.limit('bot-check:' + user, 15, 300)
+          const checks = this.jobs.checks
+          if (action === 'token') {
+            const pool = bestPool((await this.jobs.market.search(key)).pools, key)
+            if (!pool) throw new Problem(404, 'No matching pool. Check the address and try again.')
+            return checks.run(pool.address, user)
+          }
+          const saved = checks.get(key)
+          if (action === 'save') {
+            startTracking(r, user, saved)
+            await this.jobs.wake()
+            return saved
+          }
+          const next = await checks.run(saved.pool.address, user, saved)
+          if (r.user(chat) === user) updateLatest(r, user, next)
+          return next
         },
         stop: (chat, id) => {
           const user = r.user(chat)
+          if (user) {
+            const tracked = listTracking(r, user).find(
+              (x) => x.group === id || x.latest === id || x.first === id,
+            )
+            if (tracked) {
+              stopTracking(r, user, tracked.group)
+              return true
+            }
+          }
           return user ? r.unsubscribe(user, id) : false
         },
         watch: (chat, address) => {
@@ -105,8 +148,7 @@ export class Desk extends DurableObject<Env> {
       },
       cfg.PUBLIC_ORIGIN!,
     )
-    if (response) await deliver(cfg, response)
-    return json({ ok: true })
+    if (response && (!guard || r.user(response.chat) === guard)) await deliver(cfg, response)
   }
   private async route(req: Request, user: string) {
     const url = new URL(req.url),
@@ -128,6 +170,48 @@ export class Desk extends DurableObject<Env> {
     )
       throw new Problem(403, 'Use the Layover app for this action.')
     r.limit('requests:' + ip, 240, 60)
+    if (name === 'checks') {
+      const checks = this.jobs.checks
+      if (method === 'POST' && path.length === 1) {
+        const { pool } = z
+          .object({ pool: z.string().regex(POOL_RE) })
+          .strict()
+          .parse(await body(req))
+        return json(await checks.run(pool, ip))
+      }
+      if (path.length === 3 && path[2] === 'label' && CHECK_ID.test(id) && method === 'PUT') {
+        const change = z
+          .object({ label })
+          .strict()
+          .parse(await body(req))
+        labelTracking(r, user, checks.get(id).group, change.label)
+        return json(r.desk(user, this.env))
+      }
+      if (
+        path.length === 3 &&
+        path[2] === 'watch' &&
+        CHECK_ID.test(id) &&
+        (method === 'PUT' || method === 'DELETE')
+      ) {
+        const snapshot = checks.get(id)
+        if (method === 'PUT') {
+          r.limit('watch:' + ip, 30, 300)
+          startTracking(r, user, snapshot)
+          await this.jobs.wake()
+        } else stopTracking(r, user, snapshot.group)
+        return json(r.desk(user, this.env))
+      }
+      if (path.length === 2 && CHECK_ID.test(id)) {
+        const snapshot = checks.get(id)
+        if (method === 'GET') return json(snapshot)
+        if (method === 'POST') {
+          const next = await checks.run(snapshot.pool.address, ip, snapshot)
+          updateLatest(r, user, next)
+          return json(next)
+        }
+      }
+      throw new Problem(404, 'No matching check.')
+    }
     if (method === 'GET' && name === 'desk') return json(r.desk(user, this.env))
     if (method === 'DELETE' && name === 'desk') {
       r.clear(user)
@@ -188,7 +272,11 @@ export class Desk extends DurableObject<Env> {
       }
     }
     if (method === 'POST' && name === 'read') {
-      r.run('UPDATE messages SET seen=1 WHERE user=?', user)
+      if (path.length === 1) r.run('UPDATE messages SET seen=1 WHERE user=?', user)
+      else if (path.length === 2 && /^[a-z0-9]{1,24}-[a-z]+$/.test(id)) {
+        const [receipt, kind] = id.split('-')
+        r.run('UPDATE messages SET seen=1 WHERE user=? AND id=? AND kind=?', user, receipt, kind)
+      } else throw new Problem(400, 'Unknown inbox item.')
       return json(r.desk(user, this.env))
     }
     if (name === 'telegram' && id === 'link') {
@@ -213,7 +301,12 @@ export class Desk extends DurableObject<Env> {
     const id = key ?? token(24)
     try {
       const res = await this.route(req, await hash(id))
-      if (!key && (new URL(req.url).pathname === '/api/desk' || req.method !== 'GET'))
+      const path = new URL(req.url).pathname
+      if (
+        !key &&
+        (path === '/api/desk' ||
+          (req.method !== 'GET' && (!path.startsWith('/api/checks') || path.endsWith('/watch'))))
+      )
         res.headers.append(
           'Set-Cookie',
           'layover=' +
@@ -248,22 +341,32 @@ export default {
     const desk = env.DESK.getByName('layover-v1')
     if (url.pathname.startsWith('/api/')) return head(await desk.fetch(req))
     const id = url.pathname.split('/')[2]
-    if (url.pathname.startsWith('/r/') && ID_RE.test(id)) {
-      const item = await desk.fetch(new URL('/api/moves/' + id, url.origin).href)
+    const quick = url.pathname.startsWith('/check/') && CHECK_ID.test(id)
+    if (quick || (url.pathname.startsWith('/r/') && ID_RE.test(id))) {
+      const item = await desk.fetch(
+        new URL((quick ? '/api/checks/' : '/api/moves/') + id, url.origin).href,
+      )
       const base = await env.ASSETS.fetch(
         new Request(url.origin + '/', { headers: { accept: 'text/html' } }),
       )
       if (item.status === 200) {
-        const { move } = await item.json<import('../shared/types').Reply>()
-        const title = move.pool.symbol + ' / ' + move.pool.quote + ' · Layover'
-        const t = Number(url.searchParams.get('t'))
-        const elapsed =
-          url.searchParams.has('t') && move.points.some((p) => p.elapsed === t)
-            ? t
-            : move.id === 'santa'
-              ? 900
-              : move.points.at(-1)!.elapsed
-        const detail = brief(move, elapsed, url.searchParams.get('min') === '5' ? 5 : 0)
+        let title: string, detail: string
+        if (quick) {
+          const check = await item.json<Check>()
+          title = check.pool.symbol + ' · Buyer check · Layover'
+          detail = checkBrief(check)
+        } else {
+          const { move } = await item.json<import('../shared/types').Reply>()
+          title = move.pool.symbol + ' / ' + move.pool.quote + ' · Layover'
+          const t = Number(url.searchParams.get('t'))
+          const elapsed =
+            url.searchParams.has('t') && move.points.some((p) => p.elapsed === t)
+              ? t
+              : move.id === 'santa'
+                ? 900
+                : move.points.at(-1)!.elapsed
+          detail = brief(move, elapsed, url.searchParams.get('min') === '5' ? 5 : 0)
+        }
         const response = new HTMLRewriter()
           .on('title', {
             element: (el) => {
@@ -287,7 +390,12 @@ export default {
       }
       return head(base)
     }
-    if (url.pathname === '/following' || url.pathname === '/inbox' || url.pathname === '/') {
+    if (
+      url.pathname === '/following' ||
+      url.pathname === '/inbox' ||
+      url.pathname === '/' ||
+      url.pathname.startsWith('/check/')
+    ) {
       return head(
         await env.ASSETS.fetch(new Request(url.origin + '/', { headers: { accept: 'text/html' } })),
       )

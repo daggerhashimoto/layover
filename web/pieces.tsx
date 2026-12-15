@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { ArrowUpRight, Check, Copy, Search, X, AlertCircle, LoaderCircle } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, ChartCandlestick, X, AlertCircle, LoaderCircle } from 'lucide-react'
 import { short } from '../src/shared/types'
 import { marketHue } from './tone'
 import { sol } from './lib'
@@ -220,8 +220,8 @@ export function Switch({
 export function Finder({ open }: { open: () => void }) {
   return (
     <button className="finder" aria-label="Search Solana markets" onClick={open}>
-      <Search size={17} />
-      <span className="findCopy">Search token, mint or transaction</span>
+      <ChartCandlestick size={17} />
+      <span>Pick a trade</span>
       <kbd>/</kbd>
     </button>
   )

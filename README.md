@@ -1,16 +1,37 @@
 # Layover
 
-**What happened to the buyers behind that Solana alert?**
+**Who’s still holding?**
 
-[Open Layover](https://layover-solana.cagindonmez.workers.dev/) · [Watch the 1m 52s demo](https://layover-solana.cagindonmez.workers.dev/layover-demo.mp4) · [Inspect the 15-minute receipt](https://layover-solana.cagindonmez.workers.dev/r/santa?t=900&min=0) · [Read the method](docs/METHOD.md)
+Paste a Solana token address or a tip containing one. Layover checks a small group of recent buyers, shows how many still have at least half their purchase above their starting balance, and follows the same accounts for a day if you choose. No wallet needed.
 
-Someone posts a token in your group chat. Fifteen minutes later the price is up and the number of qualifying accounts looks unchanged. Are the same accounts still there?
+## Try the buyer check
+
+Start the [local app](#run-locally). The hosted links below show the earlier full replay. The buyer check runs from this checkout.
+
+1. [Open Home](http://127.0.0.1:8788/). Paste an address or select a trending token. If you only know the symbol, confirm the mint before continuing.
+2. Select a line to see the wallet, purchase transactions and exact token amounts. **Check again** reads those same accounts.
+3. Choose **Watch for 24h**. Add a private label such as *Morning chat* to compare tips in **Following**. An early change must appear at two scheduled checks. A recap arrives in **Inbox** after a day even if the count never changed.
+4. **Share** copies a timestamped result or exports a PNG with a QR code. Labels and watches stay private. Localhost links and QR codes point back to the local app.
+
+### A count that hid two changes
+
+Open the [first reading](http://127.0.0.1:8788/check/9935df3d76b2cc7cdc75d1ca), then select **+5 min**. Six of ten buyers held at least half in both readings. The $0.20 buyer dropped below half and the $134.52 buyer rose above it. The original token amount covered by their balances rose from **16% to 66%**. Exclude the largest buyer and the rest stayed near **38%**. At **+15 min** the same two changes triggered one inbox alert.
+
+![Two accounts cross the halfway mark while the group count stays flat](docs/quick-check.png)
+
+The [first two readings](recordings/shift.json) and [confirmation](recordings/confirmation.json) come from Solana mainnet on December 15, 2026. A balance can change through transfers or new deposits. [See the math and limits](docs/METHOD.md).
+
+## Full trade replays
+
+[Open the hosted replay](https://layover-solana.cagindonmez.workers.dev/r/santa?t=900&min=0) · [Watch the 1m 52s replay demo](https://layover-solana.cagindonmez.workers.dev/layover-demo.mp4)
+
+Use **Pick a trade** to investigate a particular alert. This view follows later arrivals as well as the original buyers. It counts any increase over a starting balance by default and has an optional $5 minimum. The quick buyer check uses the half-purchase rule.
 
 On December 15, 2026, thirteen consecutive buys hit a PumpSwap pool in 41 seconds. At fifteen minutes, thirteen tracked accounts were still above their baselines. **Only four were the same accounts.** The other nine had arrived later. The pool price was up 10.2%. Net tokens added by the original group were up 4.4%, or **down 68.1%** with its largest buyer excluded.
 
 ![The 15-minute santa receipt splits four original accounts from nine later arrivals](docs/receipt.png)
 
-## Try it in a minute
+### Inspect the original group
 
 1. Open the [santa replay](https://layover-solana.cagindonmez.workers.dev/r/santa?t=0&min=0). Press Play. Pause at +15m.
 2. Toggle **Exclude largest buyer**. Toggle **$5 minimum** to test whether very small buys drive the conclusion.
@@ -21,7 +42,7 @@ On December 15, 2026, thirteen consecutive buys hit a PumpSwap pool in 41 second
 
 These are reproducible recordings of public transactions. They open without a key. Each recording includes the transactions used for the comparison. Saved recordings never send alerts.
 
-## Follow a new move
+### Follow a specific trade
 
 Press **/** to search. Paste a mint, pool, Solscan transaction link or message containing an address. The browser extracts the identifier locally. Choose a settled trade on the chart and select the last 5, 10, 13 or 20 buy transactions up to its slot.
 
@@ -58,7 +79,7 @@ For optional server settings, copy [`.env.example`](.env.example) to `.dev.vars`
 | `PUBLIC_ORIGIN`, `TELEGRAM_BOT_TOKEN` | Only needed for the optional private bot. See [delivery setup](docs/OPERATIONS.md). |
 | `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET` | Optional bot identity check and webhook secret for the setup command. It can derive the username and generate a secret. |
 
-The public RPC endpoints are shared. Analysis may take seconds or several minutes on busy pools. A receipt link works while verification runs. The server caches completed reads and retries throttled work. If a job pauses, retry from its receipt. Use a dedicated RPC for sustained use.
+The public RPC endpoints are shared. A quick check reads up to ten buy transactions and one batch of account balances. A recheck needs only the account batch and an optional price update. A full replay can take several minutes on busy pools. A replay link works while verification runs. The server caches completed reads and retries throttled work. If a replay pauses, retry from its receipt. Use a dedicated RPC for sustained use.
 
 ## How CoinGecko API is used
 

@@ -1,0 +1,42 @@
+{
+  "id": "2fabe7b80c95c09c0ebeeb3c",
+  "pool": {
+    "address": "5fpCgbkRsH8n6kn8TpzqKZ9vqMrD7Axkcoz9MTkUwW5U",
+    "mint": "CJvqWtBHX3N3esPCLy5GJv1Q3rGmvFqYG9Xaxjvypump",
+    "symbol": "santa",
+    "name": "just a chill santa",
+    "quote": "SOL",
+    "venue": "PumpSwap",
+    "price": 0.00000977775980601036,
+    "volume": 118328.145941053,
+    "liquidity": 5201.2228,
+    "change": -54.345,
+    "buys": 3771,
+    "sells": 2834
+  },
+  "current": {
+    "slot": 481885245,
+    "balances": [
+      "508008646878",
+      "0",
+      "0",
+      "0",
+      "1386012130330",
+      "0",
+      "17492927810951",
+      "158535795495",
+      "65797102026",
+      "1190822656514"
+    ],
+    "at": 1797354605,
+    "quote": {
+      "sig": "KTkbVzJVZimWVNjDANapcskd1H3vhUdBvV28UNtunLPFFDFDkkhUg5GEiUEG6CUz6eDr2KbmoVhEBMKyzndrdjf",
+      "slot": 481884936,
+      "time": 1797354538,
+      "price": 0.000009845473531418495,
+      "side": "buy",
+      "usd": 5.5629486559580865
+    }
+  },
+  "source": "GeckoTerminal"
+}

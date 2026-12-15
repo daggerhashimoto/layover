@@ -3,14 +3,14 @@ import type { Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { PNG } from 'pngjs'
 import readQR from 'jsqr'
-const home = async (p: Page) => {
-  await p.goto('/')
+const replay = async (p: Page) => {
+  await p.goto('/r/santa')
   await expect(p.getByRole('heading', { name: /Only 4 in common/ })).toBeVisible()
 }
 test('timeline, threshold, exclusion, path exploration, and direct receipt link', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
-  await home(page)
+  await replay(page)
   await expect(page.locator('.figure')).toHaveText('+4.4%')
   await page.getByRole('switch', { name: 'Exclude largest buyer' }).click()
   await expect(page.locator('.figure')).toHaveText('−68.1%')
@@ -51,7 +51,7 @@ test('timeline, threshold, exclusion, path exploration, and direct receipt link'
 test('the largest buyer trail uses the selected checkpoint and the 1h replay stays on screen', async ({
   page,
 }) => {
-  await home(page)
+  await replay(page)
   await page.setViewportSize({ width: 360, height: 780 })
   await page.getByText('Inspect largest buyer').click()
   await expect(page.locator('dialog tbody tr')).toHaveCount(4)
@@ -68,7 +68,7 @@ test('private saves survive reload and remain separate from other browsers', asy
   browser,
   baseURL,
 }) => {
-  await home(page)
+  await replay(page)
   await page.locator('.tools').getByText('Save replay').click()
   await page.getByText('Save to Following').click()
   await expect(page.locator('.tools')).toContainText('Saved')
@@ -115,7 +115,7 @@ test('direct API guards and cookie separation', async ({ request }) => {
   expect(JSON.stringify(await res.json())).not.toMatch(/cookie|secret|rpc_url|API_KEY/)
 })
 test('small screens, chart navigation, and keyboard access', async ({ page }) => {
-  await home(page)
+  await replay(page)
   for (const width of [320, 360, 390, 412, 600, 768, 820, 980, 1200, 1440]) {
     await page.setViewportSize({ width, height: 850 })
     const state = await page.evaluate(() => ({
@@ -140,7 +140,7 @@ test('small screens, chart navigation, and keyboard access', async ({ page }) =>
 test('a live market produces an actual followable receipt', async ({ page }) => {
   test.skip(!process.env.LIVE, 'Set LIVE=1 for an external data smoke test')
   test.setTimeout(160000)
-  await home(page)
+  await replay(page)
   await page.getByRole('button', { name: 'Search Solana markets' }).click()
   const search = page.getByRole('textbox', { name: 'Market search' })
   await search.fill('pool seen in my chat 5fpCgbkRsH8n6kn8TpzqKZ9vqMrD7Axkcoz9MTkUwW5U')

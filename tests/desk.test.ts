@@ -7,6 +7,18 @@ import { now } from '../src/server/common'
 import { enabled, reply, deliver } from '../src/server/telegram'
 import type { BotOps } from '../src/server/telegram'
 import type { Move } from '../src/shared/types'
+import { recordedCheck } from '../src/server/records'
+import { EXAMPLE_FIRST, EXAMPLE_SECOND, type Check } from '../src/shared/check'
+import {
+  finishTracking,
+  labelTracking,
+  startTracking,
+  stopTracking,
+  trackEvent,
+  updateLatest,
+  type TrackingRow,
+} from '../src/server/tracking'
+import { Jobs } from '../src/server/jobs'
 const repo = () => {
   const db = new DatabaseSync(':memory:')
   return new Repository({
@@ -141,6 +153,15 @@ test('private commands, opt-in Telegram, and no chat replay or group delivery', 
   const ops: BotOps = {
     link: (key, chat) => r.link(key, chat),
     list: (chat) => (r.user(chat) ? r.list('me') : undefined),
+    tracking: () => r.desk('me', {}).tracking!,
+    check: async (chat, key, action) => {
+      assert.equal(chat, '41')
+      if (action === 'token') assert.equal(key, m.pool.mint)
+      else assert.equal(key, EXAMPLE_FIRST)
+      const result = recordedCheck(action === 'again' ? EXAMPLE_SECOND : EXAMPLE_FIRST)!
+      if (action === 'save') startTracking(r, 'me', result)
+      return result
+    },
     watch: async (chat, key) => {
       assert.equal(key, m.pool.mint)
       r.subscribe(r.user(chat)!, m.id, prefs)
@@ -170,8 +191,25 @@ test('private commands, opt-in Telegram, and no chat replay or group delivery', 
   assert.match((await command('/start ' + opt.code))!.text, /expired/)
   assert.match((await command('/watch ' + m.pool.mint))!.text, /Following/)
   assert.equal((await command('/list'))?.text.includes(m.id), true)
-  assert.match((await command('a call ' + m.pool.mint + ' private data'))!.text, /Choose the pool/)
+  assert.match((await command('a call ' + m.pool.mint + ' private data'))!.text, /6 of 10/)
   assert.doesNotMatch((await command('a call ' + m.pool.mint + ' private data'))!.text, /private data/)
+  assert.match((await command(m.pool.address + ' ' + m.pool.mint))!.text, /multiple addresses/)
+  assert.equal(ops.tracking('41').length, 0)
+  assert.match((await command('/save ' + EXAMPLE_FIRST))!.text, /Watching/)
+  assert.equal(ops.tracking('41').length, 1)
+  assert.match((await command('/again ' + EXAMPLE_FIRST))!.text, /16% → 66%/)
+  assert.match((await command('/list'))!.text, /at half or more/)
+  const forwarded = {
+    update_id: 34,
+    message: {
+      from: { id: 41, is_bot: false },
+      chat: { id: 41, type: 'private' },
+      forward_origin: { type: 'channel' },
+      text: '/unlink',
+    },
+  }
+  await reply(forwarded, ops, config.PUBLIC_ORIGIN)
+  assert.equal(r.chat('me'), '41')
   assert.match((await command('/stop ' + m.id))!.text, /Stopped/)
   assert.match((await command('/unlink'))!.text, /disconnected/)
   assert.equal(r.chat('me'), undefined)
@@ -192,4 +230,152 @@ test('private commands, opt-in Telegram, and no chat replay or group delivery', 
   } finally {
     globalThis.fetch = original
   }
+})
+
+function watchSetup() {
+  const r = repo()
+  const stamp = now()
+  const base = recordedCheck(EXAMPLE_FIRST)!
+  const first: Check = {
+    ...base,
+    id: '1'.repeat(24),
+    group: '1'.repeat(24),
+    current: { ...base.current, at: stamp },
+  }
+  const row = () => r.rows<TrackingRow>('SELECT * FROM check_follows WHERE user=?', 'Ada')[0]
+  startTracking(r, 'Ada', first)
+  const saved = row().created
+  function observe(elapsed: number, held = false) {
+    const raw = recordedCheck(held ? EXAMPLE_FIRST : EXAMPLE_SECOND)!
+    const next: Check = {
+      ...first,
+      id: elapsed.toString(16).padStart(24, '0'),
+      previous: first.current,
+      current: { ...raw.current, slot: first.current.slot + elapsed, at: saved + elapsed },
+    }
+    r.put('check:' + next.id, next, 86400)
+    return next
+  }
+  return { r, row, first, observe }
+}
+
+test('a watch keeps its original accounts, labels, history and inbox private through cancellation', () => {
+  const { r, row, first, observe } = watchSetup()
+  const initial = row()
+  labelTracking(r, 'Ada', first.group, '  Morning   chat ')
+  startTracking(r, 'Alan', first)
+  startTracking(r, 'Ada', first)
+  assert.deepEqual(row(), initial)
+  const atFive = observe(300)
+  finishTracking(r, initial, atFive)
+  const saved = r.desk('Ada', {}).tracking![0]
+  assert.equal(saved.label, 'Morning chat')
+  assert.equal(saved.latest, atFive.id)
+  assert.equal(saved.fell, 1)
+  assert.equal(saved.recovered, 1)
+  assert.equal(saved.moments.length, 2)
+  assert.deepEqual(r.desk('Ada', {}).messages, [])
+  assert.equal(r.desk('Alan', {}).tracking![0].latest, first.id)
+  assert.equal(r.desk('Alan', {}).tracking![0].label, undefined)
+  assert.deepEqual(r.get('check:' + first.id), JSON.parse(JSON.stringify(first)))
+  const inflight = row()
+  stopTracking(r, 'Ada', first.group)
+  startTracking(r, 'Ada', first)
+  finishTracking(r, inflight, observe(900))
+  assert.equal(row().latest_id, first.id)
+  assert.equal(r.desk('Ada', {}).tracking![0].label, undefined)
+  assert.deepEqual(r.desk('Ada', {}).messages, [])
+  r.clear('Ada')
+  assert.equal(r.desk('Ada', {}).tracking?.length, 0)
+  assert.equal(r.desk('Alan', {}).tracking?.length, 1)
+  assert.equal(r.rows('SELECT * FROM check_history').length, 1)
+  assert.throws(() => labelTracking(r, 'Ada', first.group, 'gone'), /no longer/)
+})
+
+test('two scheduled observations confirm the same crossing once. Manual refreshes never trigger a second alert', () => {
+  const { r, row, first, observe } = watchSetup()
+  const chat = '1234'
+  r.link(r.pair('Ada').code, chat)
+  const five = observe(300),
+    fifteen = observe(900)
+  updateLatest(r, 'Ada', observe(60))
+  updateLatest(r, 'Ada', observe(120))
+  assert.equal(row().periodic_id, first.id)
+  assert.equal(finishTracking(r, row(), five), undefined)
+  assert.equal(row().due, row().created + 900)
+  updateLatest(r, 'Ada', observe(1000))
+  const prior = row()
+  const event = finishTracking(r, prior, fifteen)
+  assert.equal(event?.chat, chat)
+  assert.equal(event?.item.kind, 'shift')
+  assert.equal(event?.item.checkId, fifteen.id)
+  assert.equal(row().latest_id, observe(1000).id)
+  assert.equal(finishTracking(r, prior, fifteen), undefined)
+  assert.equal(finishTracking(r, row(), observe(1800)), undefined)
+  assert.equal(r.desk('Ada', {}).messages.length, 1)
+  const recap = finishTracking(r, row(), observe(86400))
+  assert.equal(recap?.item.kind, 'recap')
+  assert.equal(row().due, null)
+  assert.deepEqual(
+    r.desk('Ada', {}).messages.map((x) => x.kind),
+    ['recap', 'shift'],
+  )
+  assert.equal(r.desk('Ada', {}).tracking![0].moments.length, 5)
+  assert.deepEqual(r.desk('other', {}).messages, [])
+})
+
+test('a reversal, an unverifiable reading or a repeated slot cannot manufacture a lasting shift', () => {
+  const { r, row, first, observe } = watchSetup()
+  const prior = observe(300)
+  const later = observe(900)
+  assert.equal(trackEvent(first, prior, observe(901, true), false), undefined)
+  const unknown = structuredClone(later)
+  unknown.current.balances[1] = null
+  assert.equal(trackEvent(first, prior, unknown, false), undefined)
+  assert.equal(trackEvent(first, prior, prior, false), undefined)
+  assert.throws(() => finishTracking(r, row(), observe(299)), /newer/)
+  finishTracking(r, row(), prior)
+  assert.throws(() => finishTracking(r, row(), prior), /newer/)
+  assert.equal(row().periodic_id, prior.id)
+  assert.deepEqual(r.desk('Ada', {}).messages, [])
+})
+
+test('saved watches share an alarm with full replays, retry failures and finish with a recap even without a change', async () => {
+  const { r, row, first, observe } = watchSetup()
+  const alarms: number[] = []
+  const storage = {
+    async getAlarm() {
+      return null
+    },
+    async setAlarm(n: number) {
+      alarms.push(n)
+    },
+    transactionSync<T>(fn: () => T) {
+      return fn()
+    },
+  } as unknown as DurableObjectStorage
+  const jobs = new Jobs(r, {}, storage)
+  await jobs.wake()
+  assert.equal(alarms[0], row().due! * 1000)
+  const due = () => r.run('UPDATE check_follows SET due=? WHERE user=?', now() - 1, 'Ada')
+  due()
+  jobs.checks.run = async () => {
+    throw new Error('offline')
+  }
+  await jobs.tick()
+  assert.equal(row().failures, 1)
+  assert.ok(row().due! > now())
+  assert.equal(r.desk('Ada', {}).tracking![0].delayed, true)
+  assert.equal(row().periodic_id, first.id)
+  due()
+  jobs.checks.run = async () => observe(86400, true)
+  await jobs.tick()
+  const desk = r.desk('Ada', {})
+  assert.equal(desk.tracking![0].delayed, false)
+  assert.equal(desk.tracking![0].due, null)
+  assert.equal(desk.messages.length, 1)
+  assert.equal(desk.messages[0].kind, 'recap')
+  assert.match(desk.messages[0].text, /6 of 10/)
+  await jobs.tick()
+  assert.equal(r.desk('Ada', {}).messages.length, 1)
 })

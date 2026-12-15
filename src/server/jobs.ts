@@ -1,4 +1,7 @@
 import { capture } from './capture'
+import { bestPool, checkPath } from '../shared/check'
+import { Checks } from './checks'
+import { finishTracking, type TrackingRow } from './tracking'
 import { observations } from './window'
 import { Problem, token, now, mapLimit } from './common'
 import type { Config } from './common'
@@ -13,6 +16,7 @@ import { deliver } from './telegram'
 export class Jobs {
   market: Market
   rpc: Rpc
+  checks: Checks
   constructor(
     private repo: Repository,
     private cfg: Config,
@@ -20,10 +24,11 @@ export class Jobs {
   ) {
     this.market = new Market(cfg, repo)
     this.rpc = new Rpc(cfg)
+    this.checks = new Checks(repo, this.market, this.rpc, !!cfg.COINGECKO_API_KEY)
   }
   async wake() {
     const due = this.repo.rows<{ d: number | null }>(
-      'SELECT min(due) d FROM receipts WHERE due IS NOT NULL',
+      'SELECT min(due) d FROM (SELECT min(due) due FROM receipts UNION ALL SELECT min(due) FROM check_follows)',
     )[0].d
     if (due === null) return
     const current = await this.storage.getAlarm()
@@ -73,9 +78,7 @@ export class Jobs {
   }
   async followMint(user: string, address: string) {
     const { pools } = await this.market.search(address)
-    const p =
-      pools.find((q) => q.address === address) ??
-      pools.filter((q) => q.mint === address).sort((a, b) => b.liquidity - a.liquidity)[0]
+    const p = bestPool(pools, address)
     if (!p) throw new Problem(404, 'No active pool with that base mint.')
     const tape = await this.market.tape(p.address)
     const t = tape.trades.findLast((x) => x.time <= now() - FINALITY_BUFFER)
@@ -186,13 +189,47 @@ export class Jobs {
     if (error) throw error
     r.run('UPDATE receipts SET failures=0,issue=NULL WHERE id=?', t.id)
   }
+  private async observe(row: TrackingRow) {
+    const r = this.repo
+    try {
+      // The shared result is self-contained and compares to the saved check.
+      // finishTracking separately verifies the preceding scheduled observation.
+      const first = this.checks.get(row.first_id)
+      const fresh = await this.checks.run(first.pool.address, null, first)
+      const event = this.storage.transactionSync(() => finishTracking(r, row, fresh))
+      if (event && r.chat(event.user) === event.chat) {
+        const ok = await deliver(this.cfg, {
+          chat: event.chat,
+          text: [
+            event.item.symbol + ' · ' + event.item.title,
+            event.item.text,
+            this.cfg.PUBLIC_ORIGIN + checkPath(fresh.id),
+          ].join('\n'),
+        })
+        if (!ok) r.put('telegram-failed:' + event.user, true, 86400)
+      }
+    } catch {
+      const next = now() + Math.min(15 * 2 ** Math.min(row.failures, 6), 900)
+      r.run(
+        'UPDATE check_follows SET failures=failures+1,due=? WHERE generation=? AND due=?',
+        next > row.created + 90000 ? null : next,
+        row.generation,
+        row.due,
+      )
+    }
+  }
   async tick() {
     const r = this.repo
     const ticket = r.rows<Ticket>(
       'SELECT * FROM receipts WHERE due<=? ORDER BY due, rowid LIMIT 1',
       now(),
     )[0]
+    const follow = r.rows<TrackingRow>(
+      'SELECT * FROM check_follows WHERE due<=? ORDER BY due, rowid LIMIT 1',
+      now(),
+    )[0]
     try {
+      if (follow && (!ticket || follow.due! <= ticket.due!)) return await this.observe(follow)
       if (ticket) await this.update(ticket)
     } catch (error) {
       if (ticket) {

@@ -109,10 +109,12 @@ export type Message = {
   title: string
   text: string
   read: boolean
-  kind: 'arrival' | 'departure' | 'concentration'
+  kind: 'arrival' | 'departure' | 'concentration' | 'shift' | 'recap'
+  checkId?: string
   min: number
 }
 export type DeskData = {
+  tracking?: import('./check').Tracked[]
   watches: Watch[]
   pending?: Progress[]
   messages: Message[]

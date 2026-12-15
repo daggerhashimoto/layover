@@ -8,7 +8,11 @@ The app uses one SQLite-backed Cloudflare Durable Object. [Alarms](https://devel
 
 Each anonymous session has a random HTTP-only cookie. The database stores its hash as the private identifier. Cookies on HTTPS have the Secure flag. Clearing cookies loses access to that desk. Use Help → Clear my private data before leaving a shared device. The action deletes follows, private labels, inbox and Telegram pairing. Receipts contain public pool and account evidence, and anyone with a link can inspect them.
 
-The cookie lasts 180 days. Dynamic receipts are eligible for cleanup 30 days after their last refresh. The three bundled examples remain available. Inbox messages expire after 30 days. Pairing links last 10 minutes and are single use. Clearing a cookie alone does not delete server records.
+The cookie lasts 180 days. Dynamic receipts are eligible for cleanup 30 days after their last refresh. A quick check lasts 30 days from creation or saving. The three bundled replays and recorded three-reading watch remain available. Inbox messages expire after 30 days. Pairing links last 10 minutes and are single use. Clearing a cookie alone does not delete server records.
+
+Quick checks use a per-pool cache for 25 seconds. A manual refresh is tied to the selected snapshot. A scheduled reading compares the group with its saved baseline. The scheduler keeps the prior scheduled reading separate so a user pressing **Check again** cannot trigger an alert by repetition. In-progress jobs check the watch generation before recording history or delivering an event. Each browser can run 12 active buyer watches. Completed watches remain available for comparison until expiry. The confirmation and recap are stored before any optional delivery attempt.
+
+When configuring a dedicated Solana provider, enable finalized parsed transactions, address history and [batched account reads](https://solana.com/docs/rpc/http/getmultipleaccounts). The Worker checks the returned slot, owner, mint and decimals. A recheck can succeed during a market feed outage. In that case the latest pool price is left blank.
 
 ## Deploy a separate Worker
 
@@ -32,7 +36,15 @@ Browser follows and inbox delivery work without Telegram. To enable a dedicated 
 
 The setup command refuses to replace a different webhook. It generates a random webhook secret when one is omitted. The script passes secret values to Wrangler on standard input. See the [Telegram Bot API](https://core.telegram.org/bots/api#setwebhook) for delivery details.
 
-Choose **Following → Telegram → Create private link**. Start the bot from that link in a private chat. Incoming messages must have the correct webhook secret, a new update ID and a matching private sender and chat. The bot supports `/watch <mint-or-pool>`, `/list`, `/stop <receipt-id>` and `/unlink`. For a mint, it picks the highest-liquidity matching indexed pool and its most recent settled group of 13 buys. Use the web picker to choose a specific trade.
+Choose **Following → Telegram → Create private link**. Start the bot from that link in a private chat. Incoming messages must have the correct webhook secret, a new update ID and a matching private sender and chat. The Worker acknowledges the update before processing the checks. A [forwarded message](https://core.telegram.org/bots/api#message) or a caption can request a lookup. It cannot run a command. Telegram and the bot receive the forwarded content. Only the extracted identifier goes to market search. Private labels stay out of replies.
+
+| Message | Effect |
+| --- | --- |
+| One mint, pool or forwarded tip | Look up the token and reply with the snapshot and evidence link. No automatic subscription. |
+| `/save <check-id>` | Watch that exact buyer group for a day. |
+| `/again <check-id>` | Request a fresh observation of the same accounts. |
+| `/watch <mint-or-pool>` | Start the original full replay of the latest settled 13 buys in that pool. A mint uses the deepest matching indexed pool. |
+| `/list`, `/stop <id>`, `/unlink` | Review saved groups, remove one, or disconnect Telegram. |
 
 The in-app message is written before Telegram delivery. A failed delivery leaves it in Inbox and shows a warning on Following. This integration is optional. The bundled tests simulate Telegram and do not send messages.
 

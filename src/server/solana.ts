@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { POOL_RE, SIG_RE } from '../shared/types'
 import type { Step, Buy, Print, Pool } from '../shared/types'
+import type { Buyer } from '../shared/check'
 import { Problem, sleep } from './common'
 import type { Config } from './common'
 import type { Market } from './market'
@@ -156,6 +157,47 @@ export function step(tx: Tx | null, account: string, owner: string, mint: string
 }
 
 export type Call = { kind: 'tx' | 'history'; key: string }
+
+const tokenData = z.object({
+  owner: z.enum([
+    'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA',
+    'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb',
+  ]),
+  data: z.object({
+    parsed: z.object({
+      type: z.literal('account'),
+      info: z.object({
+        owner: z.string(),
+        mint: z.string(),
+        tokenAmount: z.object({ amount: z.string().regex(/^\d+$/), decimals: z.number().int() }),
+      }),
+    }),
+  }),
+})
+export function decodeBalances(raw: unknown, buyers: Buyer[], mint: string, minSlot: number) {
+  const accounts = z
+    .object({
+      context: z.object({ slot: z.number().int().min(minSlot) }),
+      value: z.array(z.unknown()).length(buyers.length),
+    })
+    .safeParse(raw)
+  if (!accounts.success)
+    throw new Problem(503, 'Solana did not return a complete balance check. Please try again.')
+  const balances = accounts.data.value.map((value, i) => {
+    // A null account is absent at this finalized slot. A different owner or
+    // mint, or an unreadable account, is never treated as a zero balance.
+    if (value === null) return '0'
+    const decoded = tokenData.safeParse(value)
+    if (!decoded.success) return null
+    const info = decoded.data.data.parsed.info
+    const b = buyers[i]
+    return info.owner === b.owner && info.mint === mint && info.tokenAmount.decimals === b.decimals
+      ? info.tokenAmount.amount
+      : null
+  })
+  return { slot: accounts.data.context.slot, balances }
+}
+
 // BlockVectra's keyless path explicitly offers both history methods at
 // three requests/second. One shared object paces all of this app's reads.
 const publicRpc = [
@@ -243,6 +285,15 @@ export class Rpc {
       { encoding: 'jsonParsed', commitment: 'finalized', maxSupportedTransactionVersion: 1 },
     ])
     return compactTx(raw, signature)
+  }
+  async balances(buyers: Buyer[], mint: string, minSlot: number) {
+    if (!buyers.length || buyers.length > 100 || buyers.some((b) => !POOL_RE.test(b.account)))
+      throw new Problem(400, 'Invalid group of token accounts.')
+    const raw = await this.read('getMultipleAccounts', [
+      buyers.map((b) => b.account),
+      { encoding: 'jsonParsed', commitment: 'finalized', minContextSlot: minSlot },
+    ])
+    return decodeBalances(raw, buyers, mint, minSlot)
   }
   async history(account: string, from: number, to: number): Promise<History> {
     if (!POOL_RE.test(account)) throw new Problem(400, 'Invalid token account.')

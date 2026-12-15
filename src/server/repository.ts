@@ -8,6 +8,8 @@ import { recording } from './records'
 import { enabled } from './telegram'
 import { CLOCK } from '../shared/types'
 import { FINALITY_BUFFER } from './pipeline'
+import { listTracking } from './tracking'
+import { CHECK_DAYS } from '../shared/check'
 
 export type Ticket = {
   id: string
@@ -47,6 +49,15 @@ export class Repository implements Store {
         user TEXT, id TEXT, min REAL, mode TEXT, created INTEGER, through INTEGER, PRIMARY KEY(user,id)
       );
       CREATE INDEX IF NOT EXISTS viewers ON follows(id);
+      CREATE TABLE IF NOT EXISTS check_follows (
+        user TEXT, group_id TEXT, first_id TEXT, latest_id TEXT, periodic_id TEXT,
+        generation TEXT UNIQUE, created INTEGER, due INTEGER, failures INTEGER DEFAULT 0,
+        PRIMARY KEY(user,group_id)
+      );
+      CREATE INDEX IF NOT EXISTS group_schedule ON check_follows(due);
+      CREATE TABLE IF NOT EXISTS check_history (
+        generation TEXT, id TEXT, at INTEGER, kept INTEGER, unknown INTEGER, PRIMARY KEY(generation,id)
+      );
       CREATE TABLE IF NOT EXISTS labels (user TEXT, id TEXT, label TEXT, PRIMARY KEY(user,id));
       CREATE TABLE IF NOT EXISTS messages (
         user TEXT, id TEXT, kind TEXT, item TEXT, time INTEGER, seen INTEGER DEFAULT 0,
@@ -95,12 +106,14 @@ export class Repository implements Store {
     this.run('DELETE FROM facts WHERE expires<=?', n)
     this.run('DELETE FROM limits WHERE expires<=?', n)
     this.run('DELETE FROM pairs WHERE expires<=?', n)
+    this.run('DELETE FROM check_follows WHERE created<=?', n - CHECK_DAYS * DAY)
+    this.run('DELETE FROM check_history WHERE generation NOT IN (SELECT generation FROM check_follows)')
     this.run('DELETE FROM receipts WHERE expires<=? AND due IS NULL', n)
     this.run(
       "DELETE FROM follows WHERE id NOT IN ('santa','trump','penguin') AND id NOT IN (SELECT id FROM receipts)",
     )
     this.run(
-      'DELETE FROM labels WHERE NOT EXISTS (SELECT 1 FROM follows f WHERE f.user=labels.user AND f.id=labels.id)',
+      'DELETE FROM labels WHERE NOT EXISTS (SELECT 1 FROM follows f WHERE f.user=labels.user AND f.id=labels.id) AND NOT EXISTS (SELECT 1 FROM check_follows c WHERE c.user=labels.user AND c.generation=labels.id)',
     )
     this.run('DELETE FROM messages WHERE time<?', n - 30 * DAY)
   }
@@ -264,6 +277,7 @@ export class Repository implements Store {
       messages,
       pending,
       watches: this.list(user),
+      tracking: listTracking(this, user),
       telegram: {
         enabled: enabled(cfg),
         linked: !!this.chat(user),
@@ -304,6 +318,12 @@ export class Repository implements Store {
     for (const r of this.rows<{ id: string }>('SELECT id FROM follows WHERE user=?', user))
       this.unsubscribe(user, r.id)
     this.unlink(user)
+    this.run('DELETE FROM labels WHERE user=?', user)
+    this.run(
+      'DELETE FROM check_history WHERE generation IN (SELECT generation FROM check_follows WHERE user=?)',
+      user,
+    )
+    this.run('DELETE FROM check_follows WHERE user=?', user)
     this.run('DELETE FROM messages WHERE user=?', user)
   }
 }

@@ -23,6 +23,14 @@ import type { DeskData, Move, Watch, Preferences, LinkResult } from '../src/shar
 import { brief, pct } from '../src/shared/analysis'
 import { api, clock, date, errorText, jump, navigate, timeAgo } from './lib'
 import { Avatar, CopyButton, Modal, Switch, Warning } from './pieces'
+import { TrackingList } from './Tracking'
+import {
+  checkPath,
+  EXAMPLE_SECOND,
+  checkBrief,
+  isExample,
+  type Check as BuyerCheck,
+} from '../src/shared/check'
 
 export type Save = (id: string, settings: Preferences | null) => Promise<void>
 const modes = [
@@ -156,18 +164,19 @@ export function WatchSheet({
 
 export function Share({
   m,
-  elapsed,
-  min,
+  elapsed = 0,
+  min = 0,
   close,
 }: {
-  m: Move
-  elapsed: number
-  min: number
+  m: Move | BuyerCheck
+  elapsed?: number
+  min?: number
   close: () => void
 }) {
   const [live, set] = useState(false)
-  const url = location.origin + jump(m.id, live ? undefined : elapsed, min)
-  const summary = brief(m, elapsed, min)
+  const quick = 'buyers' in m
+  const url = location.origin + (quick ? checkPath(m.id) : jump(m.id, live ? undefined : elapsed, min))
+  const summary = quick ? checkBrief(m) : brief(m, elapsed, min)
   const [poster, setPoster] = useState('')
   const [warning, show] = useState(false)
   useEffect(() => {
@@ -189,10 +198,10 @@ export function Share({
     }
   }, [m.id, url, elapsed, min])
   return (
-    <Modal title="Share a receipt" close={close}>
+    <Modal title={quick ? 'Share this buyer check' : 'Share a receipt'} close={close}>
       <p className="smallCopy">
-        Anyone with this link can inspect the public account data and save their own watch. Your inbox and
-        other follows stay private.
+        Anyone with this link can check the public accounts. Your labels, Inbox and Following list stay
+        private.
       </p>
       {poster ? (
         <img className="poster" src={poster} alt={summary} />
@@ -202,7 +211,7 @@ export function Share({
         </div>
       )}
       {warning && <p className="helper">Image export unavailable. The link and text still work.</p>}
-      {!m.recorded && (
+      {!quick && !m.recorded && (
         <Switch on={live} toggle={() => set(!live)}>
           Open the latest available checkpoint
         </Switch>
@@ -213,7 +222,11 @@ export function Share({
       </div>
       <div className="row spread exportActions">
         {poster && (
-          <a href={poster} download={'layover-' + m.id + '-' + elapsed + '.png'} className="text">
+          <a
+            href={poster}
+            download={'layover-' + m.id + '-' + (quick ? m.current.at : elapsed) + '.png'}
+            className="text"
+          >
             <Download size={15} /> Save PNG
           </a>
         )}
@@ -223,9 +236,13 @@ export function Share({
         </a>
       </div>
       <p className="helper">
-        {m.recorded
-          ? 'Recorded example · fixed through ' + duration(m.points.at(-1)!.elapsed) + '.'
-          : 'This link lasts 30 days after the last update. Active follows keep the receipt current for its first 24 hours.'}
+        {quick
+          ? isExample(m.id)
+            ? 'This recorded example has three fixed readings.'
+            : 'This link opens the exact reading above for 30 days.'
+          : m.recorded
+            ? 'Recorded example · fixed through ' + duration(m.points.at(-1)!.elapsed) + '.'
+            : 'This link lasts 30 days after the last update. Active follows keep the receipt current for its first 24 hours.'}
       </p>
     </Modal>
   )
@@ -329,10 +346,12 @@ export function Following({
   d,
   open,
   telegram,
+  refresh,
 }: {
   d: DeskData
   open: () => void
   telegram: () => void
+  refresh: () => void
 }) {
   return (
     <div className="page">
@@ -342,12 +361,14 @@ export function Following({
           <h1>Following</h1>
         </div>
         <div className="row">
-          <button className="btn" onClick={telegram}>
-            <Send size={16} />
-            {d.telegram.linked ? 'Telegram linked' : 'Telegram'}
-          </button>
+          {d.telegram.enabled && (
+            <button className="btn" onClick={telegram}>
+              <Send size={16} />
+              {d.telegram.linked ? 'Telegram linked' : 'Telegram'}
+            </button>
+          )}
           <button onClick={open} className="btn primary">
-            <Plus size={17} /> New move
+            <Plus size={17} /> New check
           </button>
         </div>
       </div>
@@ -356,6 +377,7 @@ export function Following({
           Telegram couldn’t deliver a recent alert. Your inbox still has the update.
         </p>
       )}
+      {!!d.tracking?.length && <TrackingList list={d.tracking} refresh={refresh} />}
       {d.pending?.map((job) => (
         <button className="inboxRow" key={job.id} onClick={() => navigate(jump(job.id))}>
           <Avatar symbol={job.symbol ?? '?'} />
@@ -436,16 +458,16 @@ export function Following({
           <Sources watches={d.watches} />
         </>
       ) : (
-        !d.pending?.length && (
+        !d.pending?.length &&
+        !d.tracking?.length && (
           <div className="blank">
             <Bookmark size={28} />
             <h2>Your first move starts here.</h2>
             <p>
-              Pick a market moment, then follow the accounts behind it. We’ll keep checking while you’re
-              away.
+              Paste a token and tap “Watch for 24h”. You’ll see what changed for those same buyers here.
             </p>
             <button className="btn primary" onClick={open}>
-              Explore markets <ArrowRight size={16} />
+              Check a token <ArrowRight size={16} />
             </button>
           </div>
         )
@@ -454,7 +476,7 @@ export function Following({
   )
 }
 
-export function Inbox({ d, read }: { d: DeskData; read: () => void }) {
+export function Inbox({ d, read }: { d: DeskData; read: (key?: string) => void }) {
   return (
     <div className="page">
       <div className="row between pageHead">
@@ -463,7 +485,7 @@ export function Inbox({ d, read }: { d: DeskData; read: () => void }) {
           <h1>Inbox</h1>
         </div>
         {d.messages.some((x) => !x.read) && (
-          <button className="btn" onClick={read}>
+          <button className="btn" onClick={() => read()}>
             <MailOpen size={16} /> Mark all read
           </button>
         )}
@@ -474,12 +496,16 @@ export function Inbox({ d, read }: { d: DeskData; read: () => void }) {
             <button
               key={x.key}
               className="inboxRow"
-              onClick={() => navigate(jump(x.id, x.elapsed, x.min))}
+              onClick={() => {
+                if (!x.read) read(x.key)
+                navigate(x.checkId ? checkPath(x.checkId) : jump(x.id, x.elapsed, x.min))
+              }}
             >
               <Avatar symbol={x.symbol} />
               <div>
                 <div className="cap">
-                  {x.symbol} · {timeAgo(x.time)} · {duration(x.elapsed)}{' '}
+                  {x.symbol} · {timeAgo(x.time)}
+                  {!x.checkId && ' · ' + duration(x.elapsed)}{' '}
                   {!x.read && <span className="mint"> · New</span>}
                 </div>
                 <h3>{x.title}</h3>
@@ -494,11 +520,14 @@ export function Inbox({ d, read }: { d: DeskData; read: () => void }) {
           <Bell size={28} />
           <h2>No changes to report.</h2>
           <p>
-            Only followed moves can send an update. We wait for a change to persist across two
-            checkpoints.
+            Watch a group for 24 hours to get a recap here. We’ll also flag the first change that lasts
+            two scheduled checks.
           </p>
           <button className="btn" onClick={() => navigate('/following')}>
             View Following <ArrowRight size={16} />
+          </button>
+          <button className="text" onClick={() => navigate(checkPath(EXAMPLE_SECOND))}>
+            See a real change <ArrowRight size={15} />
           </button>
         </div>
       )}
@@ -532,10 +561,10 @@ export function Telegram({ d, refresh, close }: { d: DeskData; refresh: () => vo
         <>
           <p className="smallCopy">
             {config.linked
-              ? 'Your private Telegram chat receives change alerts. Disconnect at any time here or with /unlink.'
+              ? 'Forward a tip or paste a token address to check its buyers. Use /save with the check ID to watch them. Disconnect with /unlink.'
               : 'Connect a private chat with @' +
                 config.bot +
-                ' for the same alerts as your browser inbox. Use /watch and a mint, /list or /stop and the receipt ID.'}
+                ' to check a forwarded tip or get updates. Telegram receives the message you send. Only forward text you’re comfortable sharing.'}
           </p>
           {config.linked ? (
             <button className="btn full" onClick={pair} disabled={busy}>
@@ -579,17 +608,35 @@ export function Help({ close, clear }: { close: () => void; clear: () => void })
   const [confirm, show] = useState(false)
   return (
     <Modal title="How Layover works" close={close}>
-      <a className="btn full" href="/layover-demo.mp4" target="_blank" rel="noreferrer">
-        Watch the demo · 1m 52s <ExternalLink size={15} />
-      </a>
       <div className="guide">
+        <div>
+          <Radio />
+          <div>
+            <b>Check a token</b>
+            <p>
+              Paste a Solana address or choose a token. We look at recent buys and check each receiving
+              account. If it added 100 tokens, it counts when it’s still at least 50 above its starting
+              balance. Transfers and later deposits can change the result.
+            </p>
+          </div>
+        </div>
+        <div>
+          <Bell />
+          <div>
+            <b>Watch the same buyers</b>
+            <p>
+              Watch for 24 hours to get a recap in this browser. If a buyer crosses halfway and stays
+              there for two scheduled checks, we send one early update to your Inbox.
+            </p>
+          </div>
+        </div>
         <div>
           <Clock3 />
           <div>
             <b>Choose the moment</b>
             <p>
-              Search for a Solana market and select a settled trade. Layover saves the buys leading up to
-              that moment.
+              For a detailed replay, use “Pick a trade”. Select a market and time. A replay counts any
+              increase above the starting balance, with an optional $5 minimum.
             </p>
           </div>
         </div>
@@ -603,19 +650,10 @@ export function Help({ close, clear }: { close: () => void; clear: () => void })
             </p>
           </div>
         </div>
-        <div>
-          <Bell />
-          <div>
-            <b>Follow the change</b>
-            <p>
-              Checks run at 5, 10, 15, 20, 30 and 60 minutes, then 2, 4, 8 and 24 hours. A second
-              qualifying observation can trigger an update. A concentration alert needs at least three
-              originals, a flat or rising net increase, and a fall of 30% or more when excluding the
-              largest buyer.
-            </p>
-          </div>
-        </div>
       </div>
+      <a className="btn full" href="/layover-demo.mp4" target="_blank" rel="noreferrer">
+        Watch the demo · Full replay · 1m 52s <ExternalLink size={15} />
+      </a>
       <p className="helper">
         A private cookie identifies your browser. Clearing it loses access to your follows. Market
         receipts contain public blockchain data and are accessible by link. This is research, and no

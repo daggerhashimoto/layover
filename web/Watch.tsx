@@ -664,7 +664,7 @@ export function Help({ close, clear }: { close: () => void; clear: () => void })
         </div>
       </div>
       <a className="text fullReplayLink" href="/layover-demo.mp4" target="_blank" rel="noreferrer">
-        Watch the demo · Full replay · 1m 52s <ExternalLink size={15} />
+        Watch the demo · Buyer check to replay · 2m 39s <ExternalLink size={15} />
       </a>
       <p className="helper">
         No wallet needed. A private cookie keeps your follows in this browser. Clearing it removes access.

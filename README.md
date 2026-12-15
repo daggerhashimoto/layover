@@ -4,22 +4,22 @@
 
 Paste a Solana token address or a tip containing one. Layover checks a small group of recent buyers, shows how many still have at least half their purchase above their starting balance, and follows the same accounts for a day if you choose. No wallet needed.
 
-[Watch the 43-second buyer check](web/public/layover-tour.mp4) · [Captions](web/public/layover-tour.vtt) · [View an exported receipt](docs/buyer-receipt.png)
+[Open Layover](https://layover-solana.cagindonmez.workers.dev/) · [Watch the 2m 39s walkthrough](https://layover-solana.cagindonmez.workers.dev/layover-demo.mp4) · [Captions](web/public/layover-demo.vtt) · [View an exported receipt](docs/buyer-receipt.png)
 
 ![Layover’s buyer check with a jet taking off over a runway drawn in ASCII](docs/home.png)
 
 ## Try the buyer check
 
-Start the [local app](#run-locally). The hosted links below show the earlier full replay. The buyer check runs from this checkout.
+[Watch a 43-second buyer check](https://layover-solana.cagindonmez.workers.dev/layover-tour.mp4) · [Captions](web/public/layover-tour.vtt) · [Run locally](#run-locally)
 
-1. [Open Home](http://127.0.0.1:8788/). Paste an address or select a trending token. If you only know the symbol, confirm the mint before continuing.
+1. [Open Home](https://layover-solana.cagindonmez.workers.dev/). Paste an address or select a trending token. If you only know the symbol, confirm the mint before continuing.
 2. Select a line to see the wallet, purchase transactions and exact token amounts. **Check again** reads those same accounts.
 3. Choose **Watch for 24h**. Add a private label such as *Morning chat* to compare tips in **Following**. An early change must appear at two scheduled checks. A recap arrives in **Inbox** after a day even if the count never changed.
 4. **Share** copies a timestamped result or exports a PNG with a QR code. Labels and watches stay private. Localhost links and QR codes point back to the local app.
 
 ### A count that hid two changes
 
-Open the [first reading](http://127.0.0.1:8788/check/9935df3d76b2cc7cdc75d1ca), then select **+5 min**. Six of ten buyers held at least half in both readings. The $0.20 buyer dropped below half and the $134.52 buyer rose above it. The original token amount covered by their balances rose from **16% to 66%**. Exclude the largest buyer and the rest stayed near **38%**. At **+15 min** the same two changes triggered one inbox alert.
+Open the [first reading](https://layover-solana.cagindonmez.workers.dev/check/9935df3d76b2cc7cdc75d1ca), then select **+5 min**. Six of ten buyers held at least half in both readings. The $0.20 buyer dropped below half and the $134.52 buyer rose above it. The original token amount covered by their balances rose from **16% to 66%**. Exclude the largest buyer and the rest stayed near **38%**. At **+15 min** the same two changes triggered one inbox alert.
 
 ![Two accounts cross the halfway mark while the group count stays flat](docs/quick-check.png)
 
@@ -27,7 +27,7 @@ The [first two readings](recordings/shift.json) and [confirmation](recordings/co
 
 ## Full trade replays
 
-[Open the hosted replay](https://layover-solana.cagindonmez.workers.dev/r/santa?t=900&min=0) · [Watch the 1m 52s replay demo](https://layover-solana.cagindonmez.workers.dev/layover-demo.mp4)
+[Open the 15-minute replay](https://layover-solana.cagindonmez.workers.dev/r/santa?t=900&min=0) · [Jump to the replay in the walkthrough](https://layover-solana.cagindonmez.workers.dev/layover-demo.mp4#t=115)
 
 Use **Pick a trade** to investigate a particular alert. This view follows later arrivals as well as the original buyers. It counts any increase over a starting balance by default and has an optional $5 minimum. The quick buyer check uses the half-purchase rule.
 
@@ -63,6 +63,8 @@ In the [TWO observation](https://layover-solana.cagindonmez.workers.dev/r/f82708
 ![Earlier interface showing a real inbox alert from two consecutive Solana balance checks](docs/inbox.png)
 
 ## Design
+
+The [Night Flight release](https://github.com/kimbotai1337/layover/releases/tag/night-flight) includes the private X brand kit, offline post editor, launch clips and original founder demo with audio and captions.
 
 The [runway](web/Runway.tsx) renders an original night scene as characters using [Bayer ASCII Art](https://github.com/kimbotai1337/kimbot-skills/tree/main/skills/bayer-ascii-art). Runway lights and reflections pause offscreen and respect reduced motion. The aircraft lights up during a lookup.
 

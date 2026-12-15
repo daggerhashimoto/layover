@@ -7,6 +7,29 @@ const replay = async (p: Page) => {
   await p.goto('/r/santa')
   await expect(p.getByRole('heading', { name: /Only 4 in common/ })).toBeVisible()
 }
+test('shared replay opens at the advertised checkpoint with its own preview', async ({ page }) => {
+  await page.goto('/r/santa?t=900&min=0')
+  await expect(page.getByRole('heading', { name: /Only 4 in common/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: '+15m', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
+    'content',
+    /4 of 13 original accounts/,
+  )
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    'content',
+    'summary_large_image',
+  )
+  const image = await page.locator('meta[property="og:image"]').getAttribute('content')
+  const url = new URL(image!)
+  expect(url.protocol).toBe('https:')
+  const preview = await page.request.get(url.pathname)
+  expect(preview.headers()['content-type']).toContain('image/png')
+  const { width, height } = PNG.sync.read(await preview.body())
+  expect([width, height]).toEqual([1600, 900])
+})
 test('timeline, threshold, exclusion, path exploration, and direct receipt link', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
@@ -136,7 +159,7 @@ test('small screens, chart navigation, and keyboard access', async ({ page }) =>
     'href',
     '/layover-tour.mp4',
   )
-  await expect(page.getByRole('link', { name: /Watch the demo/ })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: /Watch the demo.*2m 39s/ })).toHaveAttribute(
     'href',
     '/layover-demo.mp4',
   )

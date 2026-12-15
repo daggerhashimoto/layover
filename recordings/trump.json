@@ -1,0 +1,1100 @@
+{
+  "id": "trump",
+  "pool": {
+    "address": "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9",
+    "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+    "symbol": "TRUMP",
+    "quote": "USDC",
+    "venue": "Meteora",
+    "name": "OFFICIAL TRUMP",
+    "price": 0.7454110838644421,
+    "buys": 13,
+    "sells": 0,
+    "volume": 2654.0569116221677,
+    "liquidity": 0,
+    "change": 0
+  },
+  "at": 1797341310,
+  "slot": 481823893,
+  "decimals": 6,
+  "source": "GeckoTerminal",
+  "sample": 13,
+  "anchorSig": "GSYb6LavDjJKgDxhHdZgVkr4aFtySRzwCc6ttfWdVBhqus2C5aXUoVnfbsYBBiXdsV2534whsFEzYjAycbmvnfG",
+  "recorded": true,
+  "stamp": 1797342510,
+  "original": [
+    {
+      "sig": "vqm4KTRW32CkBTLMHr4QoFyP74i9m1uLDydtbPDqy4eLP67z1ukbWYMorjToEWHQXRNsVFgEhhodyTQ3cHfkRHh",
+      "slot": 481823179,
+      "time": 1797341152,
+      "side": "buy",
+      "usd": 807.3159211881875,
+      "price": 0.7431686797039798,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "1086315857"
+    },
+    {
+      "sig": "2V6Z2GWDHpkeU7cjwPbkyG2hN9U9wtrE2UcDGhg1ac1QVVahpv5ur9ApUkQSridkfR6dFRe6z8xog7tzptVHfWAs",
+      "slot": 481823265,
+      "time": 1797341171,
+      "side": "buy",
+      "usd": 10.598674634238737,
+      "price": 0.7431615770962295,
+      "outcome": "pass"
+    },
+    {
+      "sig": "5GjERNpqXsviKVFhPBhkjB3A1hBpULcTfHbVwsHRVopUAxHiCgc3iGaQJ6ga4GpvQ3jXn5YoNfT4SL6tuN8dJY1c",
+      "slot": 481823371,
+      "time": 1797341194,
+      "side": "buy",
+      "usd": 0.43054679169280546,
+      "price": 0.7431459215868722,
+      "outcome": "pass"
+    },
+    {
+      "sig": "2nQivnBPZSVo98RigzkBQGXS5YPNz2NjvAFQpUAKfwF5chLLvxVKDHUAP63zFr4yabmLfVocGUfz6ZQvAp881QpJ",
+      "slot": 481823442,
+      "time": 1797341210,
+      "side": "buy",
+      "usd": 343.3827496798452,
+      "price": 0.7438929713609591,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "461602358"
+    },
+    {
+      "sig": "4M2qkwubNYUWoihFoqiG4UWZgiJqzJLeX1zmNKRBkTWVYh9vjJ4h5tpMAf23NrR8fwZvdJY34j9QEHrwpWXFf2aY",
+      "slot": 481823442,
+      "time": 1797341210,
+      "side": "buy",
+      "usd": 336.40657638602494,
+      "price": 0.7438929811058572,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "452224426"
+    },
+    {
+      "sig": "2nhMFWZJB8PopH17ujwbvpjhiZxaYrDvJyer6r6PSM3qhYr36m2bRBG6CoCG3PjUSjfEgoEhNxZwMRQBDMnm14pW",
+      "slot": 481823513,
+      "time": 1797341226,
+      "side": "buy",
+      "usd": 179.4449343445416,
+      "price": 0.7439023350438992,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "241221093"
+    },
+    {
+      "sig": "JcHJVRo9aNdrABb9iYy3JUtvprsUKiXfFUMzyrEQzV1wQt1gb1SBq19biwUkGGSCBycXrKj9b13ox4FLkqpctFG",
+      "slot": 481823557,
+      "time": 1797341236,
+      "side": "buy",
+      "usd": 2.418878756597683,
+      "price": 0.744041221949081,
+      "outcome": "pass"
+    },
+    {
+      "sig": "4c119ct3817SF8WLur1qoQpuVvrXGHVVHtNs29SZoRPs4bbkxS2qVS2LtNbL4WUjQ8g5VhxbUCSGDtxopoiC7Mum",
+      "slot": 481823600,
+      "time": 1797341245,
+      "side": "buy",
+      "usd": 262.6255918370197,
+      "price": 0.7448103161690187,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "352607350"
+    },
+    {
+      "sig": "25sVCbQo696SL9p251hPrq7MDJabWNPmAAs9wpkq4cYhMQBpk3BkLKLmR4364KURjH2RKRVtP4tQA9j8x1EnCLd7",
+      "slot": 481823601,
+      "time": 1797341245,
+      "side": "buy",
+      "usd": 199.01514404950694,
+      "price": 0.7448103154378475,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "267202454"
+    },
+    {
+      "sig": "3MwwzYD3wdW2HSFhybqrmigFMwhNhW3zmkgrWwB9nZcyzeXZrnKKHAdyj32Hb4MstCfeK3f3jiWoQgAqZezX7NsM",
+      "slot": 481823601,
+      "time": 1797341245,
+      "side": "buy",
+      "usd": 175.99477903914155,
+      "price": 0.7448103147538253,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "236294766"
+    },
+    {
+      "sig": "5iUadEG37WfUWTocghDP43rChHqC4WzeLTo6S719NtLENAAjKammpVMkXbcveczhrH47JyAHiSE9e4WoooFNyqqL",
+      "slot": 481823603,
+      "time": 1797341246,
+      "side": "buy",
+      "usd": 221.35026211613334,
+      "price": 0.7448103139666798,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "297190114"
+    },
+    {
+      "sig": "2bZvtMt5JaAa5cH8mfMSP8oVKAFxofVcqHakFYioL9LHgxyubW476dK1r4MfyRWMJcxDZZ52vK6vz2XtaUQY7xDS",
+      "slot": 481823604,
+      "time": 1797341246,
+      "side": "buy",
+      "usd": 2.9108425376885685,
+      "price": 0.7448103631443924,
+      "outcome": "pass"
+    },
+    {
+      "sig": "GSYb6LavDjJKgDxhHdZgVkr4aFtySRzwCc6ttfWdVBhqus2C5aXUoVnfbsYBBiXdsV2534whsFEzYjAycbmvnfG",
+      "slot": 481823893,
+      "time": 1797341310,
+      "side": "buy",
+      "usd": 112.16201026154911,
+      "price": 0.7454110838644421,
+      "outcome": "pass"
+    }
+  ],
+  "later": [
+    {
+      "sig": "2xPeHqDQZh499i1vh7Vz6ZD9Jb3jxMfRwyv1Ly45uTt6vQ4ftZ5Ady1oUy8Qii3sAuNaVqXPasyiQtyzr73duHvj",
+      "slot": 481824325,
+      "time": 1797341403,
+      "side": "buy",
+      "usd": 179.7862217226753,
+      "price": 0.7445993831464597,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "241453627"
+    },
+    {
+      "sig": "5qSm9Cyk5SSBRpf7YiTG8NrQnE4AjNtCGKeaQu5EQ7Lj3pji3Z6Qsg6zv15D5TgdysFo3ovQdmxPWD5im9rFNsKa",
+      "slot": 481824326,
+      "time": 1797341403,
+      "side": "buy",
+      "usd": 856.9007719445802,
+      "price": 0.7445686685782865,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "1150868695"
+    },
+    {
+      "sig": "7B4XU6kLveKcjvc7xNqFC7jaaGbdTqwKGMjfguVH6hJh4Cxp7WDk16HGJW5MbPYvtTURtbESc9fkVy9g7Rodzef",
+      "slot": 481824328,
+      "time": 1797341403,
+      "side": "buy",
+      "usd": 824.4490783313929,
+      "price": 0.7442330368085396,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "1107783500"
+    },
+    {
+      "sig": "5mAVQoJxY3oNB7MhwPt2JfQ2WzuvxshHqamBHXBKM7cpWTXMey1kZ4Bg3Y87484NNqKWG282Dg4XEXCSRf2VhyPJ",
+      "slot": 481824329,
+      "time": 1797341404,
+      "side": "buy",
+      "usd": 45.67080403791972,
+      "price": 0.7445709237036054,
+      "outcome": "pass"
+    },
+    {
+      "sig": "2TXrdTqASCygebddMBpZunPKs3idT5Ak4FMKXEVoxHNJx5xSk1T3ntXeUJF1u8U1tKQQ8hW6J62qEucoA3yvC38b",
+      "slot": 481824387,
+      "time": 1797341416,
+      "side": "buy",
+      "usd": 577.5253836716678,
+      "price": 0.7437442718550514,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "776510698"
+    },
+    {
+      "sig": "Z9WUbLyMW7WHpYGYNehE3zNr4jcpBaBrTJ5mPgt5ZVkopEquVRbWCyxxePKRJor64RLHk33dhiE8c7BrM1aav4m",
+      "slot": 481824387,
+      "time": 1797341416,
+      "side": "buy",
+      "usd": 192.26471367015773,
+      "price": 0.7431352962532612,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "258721009"
+    },
+    {
+      "sig": "3j36A9bjh4oGypYm8mYojYtjDRjFCspoVS922DBezzSc5a3xyo3v5mWrNXVAw1TLGU46aGpDJHmBf4vKsksCjBFu",
+      "slot": 481824396,
+      "time": 1797341418,
+      "side": "buy",
+      "usd": 85.08894577608713,
+      "price": 0.7424902669095541,
+      "outcome": "credit",
+      "account": "6Zcgupv58f9QNiy8BvfVQLFJFEbpQS8oW7wcEtcdbTSv",
+      "owner": "GJvewfRjqTUPtx6WsBSUnaFbdgXwgXnWfpDyLm65T4YA",
+      "gain": "114599409"
+    },
+    {
+      "sig": "4B2ysXkVHFmRBoSF5DzDUwYFthdbEcGY1FuFsm1HcfvVkojSatrXqj6ajc9VNZio2bRAbdLzG9WaQ3z6i5DytoYF",
+      "slot": 481824398,
+      "time": 1797341418,
+      "side": "buy",
+      "usd": 577.0867354745204,
+      "price": 0.743906322257907,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "775751890"
+    },
+    {
+      "sig": "4Hv1xiFaGEmG1Guk8gHNCfbEuQsPHDbVgiCeRE5fWGLtdJpWyU3A1SQZbqYn91LZ7edyh5Mb1aBeHFF4DYpjek7W",
+      "slot": 481824398,
+      "time": 1797341418,
+      "side": "buy",
+      "usd": 135.37428909830223,
+      "price": 0.743901709581117,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "181978731"
+    },
+    {
+      "sig": "3H5XAu3YXYJCtbFaX5ZkUY4jKjBf1aoxqJxveG3dvyzzyxUpYiWDk2Ae5DFJ9bRvGcKxtrWzgqPjyUi93MwUi1mw",
+      "slot": 481824399,
+      "time": 1797341419,
+      "side": "buy",
+      "usd": 148.04784381540972,
+      "price": 0.7438931926837834,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "199017608"
+    },
+    {
+      "sig": "wKs77LNX3hyFSgEHzUFoTSjZ7gEXhpzWx66V9cXZp9BSXvYXufgmH9PqTa31Kvz2VakdBXTFs9XdyxggrDyPC2P",
+      "slot": 481824476,
+      "time": 1797341436,
+      "side": "buy",
+      "usd": 577.0939002980649,
+      "price": 0.7424683022484324,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "777264024"
+    },
+    {
+      "sig": "26WKwXQJe4vrV4BqHrzanXjEyhxtbfCsaYV5kCYhbhciF1d2XAt24wXN9sQRKyjNQoadJnJmjhUBTHThjsXhw6UA",
+      "slot": 481824603,
+      "time": 1797341464,
+      "side": "buy",
+      "usd": 0.0011946585074278783,
+      "price": 0.7434091521019778,
+      "outcome": "pass"
+    },
+    {
+      "sig": "4pJBHVHzaC3obqrEBvjY4RUmEmZfiaPh2TZqiWjXErpmHz622dwcRM1bc4Mx4nyYEnf5XJhtvV8TgrRHWNyJduUm",
+      "slot": 481824605,
+      "time": 1797341464,
+      "side": "buy",
+      "usd": 0.001194423880041116,
+      "price": 0.7432631487499164,
+      "outcome": "pass"
+    },
+    {
+      "sig": "5L7zYDfFn4eNxyaeaBrNXi3TkvBSuSBicpUFoTbfq7ZwTEhVHNq9Vrv8Ye8E4QGgRAiJFbU8CAAg1d6waGx4aYyC",
+      "slot": 481824655,
+      "time": 1797341475,
+      "side": "buy",
+      "usd": 7.614967886255858,
+      "price": 0.7424166799508491,
+      "outcome": "pass"
+    },
+    {
+      "sig": "4QgrpYQgf7dBUCAj1w6S4njRCKUkpdF6VFSGxYq869Kabm6znmA2qywWdLPA3R8cKmt1tBwtyGHMVqyEF2WfP3M",
+      "slot": 481825800,
+      "time": 1797341723,
+      "side": "buy",
+      "usd": 165.4973738599353,
+      "price": 0.7431463001988204,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "222698241"
+    },
+    {
+      "sig": "5iyK1hTjdo2q87i8tJpWFuV1WQFPNazmMehH6GGxeQeEA3GbN9EyHNv3ZEP839piyhfhZWVKD19cMp261GL72jzL",
+      "slot": 481825801,
+      "time": 1797341723,
+      "side": "buy",
+      "usd": 395.7021668007718,
+      "price": 0.7431468433552778,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "532468341"
+    },
+    {
+      "sig": "3Y7ogLWSchtK6xXG2PTnqBLxvrVJPHdiieGXdHu4NCZrGTPXakqRyHsc8HmXHyV5PgvBhAayiHhWUkrNHHtDAzTP",
+      "slot": 481825803,
+      "time": 1797341723,
+      "side": "buy",
+      "usd": 45.639622094542204,
+      "price": 0.7431468614875325,
+      "outcome": "pass"
+    },
+    {
+      "sig": "5NW3rAUdTdzqjWWfGwrXqJ6v28woMLiiBbBnUjQuv22kn8FhbPvS3Zr7dgsqaA8Dk98KcHXEXfffJMCV3UGrBngP",
+      "slot": 481825803,
+      "time": 1797341723,
+      "side": "buy",
+      "usd": 231.7628753514552,
+      "price": 0.7431468451698094,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "311866863"
+    },
+    {
+      "sig": "2H2QBwJuMPgFhW3VAJqo4mUtBiMrtKjcSuAjeQmZN4BCmADfMB5h1tTAALzm4ssvwNfSEG8oJbQt981yg3FZ6DHi",
+      "slot": 481825804,
+      "time": 1797341723,
+      "side": "buy",
+      "usd": 19.532872659318517,
+      "price": 0.743146854214414,
+      "outcome": "pass"
+    },
+    {
+      "sig": "38Y4fs8iuGAWyMZ14BenAn8XLB8uE73BwzgpEPGVebiP1oz4dijHYAAtMpqVTPZ7egof5fJgAx6pq9CmWYU7XNT8",
+      "slot": 481825809,
+      "time": 1797341725,
+      "side": "buy",
+      "usd": 3.4014882446906536,
+      "price": 0.743169815313667,
+      "outcome": "pass"
+    },
+    {
+      "sig": "XcG8rL6hfob4wSCUHtdd98KctTmiSbvkr9t7vuccGTUyWRKkWkHAdSsbRW597Y1YEkr14b3EstVm8XdMPQC7zRQ",
+      "slot": 481825919,
+      "time": 1797341748,
+      "side": "buy",
+      "usd": 297.8286683034383,
+      "price": 0.7433824836579446,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "400639879"
+    },
+    {
+      "sig": "XBDoHCHRtNbbjETG8bQoBdSTUCwUMr7BX5Gf8dCuKCZqrrrYUE3tpoxTTxwQiHka5YZHuPiTGonxbzSeoxAkiGq",
+      "slot": 481825920,
+      "time": 1797341748,
+      "side": "buy",
+      "usd": 298.05232778813,
+      "price": 0.7439407393294716,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "400639879"
+    },
+    {
+      "sig": "QrWmVReb8tqCTKAZEz5AtHaBpmT4MDm9humBdnwU7jBJvZBbgQWKkgxYA17uSZWsNEzC5NTnNZAtAD4xAGHzczo",
+      "slot": 481825921,
+      "time": 1797341748,
+      "side": "buy",
+      "usd": 259.65320748927485,
+      "price": 0.7438597364389395,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "349062054"
+    },
+    {
+      "sig": "413Pw3snB7MhQz4CifGLpVprRh2JcpDXUjzw88xZLSFsFGcnCJ4xxoXi51vkYvUSmnjL89UCZHJkTiN9XSLhemQs",
+      "slot": 481825965,
+      "time": 1797341758,
+      "side": "buy",
+      "usd": 6.014108289593845,
+      "price": 0.7439363953991375,
+      "outcome": "pass"
+    },
+    {
+      "sig": "4WGfNdaFZH7BuEQuyLiTLv1KYQZK58QXSDMQvVgsrp9ugZ2PPpFKUMqx1hQ1sRwBhFj7agZo5ixQaQPBq9HN44kR",
+      "slot": 481827219,
+      "time": 1797342027,
+      "side": "buy",
+      "usd": 175.95554547115856,
+      "price": 0.7431499507579257,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "236769908"
+    },
+    {
+      "sig": "2PUJNvArYb5kbyPvQF647DgcRUNXBYuFntJEphKsfjGaZuUVhAzkVrt6m5DsqeCF1QWKEMzu5XDNv2Zs5awQtibi",
+      "slot": 481827220,
+      "time": 1797342027,
+      "side": "buy",
+      "usd": 215.71379013148749,
+      "price": 0.7431743690519208,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "290259997"
+    },
+    {
+      "sig": "2e74yFcoucZ9xroUasCdmdyBa74acusQSs5Lp3Kb6QKHcckBpBFiBUjFdviWbspo3DBUmf2BDh1YvTX3ixH3pVwg",
+      "slot": 481827223,
+      "time": 1797342028,
+      "side": "buy",
+      "usd": 172.45590206157073,
+      "price": 0.7430999447740763,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "232076322"
+    },
+    {
+      "sig": "Ba6DaD5CArWRyfbYUxYJUkpksGe7apWuWicBgxDVU7Y14nUpHutaYCdARn39e9KqTzbQ4wkGgQkSfnPP8guWWPG",
+      "slot": 481827223,
+      "time": 1797342028,
+      "side": "buy",
+      "usd": 189.9145708798485,
+      "price": 0.7431755156388248,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "255544709"
+    },
+    {
+      "sig": "655DS5A67iGUREtbCDCr8t4fgUv5CRcbsTkjVt2YxPsxodBCwVpQa2zaHriMT3YXZzTXPeMVEGzLbzYrbPotWe99",
+      "slot": 481827224,
+      "time": 1797342028,
+      "side": "buy",
+      "usd": 102.70532880245094,
+      "price": 0.7431496592723511,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "138202753"
+    },
+    {
+      "sig": "5DdnniBVnMkJ12A3X2G2CFhXuVcB2tmAPfh8zETFCy3spsYGddCx3D4Ph9vBE58FYCQrjqpoghWGcyXfYSNozgyn",
+      "slot": 481827316,
+      "time": 1797342048,
+      "side": "buy",
+      "usd": 4.340629418319331,
+      "price": 0.7430040086133741,
+      "outcome": "pass"
+    },
+    {
+      "sig": "3QujTdCf5srmttAgLsdSBhEKRATXjvPXEgVy5w3Kg2CT4BcLSLo8FJjvFQirVhrzRe5rZwwGgVD7LttezfAoT8Bu",
+      "slot": 481827340,
+      "time": 1797342053,
+      "side": "buy",
+      "usd": 866.0818583450738,
+      "price": 0.743907236122031,
+      "outcome": "pass"
+    },
+    {
+      "sig": "4paDQsYJc4iDwhpQF2PcH9DbnpZ5rJohy3ojriaheb4Tccg1y37bvZN5LCoK3HfhQx18etpFzs3qfgAfCstdwXnD",
+      "slot": 481827596,
+      "time": 1797342109,
+      "side": "buy",
+      "usd": 2.773602572643337,
+      "price": 0.7446412705935532,
+      "outcome": "pass"
+    },
+    {
+      "sig": "3958tVNjjJifzT31huFN1NtAciBauVZ6MAZKKWs6kAM95BZvcv9xLkoBHC7Ffk2uPKBtnmmCYTWSjyzCfNfw87tc",
+      "slot": 481827796,
+      "time": 1797342153,
+      "side": "buy",
+      "usd": 172.19378128993063,
+      "price": 0.7446390840771547,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "231244619"
+    },
+    {
+      "sig": "2KCpb3dRKQy496qFcLhSb9FwH7Zjfnk9PoLPoVFY4ooaCRSc7uvTitdseJTUuYqrZLtyGLoFNJ97zFd7Jh7ck4Bp",
+      "slot": 481827797,
+      "time": 1797342153,
+      "side": "buy",
+      "usd": 101.90301501122136,
+      "price": 0.7446385238502078,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "136848970"
+    },
+    {
+      "sig": "4DW68xUm6TR6DDZF1vm2vKzKzxfsQvyqeFBeHeuQYL7EvTcGAT2emyYauAyzm9rCBJm8UhexzDEG4FHVqVNEfKaj",
+      "slot": 481827797,
+      "time": 1797342153,
+      "side": "buy",
+      "usd": 101.90301501122136,
+      "price": 0.7446383878173266,
+      "outcome": "credit",
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "gain": "136848995"
+    }
+  ],
+  "accounts": [
+    {
+      "account": "g9zwPxviLqF5vj2P2QHBtpp46URH3o39K8wzQ1M5pJi",
+      "owner": "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+      "start": "234666540158",
+      "entry": 1797341152,
+      "first": "vqm4KTRW32CkBTLMHr4QoFyP74i9m1uLDydtbPDqy4eLP67z1ukbWYMorjToEWHQXRNsVFgEhhodyTQ3cHfkRHh",
+      "group": "original",
+      "steps": [
+        {
+          "time": 1797341152,
+          "slot": 481823179,
+          "sig": "vqm4KTRW32CkBTLMHr4QoFyP74i9m1uLDydtbPDqy4eLP67z1ukbWYMorjToEWHQXRNsVFgEhhodyTQ3cHfkRHh",
+          "pre": "234666540158",
+          "post": "235752856015"
+        },
+        {
+          "time": 1797341210,
+          "slot": 481823442,
+          "sig": "3EWqoaMb6SNgBtHhvKD2NxNZaTEf7xCgBgD5buLbdEreRKhQthtHDHeJdMThpDDqLXgeZwRMthjyE7vcadiCoXbN",
+          "pre": "235752856015",
+          "post": "235895074583"
+        },
+        {
+          "time": 1797341210,
+          "slot": 481823442,
+          "sig": "2nQivnBPZSVo98RigzkBQGXS5YPNz2NjvAFQpUAKfwF5chLLvxVKDHUAP63zFr4yabmLfVocGUfz6ZQvAp881QpJ",
+          "pre": "235895074583",
+          "post": "236356676941"
+        },
+        {
+          "time": 1797341210,
+          "slot": 481823442,
+          "sig": "4M2qkwubNYUWoihFoqiG4UWZgiJqzJLeX1zmNKRBkTWVYh9vjJ4h5tpMAf23NrR8fwZvdJY34j9QEHrwpWXFf2aY",
+          "pre": "236356676941",
+          "post": "236808901367"
+        },
+        {
+          "time": 1797341226,
+          "slot": 481823513,
+          "sig": "2nhMFWZJB8PopH17ujwbvpjhiZxaYrDvJyer6r6PSM3qhYr36m2bRBG6CoCG3PjUSjfEgoEhNxZwMRQBDMnm14pW",
+          "pre": "236808901367",
+          "post": "237050122460"
+        },
+        {
+          "time": 1797341245,
+          "slot": 481823600,
+          "sig": "4c119ct3817SF8WLur1qoQpuVvrXGHVVHtNs29SZoRPs4bbkxS2qVS2LtNbL4WUjQ8g5VhxbUCSGDtxopoiC7Mum",
+          "pre": "237050122460",
+          "post": "237402729810"
+        },
+        {
+          "time": 1797341245,
+          "slot": 481823601,
+          "sig": "25sVCbQo696SL9p251hPrq7MDJabWNPmAAs9wpkq4cYhMQBpk3BkLKLmR4364KURjH2RKRVtP4tQA9j8x1EnCLd7",
+          "pre": "237402729810",
+          "post": "237669932264"
+        },
+        {
+          "time": 1797341245,
+          "slot": 481823601,
+          "sig": "3MwwzYD3wdW2HSFhybqrmigFMwhNhW3zmkgrWwB9nZcyzeXZrnKKHAdyj32Hb4MstCfeK3f3jiWoQgAqZezX7NsM",
+          "pre": "237669932264",
+          "post": "237906227030"
+        },
+        {
+          "time": 1797341246,
+          "slot": 481823603,
+          "sig": "5iUadEG37WfUWTocghDP43rChHqC4WzeLTo6S719NtLENAAjKammpVMkXbcveczhrH47JyAHiSE9e4WoooFNyqqL",
+          "pre": "237906227030",
+          "post": "238203417144"
+        },
+        {
+          "time": 1797341246,
+          "slot": 481823603,
+          "sig": "5Ve287zEmdr9kJkP2Uj71EMBCQgxtNkRGM8Wfo4s6jA7nDbp4A9YPD1ctUpwyBYVJ1ktKWVgf2GQmUYPdTyXQGun",
+          "pre": "238203417144",
+          "post": "238275113529"
+        },
+        {
+          "time": 1797341367,
+          "slot": 481824157,
+          "sig": "vg9gGFf9DGbgU9ga7qxtmBS64HJzQABvFHbfiR2Jgsh7UxX5VBTbsgh3S4M99PsAnra6V4ALoQZT9eLxoDQnoW1",
+          "pre": "238275113529",
+          "post": "238123256256"
+        },
+        {
+          "time": 1797341384,
+          "slot": 481824235,
+          "sig": "2cqitibnuVT6KAUFE3BSa3Gsbu9DvtUxkj2CxMZ6gvJYjm2fAzWAnYLvGuDnupzKmXurK2fe46DFqtAepWjPzRnt",
+          "pre": "238123256256",
+          "post": "237183176551"
+        },
+        {
+          "time": 1797341384,
+          "slot": 481824235,
+          "sig": "5APy1aLUHjy9RdcCbFoYZgQAAqRbRELcVJQWyCJeC2kXTrqDo3c3ykRpo139ABwU8sHtKEFrprC6CjDxXDgzjDym",
+          "pre": "237183176551",
+          "post": "237108174259"
+        },
+        {
+          "time": 1797341401,
+          "slot": 481824317,
+          "sig": "3F7Xj8phXBRSYjCutMUNAzd8GTm3cXrtW1boSfraG9FxH3gkq4xvv7EBPJjU5bmRooNoZYGDUzuUjFUhurqoS2XL",
+          "pre": "237108174259",
+          "post": "234815360004"
+        },
+        {
+          "time": 1797341403,
+          "slot": 481824325,
+          "sig": "2xPeHqDQZh499i1vh7Vz6ZD9Jb3jxMfRwyv1Ly45uTt6vQ4ftZ5Ady1oUy8Qii3sAuNaVqXPasyiQtyzr73duHvj",
+          "pre": "234815360004",
+          "post": "235056813631"
+        },
+        {
+          "time": 1797341403,
+          "slot": 481824326,
+          "sig": "5qSm9Cyk5SSBRpf7YiTG8NrQnE4AjNtCGKeaQu5EQ7Lj3pji3Z6Qsg6zv15D5TgdysFo3ovQdmxPWD5im9rFNsKa",
+          "pre": "235056813631",
+          "post": "236207682326"
+        },
+        {
+          "time": 1797341403,
+          "slot": 481824327,
+          "sig": "AWM3tLWoS93fQnL9kALmoywiiFsQMHoUHL96xY463EhczoA6sYU1FmX9STDj8SC3NU7jE5aY43P6eqYm5xWbcxa",
+          "pre": "236207682326",
+          "post": "236423920034"
+        },
+        {
+          "time": 1797341403,
+          "slot": 481824328,
+          "sig": "7B4XU6kLveKcjvc7xNqFC7jaaGbdTqwKGMjfguVH6hJh4Cxp7WDk16HGJW5MbPYvtTURtbESc9fkVy9g7Rodzef",
+          "pre": "236423920034",
+          "post": "237531703534"
+        },
+        {
+          "time": 1797341406,
+          "slot": 481824340,
+          "sig": "5a3nGnU3zxiEJmScFXyZk3RBCRuHnPHdXkApNhR65GNMNWKE75PNgzzrtVpaERrTkLcNa2ug82ovazwGBZ73AC6R",
+          "pre": "237531703534",
+          "post": "236759630095"
+        },
+        {
+          "time": 1797341406,
+          "slot": 481824340,
+          "sig": "2uBYtcfyVp3LhwEsTEiD3WPVTNKx3DfrcqzPasGCkkYTHBL8NqKdXjvJdHJWv6t6zkKmkftPjyCsf36WU5PoQ35c",
+          "pre": "236759630095",
+          "post": "236591744249"
+        },
+        {
+          "time": 1797341406,
+          "slot": 481824341,
+          "sig": "2FhymHE7TwGZ5DH48TTuvmqBEiCVbVrgmANRTuhu4hvt3raHsKTB9o4wskgR2ZPaDqyhCR5dv83XBwHu2vaoZdSE",
+          "pre": "236591744249",
+          "post": "236214038500"
+        },
+        {
+          "time": 1797341406,
+          "slot": 481824343,
+          "sig": "5Ys3ynapqinvaCBFL9trXHdteaN1apbnRYirX2JfqQDp1NjpVAodxqKHU4nXdSm4y6hkSGyoN4UAcPYDA4a6cU7x",
+          "pre": "236214038500",
+          "post": "236065428029"
+        },
+        {
+          "time": 1797341406,
+          "slot": 481824343,
+          "sig": "5c3EudLenAqbHpybcuvA68Nvp8ryWuDXmiHgBCSiCnLgxV1G8CShnsc7dgUkzZ9KtL61VFCwJtPpWXJLTv4LbAYU",
+          "pre": "236065428029",
+          "post": "235921487390"
+        },
+        {
+          "time": 1797341406,
+          "slot": 481824343,
+          "sig": "5SAakgnc5AYRcyoh8jr7VoQhDLpwkQcL2cCmoFjjNTiX4sh4BPyxzfp6GVihoRzJF6rTLKioHrm6uferpVFnfooY",
+          "pre": "235921487390",
+          "post": "234814591375"
+        },
+        {
+          "time": 1797341413,
+          "slot": 481824375,
+          "sig": "s1mdqXqAvXnFFToCncBL7KeS2aPDjrGvWGaFco4Bdr1dGR2Y9kjZ9tFHgAq1Bv2KjVCrxS3tevFDJKaEhEqR3Za",
+          "pre": "234814591375",
+          "post": "234304427081"
+        },
+        {
+          "time": 1797341413,
+          "slot": 481824375,
+          "sig": "2xUMa8kbxXF2ZCZS2T7uy9y93s5jZ3gy8kGpqYjdbjHfuuXSKEBdDJ7uHnZS3DDPrycnuUHtrvCF8RxAL1PukARS",
+          "pre": "234304427081",
+          "post": "234165857674"
+        },
+        {
+          "time": 1797341413,
+          "slot": 481824375,
+          "sig": "57MATmHyAvZV3zGZYcnGAUfidyfy8EN89NsiQXFsQYJ6M8xMGh2KA8vvGJJreiy6cpWbpBASN92545C5cbPyMwgx",
+          "pre": "234165857674",
+          "post": "233523833167"
+        },
+        {
+          "time": 1797341416,
+          "slot": 481824387,
+          "sig": "Z9WUbLyMW7WHpYGYNehE3zNr4jcpBaBrTJ5mPgt5ZVkopEquVRbWCyxxePKRJor64RLHk33dhiE8c7BrM1aav4m",
+          "pre": "233523833167",
+          "post": "233782554176"
+        },
+        {
+          "time": 1797341416,
+          "slot": 481824387,
+          "sig": "2TXrdTqASCygebddMBpZunPKs3idT5Ak4FMKXEVoxHNJx5xSk1T3ntXeUJF1u8U1tKQQ8hW6J62qEucoA3yvC38b",
+          "pre": "233782554176",
+          "post": "234559064874"
+        },
+        {
+          "time": 1797341418,
+          "slot": 481824396,
+          "sig": "4N1QwLHYW4mjWahiknDnjCeSJev39dfCvsQ1VsFDf9eeBu9LxBYCqq22CMN648fkjHGqEvGFsUEt2VKCcZeiBW6D",
+          "pre": "234559064874",
+          "post": "234700015586"
+        },
+        {
+          "time": 1797341418,
+          "slot": 481824398,
+          "sig": "4Hv1xiFaGEmG1Guk8gHNCfbEuQsPHDbVgiCeRE5fWGLtdJpWyU3A1SQZbqYn91LZ7edyh5Mb1aBeHFF4DYpjek7W",
+          "pre": "234700015586",
+          "post": "234881994317"
+        },
+        {
+          "time": 1797341418,
+          "slot": 481824398,
+          "sig": "4B2ysXkVHFmRBoSF5DzDUwYFthdbEcGY1FuFsm1HcfvVkojSatrXqj6ajc9VNZio2bRAbdLzG9WaQ3z6i5DytoYF",
+          "pre": "234881994317",
+          "post": "235657746207"
+        },
+        {
+          "time": 1797341419,
+          "slot": 481824399,
+          "sig": "3H5XAu3YXYJCtbFaX5ZkUY4jKjBf1aoxqJxveG3dvyzzyxUpYiWDk2Ae5DFJ9bRvGcKxtrWzgqPjyUi93MwUi1mw",
+          "pre": "235657746207",
+          "post": "235856763815"
+        },
+        {
+          "time": 1797341426,
+          "slot": 481824432,
+          "sig": "5FfXRGYs2Sd9cJeEnpZQqFMx67fEzmyKQaByVhQjjP3LFn8iQwc1BB3BwhgUziHRPhXG24xRLQuFvvMzWCxPwpP1",
+          "pre": "235856763815",
+          "post": "235417353190"
+        },
+        {
+          "time": 1797341426,
+          "slot": 481824432,
+          "sig": "U51JnftbLKAyPgWsU6AJdkFHjjayKRVGVYEmrhxmK1oxmksxpTHXTMkKRRUgga94S3oi6EyaYsaQwpD4YUbUxNE",
+          "pre": "235417353190",
+          "post": "235260190494"
+        },
+        {
+          "time": 1797341427,
+          "slot": 481824436,
+          "sig": "2yu3ak7apr5EM39FHF4exz7cSQw3oFTX169sZiHzWSDcSk6cnoaCpRjZ1Xwhf5mR7QEc7bBhRLr1XJvhffWAqbRe",
+          "pre": "235260190494",
+          "post": "235037232136"
+        },
+        {
+          "time": 1797341427,
+          "slot": 481824436,
+          "sig": "2eiramYUBKtj6jpBwHz4j67ANmYVcQswQSt42ZgXq5mGKJSHrS4Q4LUFXzxDaQzKkTbXpiFQN55kpmMNhkgCWd83",
+          "pre": "235037232136",
+          "post": "234706120945"
+        },
+        {
+          "time": 1797341427,
+          "slot": 481824440,
+          "sig": "2i6PAdqDqcd1SNzsPRQNCQBjjrMzQeEV4KGENRj8xnjY7jpqnMiJEYX9PRgji8HTg5oQxCCXq9AHYXVVxEQe3JqA",
+          "pre": "234706120945",
+          "post": "234557368323"
+        },
+        {
+          "time": 1797341429,
+          "slot": 481824449,
+          "sig": "5tjWY3Gk9QG6tZQymjEnzVXRxRxv2ix6EZYSn3Dmhw27Kc1TUp1cDvt3V6MntpfKSFAzzWcjLcbi4Uw5byuzZxZ1",
+          "pre": "234557368323",
+          "post": "233449356792"
+        },
+        {
+          "time": 1797341430,
+          "slot": 481824451,
+          "sig": "5ZoE6S3jktijUWP8DbiiJdEEBXh8joCwmjvbfcYhck1DgwmH2yKm4BE1isiLxTj9ev2NYV3DBAVL8zHr8Ezgw2h",
+          "pre": "233449356792",
+          "post": "232602370371"
+        },
+        {
+          "time": 1797341436,
+          "slot": 481824476,
+          "sig": "wKs77LNX3hyFSgEHzUFoTSjZ7gEXhpzWx66V9cXZp9BSXvYXufgmH9PqTa31Kvz2VakdBXTFs9XdyxggrDyPC2P",
+          "pre": "232602370371",
+          "post": "233379634395"
+        },
+        {
+          "time": 1797341559,
+          "slot": 481825048,
+          "sig": "2NxQNEsYAt4tzRwMJBmPzscnQyWzZvZCzWXmX8UrzmTH3rnyg4FG3iNc5LJYPcVNaGAa3JxgcAeWLujynHdQn7pP",
+          "pre": "233379634395",
+          "post": "233229142031"
+        },
+        {
+          "time": 1797341723,
+          "slot": 481825800,
+          "sig": "4QgrpYQgf7dBUCAj1w6S4njRCKUkpdF6VFSGxYq869Kabm6znmA2qywWdLPA3R8cKmt1tBwtyGHMVqyEF2WfP3M",
+          "pre": "233229142031",
+          "post": "233451840272"
+        },
+        {
+          "time": 1797341723,
+          "slot": 481825801,
+          "sig": "5iyK1hTjdo2q87i8tJpWFuV1WQFPNazmMehH6GGxeQeEA3GbN9EyHNv3ZEP839piyhfhZWVKD19cMp261GL72jzL",
+          "pre": "233451840272",
+          "post": "233984308613"
+        },
+        {
+          "time": 1797341723,
+          "slot": 481825803,
+          "sig": "5NW3rAUdTdzqjWWfGwrXqJ6v28woMLiiBbBnUjQuv22kn8FhbPvS3Zr7dgsqaA8Dk98KcHXEXfffJMCV3UGrBngP",
+          "pre": "233984308613",
+          "post": "234296175476"
+        },
+        {
+          "time": 1797341747,
+          "slot": 481825915,
+          "sig": "WAPy7FaFC9rrgRNPd6qKKiCbupmnHCCNrV8BCPKyWeuAdgjC2b7BkHBwJPa7X7BvUcPwBe2vrLuMeptQknDhRhy",
+          "pre": "234296175476",
+          "post": "234439256510"
+        },
+        {
+          "time": 1797341748,
+          "slot": 481825919,
+          "sig": "XcG8rL6hfob4wSCUHtdd98KctTmiSbvkr9t7vuccGTUyWRKkWkHAdSsbRW597Y1YEkr14b3EstVm8XdMPQC7zRQ",
+          "pre": "234439256510",
+          "post": "234839896389"
+        },
+        {
+          "time": 1797341748,
+          "slot": 481825920,
+          "sig": "XBDoHCHRtNbbjETG8bQoBdSTUCwUMr7BX5Gf8dCuKCZqrrrYUE3tpoxTTxwQiHka5YZHuPiTGonxbzSeoxAkiGq",
+          "pre": "234839896389",
+          "post": "235240536268"
+        },
+        {
+          "time": 1797341748,
+          "slot": 481825921,
+          "sig": "QrWmVReb8tqCTKAZEz5AtHaBpmT4MDm9humBdnwU7jBJvZBbgQWKkgxYA17uSZWsNEzC5NTnNZAtAD4xAGHzczo",
+          "pre": "235240536268",
+          "post": "235589598322"
+        },
+        {
+          "time": 1797341758,
+          "slot": 481825964,
+          "sig": "5KLsMP9WrxJbVwQiWXq6MWGXCDaN7aQTwkchRTyiPAYR8mChY3u74reV8ZZkh7b53mFBJmmK3Hh5JnuMujwqtaKU",
+          "pre": "235589598322",
+          "post": "235740228366"
+        },
+        {
+          "time": 1797341758,
+          "slot": 481825964,
+          "sig": "KMk6D5tyrmMxvnbKGW5ez2xquEeuLh7pzCLqwiXt4Kfto16CoiR9Mp2wK9wz8F7CvusmmYHqWtwc9vtSbZpoiEj",
+          "pre": "235740228366",
+          "post": "235877227377"
+        },
+        {
+          "time": 1797341922,
+          "slot": 481826726,
+          "sig": "yt6GJyECL5d4m5dbxHytUD5vMHnbspAxuvQbhpYoDuByLmzxWRygtsg5GUCUQBisD1kXtVGbMu6HZm8EXtZpbv4",
+          "pre": "235877227377",
+          "post": "235522709385"
+        },
+        {
+          "time": 1797342009,
+          "slot": 481827132,
+          "sig": "5TTPoqKYBFeXMpVWawwUGWW13i8hHQ9iEbM1JQYBQENwcZ3Dc5mNhvCBzCFCFBDRbrVbLMafjSr3Knk2GptQxcJP",
+          "pre": "235522709385",
+          "post": "234757871809"
+        },
+        {
+          "time": 1797342009,
+          "slot": 481827132,
+          "sig": "3UADiqYnL35VicLVX2VSv2NxThktYMjs5CGYd87pToUzML5okXQH1ub27LGo3bTJy8VHLasNbbHkYsUNTe6LknZe",
+          "pre": "234757871809",
+          "post": "234616237698"
+        },
+        {
+          "time": 1797342009,
+          "slot": 481827132,
+          "sig": "54zwqtKdUSW2x42cW61X9bDZgiRH4ZKgj9J9jsQoVnediT8eF3zm8swpQ8o6QDzESjD1wAYdYZecJtBi2xQY8evf",
+          "pre": "234616237698",
+          "post": "234578273950"
+        },
+        {
+          "time": 1797342027,
+          "slot": 481827219,
+          "sig": "4WGfNdaFZH7BuEQuyLiTLv1KYQZK58QXSDMQvVgsrp9ugZ2PPpFKUMqx1hQ1sRwBhFj7agZo5ixQaQPBq9HN44kR",
+          "pre": "234578273950",
+          "post": "234815043858"
+        },
+        {
+          "time": 1797342027,
+          "slot": 481827220,
+          "sig": "2PUJNvArYb5kbyPvQF647DgcRUNXBYuFntJEphKsfjGaZuUVhAzkVrt6m5DsqeCF1QWKEMzu5XDNv2Zs5awQtibi",
+          "pre": "234815043858",
+          "post": "235105303855"
+        },
+        {
+          "time": 1797342028,
+          "slot": 481827223,
+          "sig": "Ba6DaD5CArWRyfbYUxYJUkpksGe7apWuWicBgxDVU7Y14nUpHutaYCdARn39e9KqTzbQ4wkGgQkSfnPP8guWWPG",
+          "pre": "235105303855",
+          "post": "235360848564"
+        },
+        {
+          "time": 1797342028,
+          "slot": 481827223,
+          "sig": "2e74yFcoucZ9xroUasCdmdyBa74acusQSs5Lp3Kb6QKHcckBpBFiBUjFdviWbspo3DBUmf2BDh1YvTX3ixH3pVwg",
+          "pre": "235360848564",
+          "post": "235592924886"
+        },
+        {
+          "time": 1797342028,
+          "slot": 481827224,
+          "sig": "655DS5A67iGUREtbCDCr8t4fgUv5CRcbsTkjVt2YxPsxodBCwVpQa2zaHriMT3YXZzTXPeMVEGzLbzYrbPotWe99",
+          "pre": "235592924886",
+          "post": "235731127639"
+        },
+        {
+          "time": 1797342153,
+          "slot": 481827796,
+          "sig": "3958tVNjjJifzT31huFN1NtAciBauVZ6MAZKKWs6kAM95BZvcv9xLkoBHC7Ffk2uPKBtnmmCYTWSjyzCfNfw87tc",
+          "pre": "235731127639",
+          "post": "235962372258"
+        },
+        {
+          "time": 1797342153,
+          "slot": 481827797,
+          "sig": "2KCpb3dRKQy496qFcLhSb9FwH7Zjfnk9PoLPoVFY4ooaCRSc7uvTitdseJTUuYqrZLtyGLoFNJ97zFd7Jh7ck4Bp",
+          "pre": "235962372258",
+          "post": "236099221228"
+        },
+        {
+          "time": 1797342153,
+          "slot": 481827797,
+          "sig": "4DW68xUm6TR6DDZF1vm2vKzKzxfsQvyqeFBeHeuQYL7EvTcGAT2emyYauAyzm9rCBJm8UhexzDEG4FHVqVNEfKaj",
+          "pre": "236099221228",
+          "post": "236236070223"
+        },
+        {
+          "time": 1797342183,
+          "slot": 481827938,
+          "sig": "2qiEAbbDRuDAX3K8tPHxMzE8T6q4Z255tYA7mx95cFeCEdqSmdqj7ZL6gY1t1pqNFQQvCh2o29UM1LPCLe1BuFCN",
+          "pre": "236236070223",
+          "post": "235726984009"
+        },
+        {
+          "time": 1797342359,
+          "slot": 481828756,
+          "sig": "5p27eLmvNpet9DyQLDLPUyCdUG5VLA2dMYQtni4tzgnxnFYUcg7WB5dbGLhEhFoCD3dYPQCNtfrnLuEG8jeHP3hb",
+          "pre": "235726984009",
+          "post": "233524945086"
+        },
+        {
+          "time": 1797342359,
+          "slot": 481828756,
+          "sig": "4wDf8Ge7Da48RqM3eLuXXMgA6o6hYZRy991AjSJfwaAzoCkPeczx91om3pwLu6ysjQNM8v6yqSAdFCbnuiUrYE66",
+          "pre": "233524945086",
+          "post": "233322988449"
+        },
+        {
+          "time": 1797342480,
+          "slot": 481829311,
+          "sig": "5zE7gr7cxunyt2U9fxesR1PoBMWhtb5L5RkesEp99ruf74sLsrmAkMqtPVmLtyqdqTNuQ1uB7q5pTRGHptHy44sK",
+          "pre": "233322988449",
+          "post": "232624015032"
+        }
+      ],
+      "missing": [],
+      "sparse": false
+    },
+    {
+      "account": "6Zcgupv58f9QNiy8BvfVQLFJFEbpQS8oW7wcEtcdbTSv",
+      "owner": "GJvewfRjqTUPtx6WsBSUnaFbdgXwgXnWfpDyLm65T4YA",
+      "start": "14247965052",
+      "entry": 1797341418,
+      "first": "3j36A9bjh4oGypYm8mYojYtjDRjFCspoVS922DBezzSc5a3xyo3v5mWrNXVAw1TLGU46aGpDJHmBf4vKsksCjBFu",
+      "group": "later",
+      "steps": [
+        {
+          "sig": "3j36A9bjh4oGypYm8mYojYtjDRjFCspoVS922DBezzSc5a3xyo3v5mWrNXVAw1TLGU46aGpDJHmBf4vKsksCjBFu",
+          "time": 1797341418,
+          "slot": 481824396,
+          "pre": "14247965052",
+          "post": "14362564461"
+        }
+      ],
+      "missing": [],
+      "sparse": false
+    }
+  ],
+  "points": [
+    {
+      "elapsed": 0,
+      "price": 0.7454110838644421,
+      "priceSig": "GSYb6LavDjJKgDxhHdZgVkr4aFtySRzwCc6ttfWdVBhqus2C5aXUoVnfbsYBBiXdsV2534whsFEzYjAycbmvnfG",
+      "priceTime": 1797341310,
+      "gap": false
+    },
+    {
+      "elapsed": 300,
+      "price": 0.7424166799508491,
+      "priceSig": "5L7zYDfFn4eNxyaeaBrNXi3TkvBSuSBicpUFoTbfq7ZwTEhVHNq9Vrv8Ye8E4QGgRAiJFbU8CAAg1d6waGx4aYyC",
+      "priceTime": 1797341475,
+      "gap": false
+    },
+    {
+      "elapsed": 600,
+      "price": 0.7431371204831075,
+      "priceSig": "3Nrn5FFvbvX7UVayust33vLtXu8zErJCFNSeHgX9891v3dK977Yd9mCrco5eSbNzTWs57awhCJ5LpXbjV6JHhUAM",
+      "priceTime": 1797341881,
+      "gap": false
+    },
+    {
+      "elapsed": 900,
+      "price": 0.7431365946513675,
+      "priceSig": "3HZYZhN35dSpxpUQGuFhdMk6cTwsM9t2dQKfNHxcerGQED4kMyn5YpTqVZ6ARBd5hku6ZHHm6aajRByEuYQtEu2X",
+      "priceTime": 1797342184,
+      "gap": false
+    },
+    {
+      "elapsed": 1200,
+      "price": 0.7409053752662155,
+      "priceSig": "46Xr99Dc1aHG4DotGbkmm7puPjrC93pg5VAMAKtnkRFtLHNZFsjPUdnNaK1h1VvkdsSmXm5TntUyRKoLNn21SuZi",
+      "priceTime": 1797342491,
+      "gap": false
+    }
+  ],
+  "saturated": false,
+  "gap": false,
+  "price": 0.7454110838644421,
+  "consecutive": true
+}

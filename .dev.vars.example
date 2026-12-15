@@ -1,0 +1,11 @@
+# Optional. The app starts with the public CoinGecko / GeckoTerminal feed
+# and public Solana mainnet reads. Keys stay on the Worker.
+COINGECKO_API_KEY=
+SOLANA_RPC_URL=
+# The optional setup command needs the bot token and public HTTPS origin.
+# It can discover the username and generate the webhook secret.
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_BOT_USERNAME=
+TELEGRAM_WEBHOOK_SECRET=
+PUBLIC_ORIGIN=
+PRO_CALLS_PER_DAY=1000

@@ -1,0 +1,1419 @@
+{
+  "id": "f8270833c78f5f204c274296",
+  "pool": {
+    "address": "HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo",
+    "mint": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+    "symbol": "TWO",
+    "name": "TwoStrangers",
+    "quote": "SOL",
+    "venue": "PumpSwap",
+    "price": 0.005647409434938465,
+    "volume": 2602848.84362027,
+    "liquidity": 210334.8966,
+    "change": 83.062,
+    "buys": 19252,
+    "sells": 16130
+  },
+  "at": 1797348006,
+  "slot": 481854791,
+  "price": 0.0056283807129709,
+  "source": "CoinGecko Pro",
+  "anchorSig": "5WrPp5BSvaT9VuZM3xnQyw5YajEyiPxyEczZTFxYYkmKrr9rYDCgnbBWAzRgqHqh3qtPE4WvmjRXoBuZKmMVdvtk",
+  "sample": 13,
+  "original": [
+    {
+      "sig": "5MTJqujoHrnitrcbyTfVqzajdmDHx5yLAFmU43He79HXQ7bXRADfVdQT3dL7fHoxiKbhCEWaA5YeikuqynEV7Mzw",
+      "slot": 481854731,
+      "time": 1797347991,
+      "side": "buy",
+      "price": 0.005559859194551513,
+      "usd": 42.903360338575176,
+      "outcome": "pass"
+    },
+    {
+      "sig": "JiNfiZuXhFuaynHV6NtwjgVvqWvh2NkhAtGvLYJg2MHsicG2Ko6zxJ5RD7dxCeC6y3nPU8CfvT6nJByVqp7cAVt",
+      "slot": 481854731,
+      "time": 1797347991,
+      "side": "buy",
+      "price": 0.005562954883614527,
+      "usd": 4.624575677275442,
+      "outcome": "pass"
+    },
+    {
+      "sig": "Semhb1cGpjcxkCyn9TzjkmE3Sbjh2D8JpBjF6urpE1dhieYqNMVESheYnamcfVh4xHZg2gzoj5h3QFnVcdR5PVz",
+      "slot": 481854732,
+      "time": 1797347992,
+      "side": "buy",
+      "price": 0.005559078218529242,
+      "usd": 0.0004813216693949176,
+      "outcome": "pass"
+    },
+    {
+      "sig": "2tSUZPNbGdFcxa3HMZDf1W56ksK9AnPftThWyvwVEkSHwLVXnGWG2z1wvfVpsYWTEmSDUUuNDcTUqwdHuYWRJEmo",
+      "slot": 481854734,
+      "time": 1797347992,
+      "side": "buy",
+      "price": 0.0055595814453955165,
+      "usd": 28.729512518699277,
+      "account": "6zywPniWH2t1aYbg5fG1qtYmq6gKdqtr787DG2Pocrjs",
+      "owner": "AbPR29QFjwLUpsykQC8XZbSVRJiyLWvLcbDB1Fy5q8tN",
+      "gain": "6279449988",
+      "outcome": "credit"
+    },
+    {
+      "sig": "3gKJ2VzR4ceukbAiBEen5N25Ma1pLd5ZEAAKFVioFKhgAw1XH3hHFx7tDJVbdQjTG4HFcabTcbeazK3fFKvGydaf",
+      "slot": 481854734,
+      "time": 1797347992,
+      "side": "buy",
+      "price": 0.005561786761869563,
+      "usd": 0.030967505882134108,
+      "outcome": "pass"
+    },
+    {
+      "sig": "51jkbv3Vicm9H3RjMXHq57zSNpPtcjNJcriA5toWPC7CzU54JAnTxSxhtmrntqVVbmpQXBRjebAZV3Cd4qv9VqSd",
+      "slot": 481854734,
+      "time": 1797347992,
+      "side": "buy",
+      "price": 0.005561427117977557,
+      "usd": 6.168155814486349,
+      "outcome": "pass"
+    },
+    {
+      "sig": "4AJtzsziU58bam7vyZzAMV4tETRXTYJaYJPy32KSrS6k7L9vxzi9VBZQtWbeHWSgtx4MjrEPF4H5RJH6YWjR3ugQ",
+      "slot": 481854735,
+      "time": 1797347993,
+      "side": "buy",
+      "price": 0.005552008332171004,
+      "usd": 9.806498148388382,
+      "account": "EHKwh12m4p7CC85jmxwbGhpC3bUoCZvkAaN4ByzJCnLA",
+      "owner": "3b8fPAqwDyHJWzULMA2DxHQgARXKSLDrjfSYAJKDj7ie",
+      "gain": "1766297448",
+      "outcome": "credit"
+    },
+    {
+      "sig": "GQd9U8U8e4gMFWAqmzB2shm7aSuNHMgqqxVTbvc7sRgSfNaQv9UMG4Lk54eqQhwbkcoa3MpFBLrtPGGaRj4N5dK",
+      "slot": 481854735,
+      "time": 1797347993,
+      "side": "buy",
+      "price": 0.005551005560904328,
+      "usd": 9.058689027892827,
+      "outcome": "pass"
+    },
+    {
+      "sig": "JHhXuusDPvFN7QUvfnwLFnrtXaqkR4AupfiumPAdCKTs4XhwZwhKmB4uJ6hLkP8USGGSCJkrTMBkXS95UN6Ah4i",
+      "slot": 481854740,
+      "time": 1797347994,
+      "side": "buy",
+      "price": 0.005553755789309135,
+      "usd": 9.280462535220472,
+      "account": "GSTNiiUTyup7cbtwSTc7z6LE71xbipNwDVrn4tMPbSB9",
+      "owner": "Fht1JzSx1oH4LJKznJwkFH4uvt64V3bymukUeYu5271v",
+      "gain": "1671024598",
+      "outcome": "credit"
+    },
+    {
+      "sig": "3bkhFmB9DrCe9ZZzDUcLZQ1ytonpkbJZkpTM6admuW8SLgYr6pojK7G1crcMBSDZEtJkeRLRveP9rN5AkTK38soW",
+      "slot": 481854781,
+      "time": 1797348003,
+      "side": "buy",
+      "price": 0.005553965983473194,
+      "usd": 5.883736068337369,
+      "account": "AfoAdgpcUR1VmC8WqZ9LJYXYNX1f2kE99NfFBYJk8n3c",
+      "owner": "4anRiJ4ehma2EYUcsbhqkFudtmHWaK4EBewZ5oYXk8Aj",
+      "gain": "1059375604",
+      "outcome": "credit"
+    },
+    {
+      "sig": "3s3bTBHLPYNDCrtGKqBReEpVnptmYQRyJCc2eGpK4ZBXqJmozzYedFNm36aYH7feUZ7kjKYqUQW6tiEiziK7Ux8U",
+      "slot": 481854783,
+      "time": 1797348004,
+      "side": "buy",
+      "price": 0.00560642126021884,
+      "usd": 996.2629984073822,
+      "account": "9fXq9qXsHXPwPM5S2ajuWXEC5MWyrbauPjqqf6Qmfd5c",
+      "owner": "9ozRkompT3o4WUsnb3hY7tKwmaTwhxo9XEdC2Q7hwtRj",
+      "gain": "177700346115",
+      "outcome": "credit"
+    },
+    {
+      "sig": "41U7FXJFZgrRCQp4RfCpV7keMcuwYQdufz4piLMMjedLtKZ6EHGu9v4yULZnbWxPfWxDJYCSKfMgns3uoLSACTtq",
+      "slot": 481854785,
+      "time": 1797348004,
+      "side": "buy",
+      "price": 0.00565170867027123,
+      "usd": 46.787506044703505,
+      "account": "D7TEr5fVVnYiUnKXwDkYvEbdgjx6ZpsUFF8K69DZkjCh",
+      "owner": "J7CNJLTWptoXWBvVhWjnJtJSfArcTmfBrPSLvP9Km1TM",
+      "gain": "8278470950",
+      "outcome": "route"
+    },
+    {
+      "sig": "3CQWqWugHjCQ2x4PSFgBMNobk4rejXarPeCPW7D4h9ruRt4Yr1PpRQ8MGNnou7EUFt26swABipnnbqDGNYCt1144",
+      "slot": 481854791,
+      "time": 1797348006,
+      "side": "buy",
+      "price": 0.005653043241045109,
+      "usd": 4.960573522682863,
+      "account": "8AhMfgaA7AyJtF9UbMnDrSfST28SDJ413H4C6kU333xU",
+      "owner": "7pdJ424KoHMQK4mmjWmxbg34szGvovP8m2Uw8fTYbx1n",
+      "gain": "877504967",
+      "outcome": "route"
+    }
+  ],
+  "later": [
+    {
+      "sig": "642PTprEbtP9NzP1vWRnXsc3G6R29cKDA6KiwYJRwUMTcdJct6gH64MBsErZwtdzv6pajuh7Yemdu8qmZaSHnBbC",
+      "slot": 481854815,
+      "time": 1797348011,
+      "side": "buy",
+      "price": 0.005660216358336331,
+      "usd": 49.706283080014714,
+      "account": "Fcjz4aD4jiCbrxWi4jW52eCWVW8ksJKZtHiLEJG1tLeP",
+      "owner": "ARaeLkhBwRoGgQ5P5Gy3wbQHzfUaFiCVLFVoKQApr5uC",
+      "gain": "8781693125",
+      "outcome": "credit"
+    },
+    {
+      "sig": "2FLDjqsm9yF9T4rD7Fvsf7ecLanN2tzVVzNwkBPpsa81xwDRBDAMvHdxRCfogG7uWjLobsfRdxc7gF77TDcv5Qgj",
+      "slot": 481854830,
+      "time": 1797348014,
+      "side": "buy",
+      "price": 0.005659063436914655,
+      "usd": 55.19492194835395,
+      "account": "BShVmx2XZpqua3rcAY1SQn1HfuEdZPxDSXHd17XCTp8K",
+      "owner": "FAmHPqS2L7h3pEY5eqatAfoeemG8AcHNDFu4yrSfLsgQ",
+      "gain": "9753366889",
+      "outcome": "credit"
+    },
+    {
+      "sig": "25LDiR7e6znKcvgWfrmvmVAVU6kKwnYt3KfkcRdXC5nVQYsZtJdpnZr5yn97wrp6wxGfqxQpjsfNKkb6hcEh1t7f",
+      "slot": 481854845,
+      "time": 1797348017,
+      "side": "buy",
+      "price": 0.005663946692689141,
+      "usd": 35.80282658321246,
+      "account": "Fcjz4aD4jiCbrxWi4jW52eCWVW8ksJKZtHiLEJG1tLeP",
+      "owner": "ARaeLkhBwRoGgQ5P5Gy3wbQHzfUaFiCVLFVoKQApr5uC",
+      "gain": "6321180005",
+      "outcome": "credit"
+    },
+    {
+      "sig": "4c6x99ybo5Mv8KzBPckxtpUBoduVZgyPEpr1tMLVYkoVsYcWcGEnC7dy8D6c9svqkXb7tKcR3XbzsyS2hjPDJMW3",
+      "slot": 481854897,
+      "time": 1797348029,
+      "side": "buy",
+      "price": 0.005676038655401342,
+      "usd": 299.3621341020004,
+      "account": "9Zecfm1rdGhDe9roMkyqiJCksvaLvxxPvU9KqjmciMc2",
+      "owner": "3heqjUKSZdcLXCEjqRNkLDpqTPMsRfsN8a14AGRY9jqL",
+      "gain": "52741383961",
+      "outcome": "credit"
+    },
+    {
+      "sig": "4Etmsk4L6mkD4R67q1MJ5epACigQx6t5DZQdsUodyV19GqJ7zhEsLtsVAwSmvZCtwbLUp5tTnbfW1R3qkGPFxUSS",
+      "slot": 481854898,
+      "time": 1797348029,
+      "side": "buy",
+      "price": 0.005685110033730493,
+      "usd": 0.5035728738085332,
+      "account": "2gdtZ73kiCUmDxTZX4bNHEuFdyN7Qa9dhXnVpeeQSn2N",
+      "owner": "3Zh4y6Q8tuagwLYAZHbsdmE1aMQXUusG47p9yKNCtgS9",
+      "gain": "88577507",
+      "outcome": "credit"
+    },
+    {
+      "sig": "5cNsmXBueFryaGamCxidqH5MmEHTU7PA2vbcTuyZUucF4dij7sj6LwJp5S7p214MrQwQ3UG3UYCUaj9RsjUcVFEf",
+      "slot": 481854979,
+      "time": 1797348046,
+      "side": "buy",
+      "price": 0.005673610959937148,
+      "usd": 5.462882013711765,
+      "account": "mMumAMWs7MihkWvdtanw7ADnRM8DkvMEeoVxpimtQEy",
+      "owner": "HwrS5QtvriyaR8TRrgsyMhXHPBZ77HCbFCS68PbUZjPm",
+      "gain": "962858055",
+      "outcome": "credit"
+    },
+    {
+      "sig": "2cNcPLknLnk3X1BBZDLzSRD3TsDtVM3aXj8FCBpM4Dso9egvXmT8ZVmcFMt7Nrn6kHewVVMoTTr1FNRJTJNwZT3s",
+      "slot": 481854987,
+      "time": 1797348048,
+      "side": "buy",
+      "price": 0.005675973510745455,
+      "usd": 5.464592157591096,
+      "account": "mMumAMWs7MihkWvdtanw7ADnRM8DkvMEeoVxpimtQEy",
+      "owner": "HwrS5QtvriyaR8TRrgsyMhXHPBZ77HCbFCS68PbUZjPm",
+      "gain": "962758573",
+      "outcome": "credit"
+    },
+    {
+      "sig": "5RmHyNobKdRa3Hf8e3nhLwd2k86HEMJrAw6S9XoixctKYBBVWeF4xeE5zJZbeMcXqpDLyrhQQmdBK9Xmmnm9XQHz",
+      "slot": 481855144,
+      "time": 1797348082,
+      "side": "buy",
+      "price": 0.005673347068325246,
+      "usd": 239.7578463520493,
+      "account": "4TJcNvz7g95iGrQ6337EfbvYV7c7uoLp3NH3uUGVPG2p",
+      "owner": "43QQryaCpZBdTeL8XMTQFQcQxxpsYQ3Um1C6JfcCZMye",
+      "gain": "77226251812",
+      "outcome": "credit"
+    },
+    {
+      "sig": "3hFQ5AXzEhJs8B1yrhdaFGmQJ3abDEpCJk5cBdHtsykJbVFMY8uUjAya9wAJ9b2oUCutbjPyZhFLi5Szpn7SqAAi",
+      "slot": 481855224,
+      "time": 1797348100,
+      "side": "buy",
+      "price": 0.005681649064996667,
+      "usd": 16.73970816124796,
+      "account": "6gaiZguUakJPpqBPfmQ6ue8KJekTv2yBBy7c1jvhdQjQ",
+      "owner": "HgC7RvZpruFhQjbBxmib1PBnRunTP7g3y1Tri64BTguW",
+      "gain": "2946276331",
+      "outcome": "credit"
+    },
+    {
+      "sig": "22cTUPHPQHRghepfbm53DfcjYV3EnakaMJ4qfcrcVsLrgs9JrwTwXef8QBN9M7H4t3W5jW8SVbstLxunbK6QUL1S",
+      "slot": 481855232,
+      "time": 1797348102,
+      "side": "buy",
+      "price": 0.005687296170055086,
+      "usd": 18.467585456603853,
+      "account": "VAsk9Nw2pgw7K8GjEDvt8yqmFPA96pZwTk2byff8edX",
+      "owner": "B88cBdS8Qhpq8PCtG74dq4QFHfNHUSYqhhcLGjzrTuEY",
+      "gain": "3247164365",
+      "outcome": "credit"
+    },
+    {
+      "sig": "23Xaqb4JKLcossrX8AoiSaQMh1FBUybTp8TtExfYVGiSAnVfVHozo1KXsTQMeVzqUiHzVUGn4TFVVjJ7LJREwJtF",
+      "slot": 481855235,
+      "time": 1797348102,
+      "side": "buy",
+      "price": 0.005691252360152163,
+      "usd": 55.256875447144786,
+      "account": "AFCxmZdarQgC4hZVGSJpVuxqyDzDLtDAiMYgM4fkeHhQ",
+      "owner": "9sb3PVNhfLfc2NXNcMH6bwiYJEZf1GHScx2EHYMNt3yg",
+      "gain": "9709088958",
+      "outcome": "credit"
+    },
+    {
+      "sig": "Dq8yzGEVsioT7XLaLFNVJuwTJGKmcwajCTBodpVkCXTc3zSZKS6wLUVZN131sAWUgqFLJxDHTn6VaomYUKAYWcX",
+      "slot": 481855307,
+      "time": 1797348118,
+      "side": "buy",
+      "price": 0.005680560104071836,
+      "usd": 0.38888958825128933,
+      "account": "2Dz862mg2YqvgL7TBLfz3h56ZMDwoxXE7HqiHmwdUqhn",
+      "owner": "4CNRq6erGqvy9TprDgaK5yUjWpexvdsGa7sWma3kUmvr",
+      "gain": "68459726",
+      "outcome": "credit"
+    },
+    {
+      "sig": "62RJwK4dXgF3j6pC8vVr7nWJrZtJVWHa67jHfcvhE6urChncvHv79hs1g5SWeqVT7eZQjtSrEZUuVSVUVW4ofasY",
+      "slot": 481855369,
+      "time": 1797348131,
+      "side": "buy",
+      "price": 0.005681081597105081,
+      "usd": 5.4799236442929615,
+      "account": "6gtSvdTMtmBMTQfpg4zkcLsyDrXKjcctGaNT2JPQ31oA",
+      "owner": "FaHbKJ3cRhSvVkv34Ya69spovEv13y9XynQJqYHJDMLU",
+      "gain": "964591610",
+      "outcome": "credit"
+    },
+    {
+      "sig": "2GxjSpDTZrfuFhTTefrwtbZrrecE7thJM7L9Ej3TG9TYMwxJxAnSr5Zvkm7X5XBmMCipTnSqN11E882yPipDB2gX",
+      "slot": 481855371,
+      "time": 1797348132,
+      "side": "buy",
+      "price": 0.0056801477229234025,
+      "usd": 48.8533223164385,
+      "outcome": "pass"
+    },
+    {
+      "sig": "iyUqnbC3pTbcpspfRVkkzewXrs5crrYVTWrE1ioLrTgqUEu9V7BqQ6NmN81bHeizs3cZ6kXQXVJzmUqpRimtFF9",
+      "slot": 481855374,
+      "time": 1797348132,
+      "side": "buy",
+      "price": 0.005686662223227679,
+      "usd": 1.0013078709589607,
+      "account": "ABsKxcwvxh52T7PmTVUbXLyVXZodt17FhiKphzu3bs9w",
+      "owner": "67qKqKuPfjGf8SxNafVWHtSjkjWFbW7Ev9ha31ZteYnw",
+      "gain": "176080068",
+      "outcome": "credit"
+    },
+    {
+      "sig": "4kAxDjSWqF3JH2F37yMm1qmWe5bpiDcpJiLB5pjR9UrZPWZBoyn56dAMDaQtampzQFiw7EfoK8YtERzsgvPMKTNC",
+      "slot": 481855398,
+      "time": 1797348138,
+      "side": "buy",
+      "price": 0.005687893486849202,
+      "usd": 114.96921500369157,
+      "account": "BswSND6BRi3AJu4j159FRgku3fu2C4JoTm61yrShp7rH",
+      "owner": "AcwrR2wKkTucURnyki7Wdbv5zVmNW6Htx5LEtoxJvvBP",
+      "gain": "35208755841",
+      "outcome": "route"
+    },
+    {
+      "sig": "E4dxZMzmvwuuiPX25JRYCq7qzimJWuQMphPXnAScYjZDfN9Aw6k6uR3hPWdp8b5b596u85Q3QyzFqRxDDgjfpoJ",
+      "slot": 481855422,
+      "time": 1797348143,
+      "side": "buy",
+      "price": 0.0057053310100731005,
+      "usd": 211.3109648389865,
+      "account": "12eNpUbyV2kYfexe6vgg3Fd7fV4bPD2kkVV49P7ucwv7",
+      "owner": "cbrh6ysfTLQmHAGzDFXQPmFeSZqsaoZmjaX3PCvw1b5",
+      "gain": "42727797139",
+      "outcome": "credit"
+    },
+    {
+      "sig": "UhBkhajFAZ31dBwWXMxGwWgKWFKi43r34ypi5uchQJ1JupdwxZ5CqRQmqV1ZsjzwWKHeMzhvcGpLuPmhUPLxowK",
+      "slot": 481855422,
+      "time": 1797348143,
+      "side": "buy",
+      "price": 0.005693967596189795,
+      "usd": 0.6461068362734694,
+      "account": "2dRZfeRpiM4fJhPbjDCBcQZUDhvuba4kYDkVDv9sot98",
+      "owner": "FWDShsycyNi9SmZSZbBcZwaZDEZtF2je3UZVYEgS14e1",
+      "gain": "597801994",
+      "outcome": "route"
+    },
+    {
+      "sig": "3T5JK7urW8FPzmEo1pqxLUtUjvfqfSqToUpYzrnA577L7kQ3PWgqx4x2FCUmmGHoWdotCeJSfJcMtaFtXMtMwUpE",
+      "slot": 481855441,
+      "time": 1797348147,
+      "side": "buy",
+      "price": 0.0057083599660675746,
+      "usd": 4.594092079418078,
+      "account": "C1wDwWshajWLgVJ9zUVhjQDo7pmmNZP6f7sF7p2nb3J7",
+      "owner": "9KyuyLKvxWCGRb3YfsNZ2ymajhAinjsY4Hb3SqcqbQ9Y",
+      "gain": "6711177568",
+      "outcome": "route"
+    },
+    {
+      "sig": "4cevLq7cRhDbYh1X4VdU4jDR7sjAQwFD2FQ7bLJR34DR9B291gHVF6747FubrnoaR5a8Ct8MhLXTHb9CkUAyabtd",
+      "slot": 481855496,
+      "time": 1797348159,
+      "side": "buy",
+      "price": 0.00569639420307748,
+      "usd": 4.981137026082907,
+      "account": "E4UrNMrNMgxVJtb3mFoxwVNkFrk8jwJG9dgv5BGgXbCS",
+      "owner": "4GpHR13iXKU7FqcQRfsYTpbQgM3PnAyQs2CCeuwJH1jy",
+      "gain": "874436854",
+      "outcome": "credit"
+    },
+    {
+      "sig": "3psYf8h5Utkbos6Ywn2BaxMPzdxwzF7E6sNEEwVxM262uCzk9CFXbUZfwP4XTqnSXGWLmHpnkAsrGVVraG42EEJc",
+      "slot": 481855502,
+      "time": 1797348160,
+      "side": "buy",
+      "price": 0.0056977102006445695,
+      "usd": 19.52527472132684,
+      "outcome": "pass"
+    },
+    {
+      "sig": "4Y71UhUETHkrmqfAYX2rXsxnshC9XqvEB1BsKPgtLe5VCQJv1z78f1W8jh7i8L858zHfTUtsrGcGrWpVkdWjJX57",
+      "slot": 481855534,
+      "time": 1797348167,
+      "side": "buy",
+      "price": 0.005673432603798274,
+      "usd": 29.458340427640234,
+      "account": "913qMXV3ZWZr5F2w7WJgrJLZHXsLVcCA8Z4YvmbwD8vF",
+      "owner": "GHK13viWYoL3oHyLDtwR4ZyNvw1yTiNaK51zK1z9kv98",
+      "gain": "5192331078",
+      "outcome": "credit"
+    },
+    {
+      "sig": "2zhw6WGwSbgzBdjrVAyC2f7vi6FgVKnN2AjxRzcvTC5bLU4LqbbtnbVNw76ogQyLXB5yRRVqeeuwpuEo4MkFuQny",
+      "slot": 481855543,
+      "time": 1797348169,
+      "side": "buy",
+      "price": 0.005671852637361313,
+      "usd": 10.021346477751683,
+      "account": "CzwrXgz2hKrysRtmWaAK3xb6DMRLC2R9Ggiajtoma3xw",
+      "owner": "AzPk9ch1uJrQf2ZU48x51NinyXb2b2vBMxyqm57DCLYU",
+      "gain": "1766855932",
+      "outcome": "credit"
+    },
+    {
+      "sig": "3dMy5NS2zZ6ECaYNX9QLJE7UYp7zdDv3VvUS7eVSqHSoJa1vzmZV7D2otVA963qRX9Px4bi9c8dS4oFwESZxp26x",
+      "slot": 481855605,
+      "time": 1797348183,
+      "side": "buy",
+      "price": 0.0056608230662768,
+      "usd": 1.96940472057393,
+      "account": "Ahoa8X9mZRAzm9ovV1tbZtKYCcYeCtkuzZJDCFsMUoyZ",
+      "owner": "3MeSrVPUV97xPQevCARnhdxF4fHWdk7ff6U7Bo4cwqmm",
+      "gain": "1932307473",
+      "outcome": "credit"
+    },
+    {
+      "sig": "cgjoTL2zzsLeuQ35raLKd1eCth745TfVTogFk5V6b14vKwZhciYzJmTRFLM8rqLKtX1FFzGxTWfxHfZToYuK9Xh",
+      "slot": 481855641,
+      "time": 1797348190,
+      "side": "buy",
+      "price": 0.005641879925859296,
+      "usd": 6.719513858516363,
+      "account": "DUqFpbeQ9bF8wnW6uRc5NbtNE8yDmxZGsYMn5xL4oCnN",
+      "owner": "5QtzWWNgW1DGyj7wXbbhRWGR1FFefRv3mMaRyQs7ndRY",
+      "gain": "2022932872",
+      "outcome": "credit"
+    },
+    {
+      "sig": "59tiVCFjNqs63m2NMR2LBKySFyj3zXUaAocGfC48jxULyfWp5PKh5AG8aVmdZoPo3SmarShpxo9PZgv4FKBDmF8N",
+      "slot": 481855691,
+      "time": 1797348201,
+      "side": "buy",
+      "price": 0.00564115121108828,
+      "usd": 23.590173287508716,
+      "account": "DkTZBsorwCWcJTPR2BQh5BHiSXGyC9fjCcB1pxPNUx8f",
+      "owner": "4DAMtDgy4zsk8XnoUmqjo4WWkEbgCLcmpbnZKDiJTfX6",
+      "gain": "7603755261",
+      "outcome": "route"
+    },
+    {
+      "sig": "wsNLMbdYP8sLJpHkMWiBMADmfL54u7aZTaDtnKQVyapmRA2kg6p7KJCzpxgFweR2fRmpekQKT6ejfVmV5XbZTLy",
+      "slot": 481855708,
+      "time": 1797348205,
+      "side": "buy",
+      "price": 0.005634288756577112,
+      "usd": 14.950576285229689,
+      "account": "9iC9vibpZECUCqVZYQPNv9tzGAHhmkyTtfTeH9EMFJZ7",
+      "owner": "J8inUaRqgGtHX6VvcQCLFvYAVkKnM6PxSZQP1fiqwj32",
+      "gain": "2653498415",
+      "outcome": "credit"
+    },
+    {
+      "sig": "2EqfzVrLjocZPd5FvC76NBRfETcRxexn59eRg5Z2TpHSU8wDTZL7x4DfBKNb6PArsoPtRgkEzJoK2YRRzJszEsVK",
+      "slot": 481855714,
+      "time": 1797348206,
+      "side": "buy",
+      "price": 0.005635230672279196,
+      "usd": 2.9887221728991666,
+      "account": "Fffq51hoXhm3BuDv3G8MNcN14Ry2uzp7TEPsg1L9iJuB",
+      "owner": "4auqBLTjgXbxRxeap8HptpF7vVEBMJacPjWgeiDU8c8G",
+      "gain": "530363768",
+      "outcome": "credit"
+    },
+    {
+      "sig": "2sUvsXpBzy3MWWikEybHJkW3cKQgPPGLo8r2zMx1tqkRGg7wS7pQjxiDevdN23TdcrQvnTZTVt9Miz8h4nbG4DNp",
+      "slot": 481855720,
+      "time": 1797348207,
+      "side": "buy",
+      "price": 0.005644544691532751,
+      "usd": 171.63646815401268,
+      "account": "2WdKK4k2dgXFjf64LyUV7eFWpeG6T3e9w1NxfT2aDkRo",
+      "owner": "D9Yz2AYq8cuTTZrTga1BpXYGEBSg2ASVBpBaS1aaT49p",
+      "gain": "30407495650",
+      "outcome": "credit"
+    },
+    {
+      "sig": "4d9vaivEGE9yPjA8YPgL6BMXemWAKm7bh6ssuz95yX32HtUtQZLddZf6Njr7xZZQWCf9qxjQj7knM3SinvhDpK8N",
+      "slot": 481855750,
+      "time": 1797348214,
+      "side": "buy",
+      "price": 0.005660066405700621,
+      "usd": 14.883969008121841,
+      "outcome": "pass"
+    },
+    {
+      "sig": "DTM5sNPBiBK3Cj7z6KMzXMTWuVq8fxL1NjiWGXkUepTBu5VQQZ15X3P29LC58VzJfVwRyHXY6wqtRSNNVjrLJba",
+      "slot": 481855781,
+      "time": 1797348221,
+      "side": "buy",
+      "price": 0.005675832348463398,
+      "usd": 211.42276099224753,
+      "account": "AP6SBD36YHLVjbGnLRZrfrSmLbbdE53CzAMR4Z3aveU1",
+      "owner": "GBuqK1tCWyuHgcni94b4bZNaghHvynzUWKZk86Hz3daa",
+      "gain": "37212399040",
+      "outcome": "credit"
+    },
+    {
+      "sig": "5GcnYDXjvSjUhRVVxZNcMghNq1xnPP1RfuEkkCAKqJZ1MjxkdWAbW8TRzzkZ8JwuTDJuB6Nb57UwmHRvhk5nhMbw",
+      "slot": 481855807,
+      "time": 1797348227,
+      "side": "buy",
+      "price": 0.0056772971920302975,
+      "usd": 20.991759717181004,
+      "account": "9XWCF94wZsfnYZxRsrF6oZrHp5xbttazHbD5dVGxheVV",
+      "owner": "7whC7Q6SLCaGKSxiFAWwsc2ap2rSHHfDc4qjxNmVs164",
+      "gain": "7793360267",
+      "outcome": "credit"
+    }
+  ],
+  "accounts": [
+    {
+      "owner": "AbPR29QFjwLUpsykQC8XZbSVRJiyLWvLcbDB1Fy5q8tN",
+      "account": "6zywPniWH2t1aYbg5fG1qtYmq6gKdqtr787DG2Pocrjs",
+      "start": "5280610775034",
+      "entry": 1797347992,
+      "first": "2tSUZPNbGdFcxa3HMZDf1W56ksK9AnPftThWyvwVEkSHwLVXnGWG2z1wvfVpsYWTEmSDUUuNDcTUqwdHuYWRJEmo",
+      "group": "original",
+      "steps": [
+        {
+          "time": 1797347992,
+          "slot": 481854734,
+          "sig": "2tSUZPNbGdFcxa3HMZDf1W56ksK9AnPftThWyvwVEkSHwLVXnGWG2z1wvfVpsYWTEmSDUUuNDcTUqwdHuYWRJEmo",
+          "pre": "5280610775034",
+          "post": "5286890225022"
+        },
+        {
+          "time": 1797348123,
+          "slot": 481855329,
+          "sig": "FXiKXc5ACqjd37C7RTJpC8i6QmzoCqjAPnPJz9dDzsMJskv6HeTq1vSA8KiPdcFxhcvPN9apWbN8Re4cimSijyy",
+          "pre": "5286890225022",
+          "post": "5287638479824"
+        },
+        {
+          "time": 1797348982,
+          "slot": 481859315,
+          "sig": "2TX5oQCdYMW2WxupW1PBWKBmXTL3j1xdcynjQR8aXtwZGL7rz4WQyj72QtMycqGPKjY8FAQq4Y6FTm64LcCC79d7",
+          "pre": "5287638479824",
+          "post": "5342379287176"
+        },
+        {
+          "time": 1797349100,
+          "slot": 481859857,
+          "sig": "4kadzrPDyzfzvqaWqfUFYSHDoKKv5YjrigGiFgkBPYfd4HEC3RF37Jk9kSatsq6hQJDySEHtETzFWxb8npydxo31",
+          "pre": "5342379287176",
+          "post": "5357618794983"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "3b8fPAqwDyHJWzULMA2DxHQgARXKSLDrjfSYAJKDj7ie",
+      "account": "EHKwh12m4p7CC85jmxwbGhpC3bUoCZvkAaN4ByzJCnLA",
+      "start": "0",
+      "entry": 1797347993,
+      "first": "4AJtzsziU58bam7vyZzAMV4tETRXTYJaYJPy32KSrS6k7L9vxzi9VBZQtWbeHWSgtx4MjrEPF4H5RJH6YWjR3ugQ",
+      "group": "original",
+      "steps": [
+        {
+          "time": 1797347993,
+          "slot": 481854735,
+          "sig": "4AJtzsziU58bam7vyZzAMV4tETRXTYJaYJPy32KSrS6k7L9vxzi9VBZQtWbeHWSgtx4MjrEPF4H5RJH6YWjR3ugQ",
+          "pre": "0",
+          "post": "1766297448"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "Fht1JzSx1oH4LJKznJwkFH4uvt64V3bymukUeYu5271v",
+      "account": "GSTNiiUTyup7cbtwSTc7z6LE71xbipNwDVrn4tMPbSB9",
+      "start": "0",
+      "entry": 1797347994,
+      "first": "JHhXuusDPvFN7QUvfnwLFnrtXaqkR4AupfiumPAdCKTs4XhwZwhKmB4uJ6hLkP8USGGSCJkrTMBkXS95UN6Ah4i",
+      "group": "original",
+      "steps": [
+        {
+          "time": 1797347994,
+          "slot": 481854740,
+          "sig": "JHhXuusDPvFN7QUvfnwLFnrtXaqkR4AupfiumPAdCKTs4XhwZwhKmB4uJ6hLkP8USGGSCJkrTMBkXS95UN6Ah4i",
+          "pre": "0",
+          "post": "1671024598"
+        },
+        {
+          "time": 1797348010,
+          "slot": 481854810,
+          "sig": "3Ndt1coi9oYW81KwPeh92583vezsyZNrmo55wu3e3nKmuttYJ8UbggjsfwfndKrUFPPcGPPSsZJLYRTjC37ysMUG",
+          "pre": "1671024598",
+          "post": "0"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "4anRiJ4ehma2EYUcsbhqkFudtmHWaK4EBewZ5oYXk8Aj",
+      "account": "AfoAdgpcUR1VmC8WqZ9LJYXYNX1f2kE99NfFBYJk8n3c",
+      "start": "1060018049",
+      "entry": 1797348003,
+      "first": "3bkhFmB9DrCe9ZZzDUcLZQ1ytonpkbJZkpTM6admuW8SLgYr6pojK7G1crcMBSDZEtJkeRLRveP9rN5AkTK38soW",
+      "group": "original",
+      "steps": [
+        {
+          "time": 1797348003,
+          "slot": 481854781,
+          "sig": "3bkhFmB9DrCe9ZZzDUcLZQ1ytonpkbJZkpTM6admuW8SLgYr6pojK7G1crcMBSDZEtJkeRLRveP9rN5AkTK38soW",
+          "pre": "1060018049",
+          "post": "2119393653"
+        },
+        {
+          "time": 1797348019,
+          "slot": 481854852,
+          "sig": "41pzDQZviuQw9x89PUgN61hn7NmynFGgxFo82Q8bYXQfNJ48xUYExC7FduHJgnPrpswEUfEtdsSFHaQRW9e3Bjfp",
+          "pre": "2119393653",
+          "post": "0"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "9ozRkompT3o4WUsnb3hY7tKwmaTwhxo9XEdC2Q7hwtRj",
+      "account": "9fXq9qXsHXPwPM5S2ajuWXEC5MWyrbauPjqqf6Qmfd5c",
+      "start": "2152143000593",
+      "entry": 1797348004,
+      "first": "3s3bTBHLPYNDCrtGKqBReEpVnptmYQRyJCc2eGpK4ZBXqJmozzYedFNm36aYH7feUZ7kjKYqUQW6tiEiziK7Ux8U",
+      "group": "original",
+      "steps": [
+        {
+          "time": 1797348004,
+          "slot": 481854783,
+          "sig": "3s3bTBHLPYNDCrtGKqBReEpVnptmYQRyJCc2eGpK4ZBXqJmozzYedFNm36aYH7feUZ7kjKYqUQW6tiEiziK7Ux8U",
+          "pre": "2152143000593",
+          "post": "2329843346708"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "J7CNJLTWptoXWBvVhWjnJtJSfArcTmfBrPSLvP9Km1TM",
+      "account": "D7TEr5fVVnYiUnKXwDkYvEbdgjx6ZpsUFF8K69DZkjCh",
+      "start": "12558866181",
+      "entry": 1797348004,
+      "first": "41U7FXJFZgrRCQp4RfCpV7keMcuwYQdufz4piLMMjedLtKZ6EHGu9v4yULZnbWxPfWxDJYCSKfMgns3uoLSACTtq",
+      "group": "original",
+      "steps": [
+        {
+          "time": 1797348004,
+          "slot": 481854785,
+          "sig": "41U7FXJFZgrRCQp4RfCpV7keMcuwYQdufz4piLMMjedLtKZ6EHGu9v4yULZnbWxPfWxDJYCSKfMgns3uoLSACTtq",
+          "pre": "12558866181",
+          "post": "20837337131"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "7pdJ424KoHMQK4mmjWmxbg34szGvovP8m2Uw8fTYbx1n",
+      "account": "8AhMfgaA7AyJtF9UbMnDrSfST28SDJ413H4C6kU333xU",
+      "start": "0",
+      "entry": 1797348006,
+      "first": "3CQWqWugHjCQ2x4PSFgBMNobk4rejXarPeCPW7D4h9ruRt4Yr1PpRQ8MGNnou7EUFt26swABipnnbqDGNYCt1144",
+      "group": "original",
+      "steps": [
+        {
+          "time": 1797348006,
+          "slot": 481854791,
+          "sig": "3CQWqWugHjCQ2x4PSFgBMNobk4rejXarPeCPW7D4h9ruRt4Yr1PpRQ8MGNnou7EUFt26swABipnnbqDGNYCt1144",
+          "pre": "0",
+          "post": "877504967"
+        },
+        {
+          "time": 1797349191,
+          "slot": 481860272,
+          "sig": "2CsLdnRrmREuquovr5LzHE3wQABgmCh8JpuFhot3Ufd92Ljzw6AkF1Y9vxywzM3okVPHZwtqwrnbCxVX3u2V2FVn",
+          "pre": "877504967",
+          "post": "0"
+        },
+        {
+          "time": 1797349191,
+          "slot": 481860272,
+          "sig": "2FJ7aSJrVRYLVZcguEetjtcX9Pkwoc7L8giAVvQ9z9SZbG3pLHdZsRUiGru5XGo6pFttuYNBxamXsHV2KbSqi1C5",
+          "pre": "0",
+          "post": "0"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "ARaeLkhBwRoGgQ5P5Gy3wbQHzfUaFiCVLFVoKQApr5uC",
+      "account": "Fcjz4aD4jiCbrxWi4jW52eCWVW8ksJKZtHiLEJG1tLeP",
+      "start": "4731123637",
+      "entry": 1797348011,
+      "first": "642PTprEbtP9NzP1vWRnXsc3G6R29cKDA6KiwYJRwUMTcdJct6gH64MBsErZwtdzv6pajuh7Yemdu8qmZaSHnBbC",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348011,
+          "slot": 481854815,
+          "sig": "642PTprEbtP9NzP1vWRnXsc3G6R29cKDA6KiwYJRwUMTcdJct6gH64MBsErZwtdzv6pajuh7Yemdu8qmZaSHnBbC",
+          "pre": "4731123637",
+          "post": "13512816762"
+        },
+        {
+          "time": 1797348017,
+          "slot": 481854845,
+          "sig": "25LDiR7e6znKcvgWfrmvmVAVU6kKwnYt3KfkcRdXC5nVQYsZtJdpnZr5yn97wrp6wxGfqxQpjsfNKkb6hcEh1t7f",
+          "pre": "13512816762",
+          "post": "19833996767"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "FAmHPqS2L7h3pEY5eqatAfoeemG8AcHNDFu4yrSfLsgQ",
+      "account": "BShVmx2XZpqua3rcAY1SQn1HfuEdZPxDSXHd17XCTp8K",
+      "start": "47682592855",
+      "entry": 1797348014,
+      "first": "2FLDjqsm9yF9T4rD7Fvsf7ecLanN2tzVVzNwkBPpsa81xwDRBDAMvHdxRCfogG7uWjLobsfRdxc7gF77TDcv5Qgj",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348014,
+          "slot": 481854830,
+          "sig": "2FLDjqsm9yF9T4rD7Fvsf7ecLanN2tzVVzNwkBPpsa81xwDRBDAMvHdxRCfogG7uWjLobsfRdxc7gF77TDcv5Qgj",
+          "pre": "47682592855",
+          "post": "57435959744"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "3heqjUKSZdcLXCEjqRNkLDpqTPMsRfsN8a14AGRY9jqL",
+      "account": "9Zecfm1rdGhDe9roMkyqiJCksvaLvxxPvU9KqjmciMc2",
+      "start": "139305259590",
+      "entry": 1797348029,
+      "first": "4c6x99ybo5Mv8KzBPckxtpUBoduVZgyPEpr1tMLVYkoVsYcWcGEnC7dy8D6c9svqkXb7tKcR3XbzsyS2hjPDJMW3",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348029,
+          "slot": 481854897,
+          "sig": "4c6x99ybo5Mv8KzBPckxtpUBoduVZgyPEpr1tMLVYkoVsYcWcGEnC7dy8D6c9svqkXb7tKcR3XbzsyS2hjPDJMW3",
+          "pre": "139305259590",
+          "post": "192046643551"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "3Zh4y6Q8tuagwLYAZHbsdmE1aMQXUusG47p9yKNCtgS9",
+      "account": "2gdtZ73kiCUmDxTZX4bNHEuFdyN7Qa9dhXnVpeeQSn2N",
+      "start": "0",
+      "entry": 1797348029,
+      "first": "4Etmsk4L6mkD4R67q1MJ5epACigQx6t5DZQdsUodyV19GqJ7zhEsLtsVAwSmvZCtwbLUp5tTnbfW1R3qkGPFxUSS",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348029,
+          "slot": 481854898,
+          "sig": "4Etmsk4L6mkD4R67q1MJ5epACigQx6t5DZQdsUodyV19GqJ7zhEsLtsVAwSmvZCtwbLUp5tTnbfW1R3qkGPFxUSS",
+          "pre": "0",
+          "post": "88577507"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "HwrS5QtvriyaR8TRrgsyMhXHPBZ77HCbFCS68PbUZjPm",
+      "account": "mMumAMWs7MihkWvdtanw7ADnRM8DkvMEeoVxpimtQEy",
+      "start": "0",
+      "entry": 1797348046,
+      "first": "5cNsmXBueFryaGamCxidqH5MmEHTU7PA2vbcTuyZUucF4dij7sj6LwJp5S7p214MrQwQ3UG3UYCUaj9RsjUcVFEf",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348046,
+          "slot": 481854979,
+          "sig": "5cNsmXBueFryaGamCxidqH5MmEHTU7PA2vbcTuyZUucF4dij7sj6LwJp5S7p214MrQwQ3UG3UYCUaj9RsjUcVFEf",
+          "pre": "0",
+          "post": "962858055"
+        },
+        {
+          "time": 1797348048,
+          "slot": 481854987,
+          "sig": "2cNcPLknLnk3X1BBZDLzSRD3TsDtVM3aXj8FCBpM4Dso9egvXmT8ZVmcFMt7Nrn6kHewVVMoTTr1FNRJTJNwZT3s",
+          "pre": "962858055",
+          "post": "1925616628"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "43QQryaCpZBdTeL8XMTQFQcQxxpsYQ3Um1C6JfcCZMye",
+      "account": "4TJcNvz7g95iGrQ6337EfbvYV7c7uoLp3NH3uUGVPG2p",
+      "start": "0",
+      "entry": 1797348082,
+      "first": "5RmHyNobKdRa3Hf8e3nhLwd2k86HEMJrAw6S9XoixctKYBBVWeF4xeE5zJZbeMcXqpDLyrhQQmdBK9Xmmnm9XQHz",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348082,
+          "slot": 481855144,
+          "sig": "5RmHyNobKdRa3Hf8e3nhLwd2k86HEMJrAw6S9XoixctKYBBVWeF4xeE5zJZbeMcXqpDLyrhQQmdBK9Xmmnm9XQHz",
+          "pre": "0",
+          "post": "77226251812"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "HgC7RvZpruFhQjbBxmib1PBnRunTP7g3y1Tri64BTguW",
+      "account": "6gaiZguUakJPpqBPfmQ6ue8KJekTv2yBBy7c1jvhdQjQ",
+      "start": "2036577598",
+      "entry": 1797348100,
+      "first": "3hFQ5AXzEhJs8B1yrhdaFGmQJ3abDEpCJk5cBdHtsykJbVFMY8uUjAya9wAJ9b2oUCutbjPyZhFLi5Szpn7SqAAi",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348100,
+          "slot": 481855224,
+          "sig": "3hFQ5AXzEhJs8B1yrhdaFGmQJ3abDEpCJk5cBdHtsykJbVFMY8uUjAya9wAJ9b2oUCutbjPyZhFLi5Szpn7SqAAi",
+          "pre": "2036577598",
+          "post": "4982853929"
+        },
+        {
+          "time": 1797348739,
+          "slot": 481858185,
+          "sig": "HPoJEKHNSwTuprjmNiRtZStD4jBuLoLs2nWtyNNPm9TUZDXbj5C5n2eSma3r49mPdkU5UV7j6wMJbJCaGXWvMPd",
+          "pre": "4982853929",
+          "post": "0"
+        },
+        {
+          "time": 1797348806,
+          "slot": 481858492,
+          "sig": "2GeCY4PiF5xrxQWY1kNpZ7WG9xL9s7widpzTSTcFhtuDappKcEJ4Hw6GoRNX2be7vm4iPhSMLcBQmQBkT82cJLKM",
+          "pre": "0",
+          "post": "4966824139"
+        },
+        {
+          "time": 1797348888,
+          "slot": 481858871,
+          "sig": "5uqTT6g4WejBb5jJmbze7ipxJaCb8ouQcoertfZXeUZYVed8mbdCwLXD2TGvQ3eCX6hrgCypzYaSnHDdyzr52r9L",
+          "pre": "4966824139",
+          "post": "0"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "B88cBdS8Qhpq8PCtG74dq4QFHfNHUSYqhhcLGjzrTuEY",
+      "account": "VAsk9Nw2pgw7K8GjEDvt8yqmFPA96pZwTk2byff8edX",
+      "start": "9364235589",
+      "entry": 1797348102,
+      "first": "22cTUPHPQHRghepfbm53DfcjYV3EnakaMJ4qfcrcVsLrgs9JrwTwXef8QBN9M7H4t3W5jW8SVbstLxunbK6QUL1S",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348102,
+          "slot": 481855232,
+          "sig": "22cTUPHPQHRghepfbm53DfcjYV3EnakaMJ4qfcrcVsLrgs9JrwTwXef8QBN9M7H4t3W5jW8SVbstLxunbK6QUL1S",
+          "pre": "9364235589",
+          "post": "12611399954"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "9sb3PVNhfLfc2NXNcMH6bwiYJEZf1GHScx2EHYMNt3yg",
+      "account": "AFCxmZdarQgC4hZVGSJpVuxqyDzDLtDAiMYgM4fkeHhQ",
+      "start": "0",
+      "entry": 1797348102,
+      "first": "23Xaqb4JKLcossrX8AoiSaQMh1FBUybTp8TtExfYVGiSAnVfVHozo1KXsTQMeVzqUiHzVUGn4TFVVjJ7LJREwJtF",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348101,
+          "slot": 481855228,
+          "sig": "MmUg2XT27B5USo5kSQ11PX1nNJxg9hUbvZmxspSTA5GPeHUqV7NDEmSixFHWauH88KfEKGDGGz36nt1ka3sDZGX",
+          "pre": "0",
+          "post": "9730862025"
+        },
+        {
+          "time": 1797348102,
+          "slot": 481855235,
+          "sig": "23Xaqb4JKLcossrX8AoiSaQMh1FBUybTp8TtExfYVGiSAnVfVHozo1KXsTQMeVzqUiHzVUGn4TFVVjJ7LJREwJtF",
+          "pre": "9730862025",
+          "post": "19439950983"
+        },
+        {
+          "time": 1797348838,
+          "slot": 481858642,
+          "sig": "uMAafZcbWjx7EEZ6em2M2PZuWgBZBMjtzPiDMnYsdUiBrLvRvsrrqFj7Rh5XeAhAhxAJkXDRXRhHsQqLTKwmXi8",
+          "pre": "19439950983",
+          "post": "0"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "4CNRq6erGqvy9TprDgaK5yUjWpexvdsGa7sWma3kUmvr",
+      "account": "2Dz862mg2YqvgL7TBLfz3h56ZMDwoxXE7HqiHmwdUqhn",
+      "start": "310101755",
+      "entry": 1797348118,
+      "first": "Dq8yzGEVsioT7XLaLFNVJuwTJGKmcwajCTBodpVkCXTc3zSZKS6wLUVZN131sAWUgqFLJxDHTn6VaomYUKAYWcX",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348118,
+          "slot": 481855307,
+          "sig": "Dq8yzGEVsioT7XLaLFNVJuwTJGKmcwajCTBodpVkCXTc3zSZKS6wLUVZN131sAWUgqFLJxDHTn6VaomYUKAYWcX",
+          "pre": "310101755",
+          "post": "378561481"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "FaHbKJ3cRhSvVkv34Ya69spovEv13y9XynQJqYHJDMLU",
+      "account": "6gtSvdTMtmBMTQfpg4zkcLsyDrXKjcctGaNT2JPQ31oA",
+      "start": "47545294452",
+      "entry": 1797348131,
+      "first": "62RJwK4dXgF3j6pC8vVr7nWJrZtJVWHa67jHfcvhE6urChncvHv79hs1g5SWeqVT7eZQjtSrEZUuVSVUVW4ofasY",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348131,
+          "slot": 481855369,
+          "sig": "62RJwK4dXgF3j6pC8vVr7nWJrZtJVWHa67jHfcvhE6urChncvHv79hs1g5SWeqVT7eZQjtSrEZUuVSVUVW4ofasY",
+          "pre": "47545294452",
+          "post": "48509886062"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "67qKqKuPfjGf8SxNafVWHtSjkjWFbW7Ev9ha31ZteYnw",
+      "account": "ABsKxcwvxh52T7PmTVUbXLyVXZodt17FhiKphzu3bs9w",
+      "start": "3551091356",
+      "entry": 1797348132,
+      "first": "iyUqnbC3pTbcpspfRVkkzewXrs5crrYVTWrE1ioLrTgqUEu9V7BqQ6NmN81bHeizs3cZ6kXQXVJzmUqpRimtFF9",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348132,
+          "slot": 481855374,
+          "sig": "iyUqnbC3pTbcpspfRVkkzewXrs5crrYVTWrE1ioLrTgqUEu9V7BqQ6NmN81bHeizs3cZ6kXQXVJzmUqpRimtFF9",
+          "pre": "3551091356",
+          "post": "3727171424"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "AcwrR2wKkTucURnyki7Wdbv5zVmNW6Htx5LEtoxJvvBP",
+      "account": "BswSND6BRi3AJu4j159FRgku3fu2C4JoTm61yrShp7rH",
+      "start": "0",
+      "entry": 1797348138,
+      "first": "4kAxDjSWqF3JH2F37yMm1qmWe5bpiDcpJiLB5pjR9UrZPWZBoyn56dAMDaQtampzQFiw7EfoK8YtERzsgvPMKTNC",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348138,
+          "slot": 481855398,
+          "sig": "4kAxDjSWqF3JH2F37yMm1qmWe5bpiDcpJiLB5pjR9UrZPWZBoyn56dAMDaQtampzQFiw7EfoK8YtERzsgvPMKTNC",
+          "pre": "0",
+          "post": "35208755841"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "cbrh6ysfTLQmHAGzDFXQPmFeSZqsaoZmjaX3PCvw1b5",
+      "account": "12eNpUbyV2kYfexe6vgg3Fd7fV4bPD2kkVV49P7ucwv7",
+      "start": "0",
+      "entry": 1797348143,
+      "first": "E4dxZMzmvwuuiPX25JRYCq7qzimJWuQMphPXnAScYjZDfN9Aw6k6uR3hPWdp8b5b596u85Q3QyzFqRxDDgjfpoJ",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348143,
+          "slot": 481855422,
+          "sig": "E4dxZMzmvwuuiPX25JRYCq7qzimJWuQMphPXnAScYjZDfN9Aw6k6uR3hPWdp8b5b596u85Q3QyzFqRxDDgjfpoJ",
+          "pre": "0",
+          "post": "42727797139"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "FWDShsycyNi9SmZSZbBcZwaZDEZtF2je3UZVYEgS14e1",
+      "account": "2dRZfeRpiM4fJhPbjDCBcQZUDhvuba4kYDkVDv9sot98",
+      "start": "5186407332",
+      "entry": 1797348143,
+      "first": "UhBkhajFAZ31dBwWXMxGwWgKWFKi43r34ypi5uchQJ1JupdwxZ5CqRQmqV1ZsjzwWKHeMzhvcGpLuPmhUPLxowK",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348143,
+          "slot": 481855422,
+          "sig": "UhBkhajFAZ31dBwWXMxGwWgKWFKi43r34ypi5uchQJ1JupdwxZ5CqRQmqV1ZsjzwWKHeMzhvcGpLuPmhUPLxowK",
+          "pre": "5186407332",
+          "post": "5784209326"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "9KyuyLKvxWCGRb3YfsNZ2ymajhAinjsY4Hb3SqcqbQ9Y",
+      "account": "C1wDwWshajWLgVJ9zUVhjQDo7pmmNZP6f7sF7p2nb3J7",
+      "start": "3019885353",
+      "entry": 1797348147,
+      "first": "3T5JK7urW8FPzmEo1pqxLUtUjvfqfSqToUpYzrnA577L7kQ3PWgqx4x2FCUmmGHoWdotCeJSfJcMtaFtXMtMwUpE",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348147,
+          "slot": 481855441,
+          "sig": "3T5JK7urW8FPzmEo1pqxLUtUjvfqfSqToUpYzrnA577L7kQ3PWgqx4x2FCUmmGHoWdotCeJSfJcMtaFtXMtMwUpE",
+          "pre": "3019885353",
+          "post": "9731062921"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "4GpHR13iXKU7FqcQRfsYTpbQgM3PnAyQs2CCeuwJH1jy",
+      "account": "E4UrNMrNMgxVJtb3mFoxwVNkFrk8jwJG9dgv5BGgXbCS",
+      "start": "0",
+      "entry": 1797348159,
+      "first": "4cevLq7cRhDbYh1X4VdU4jDR7sjAQwFD2FQ7bLJR34DR9B291gHVF6747FubrnoaR5a8Ct8MhLXTHb9CkUAyabtd",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348159,
+          "slot": 481855496,
+          "sig": "4cevLq7cRhDbYh1X4VdU4jDR7sjAQwFD2FQ7bLJR34DR9B291gHVF6747FubrnoaR5a8Ct8MhLXTHb9CkUAyabtd",
+          "pre": "0",
+          "post": "874436854"
+        },
+        {
+          "time": 1797348509,
+          "slot": 481857117,
+          "sig": "w3PvVakN879KzkZmmHSHr8gweCNXUKTJgxYGbHaqCpus5KBTxj9xfqifgiTxDRCgNNsi9YT9aV9PbFL9rnVF2MD",
+          "pre": "874436854",
+          "post": "0"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "GHK13viWYoL3oHyLDtwR4ZyNvw1yTiNaK51zK1z9kv98",
+      "account": "913qMXV3ZWZr5F2w7WJgrJLZHXsLVcCA8Z4YvmbwD8vF",
+      "start": "28051361561",
+      "entry": 1797348167,
+      "first": "4Y71UhUETHkrmqfAYX2rXsxnshC9XqvEB1BsKPgtLe5VCQJv1z78f1W8jh7i8L858zHfTUtsrGcGrWpVkdWjJX57",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348167,
+          "slot": 481855534,
+          "sig": "4Y71UhUETHkrmqfAYX2rXsxnshC9XqvEB1BsKPgtLe5VCQJv1z78f1W8jh7i8L858zHfTUtsrGcGrWpVkdWjJX57",
+          "pre": "28051361561",
+          "post": "33243692639"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "AzPk9ch1uJrQf2ZU48x51NinyXb2b2vBMxyqm57DCLYU",
+      "account": "CzwrXgz2hKrysRtmWaAK3xb6DMRLC2R9Ggiajtoma3xw",
+      "start": "55160808685",
+      "entry": 1797348169,
+      "first": "2zhw6WGwSbgzBdjrVAyC2f7vi6FgVKnN2AjxRzcvTC5bLU4LqbbtnbVNw76ogQyLXB5yRRVqeeuwpuEo4MkFuQny",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348169,
+          "slot": 481855543,
+          "sig": "2zhw6WGwSbgzBdjrVAyC2f7vi6FgVKnN2AjxRzcvTC5bLU4LqbbtnbVNw76ogQyLXB5yRRVqeeuwpuEo4MkFuQny",
+          "pre": "55160808685",
+          "post": "56927664617"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "3MeSrVPUV97xPQevCARnhdxF4fHWdk7ff6U7Bo4cwqmm",
+      "account": "Ahoa8X9mZRAzm9ovV1tbZtKYCcYeCtkuzZJDCFsMUoyZ",
+      "start": "0",
+      "entry": 1797348183,
+      "first": "3dMy5NS2zZ6ECaYNX9QLJE7UYp7zdDv3VvUS7eVSqHSoJa1vzmZV7D2otVA963qRX9Px4bi9c8dS4oFwESZxp26x",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348183,
+          "slot": 481855605,
+          "sig": "3dMy5NS2zZ6ECaYNX9QLJE7UYp7zdDv3VvUS7eVSqHSoJa1vzmZV7D2otVA963qRX9Px4bi9c8dS4oFwESZxp26x",
+          "pre": "0",
+          "post": "1932307473"
+        },
+        {
+          "time": 1797348841,
+          "slot": 481858655,
+          "sig": "5W5gatNU2SRnAQLbHAG9Vsi8jvjz38EkJvGhRPwLbusMHYCf8LEMbMimLsWtwQKG29dhRYovHFcuytEDjEcu3xaU",
+          "pre": "1932307473",
+          "post": "0"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "5QtzWWNgW1DGyj7wXbbhRWGR1FFefRv3mMaRyQs7ndRY",
+      "account": "DUqFpbeQ9bF8wnW6uRc5NbtNE8yDmxZGsYMn5xL4oCnN",
+      "start": "0",
+      "entry": 1797348190,
+      "first": "cgjoTL2zzsLeuQ35raLKd1eCth745TfVTogFk5V6b14vKwZhciYzJmTRFLM8rqLKtX1FFzGxTWfxHfZToYuK9Xh",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348190,
+          "slot": 481855641,
+          "sig": "cgjoTL2zzsLeuQ35raLKd1eCth745TfVTogFk5V6b14vKwZhciYzJmTRFLM8rqLKtX1FFzGxTWfxHfZToYuK9Xh",
+          "pre": "0",
+          "post": "2022932872"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "4DAMtDgy4zsk8XnoUmqjo4WWkEbgCLcmpbnZKDiJTfX6",
+      "account": "DkTZBsorwCWcJTPR2BQh5BHiSXGyC9fjCcB1pxPNUx8f",
+      "start": "0",
+      "entry": 1797348201,
+      "first": "59tiVCFjNqs63m2NMR2LBKySFyj3zXUaAocGfC48jxULyfWp5PKh5AG8aVmdZoPo3SmarShpxo9PZgv4FKBDmF8N",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348201,
+          "slot": 481855691,
+          "sig": "59tiVCFjNqs63m2NMR2LBKySFyj3zXUaAocGfC48jxULyfWp5PKh5AG8aVmdZoPo3SmarShpxo9PZgv4FKBDmF8N",
+          "pre": "0",
+          "post": "7603755261"
+        },
+        {
+          "time": 1797348234,
+          "slot": 481855841,
+          "sig": "5VJnfRg6FRY5Cq1EwAh7pLJxLZUHrx9SNqHVemYpug5hxnCNhkxofjsz24ZpnG3x1yQbnnyRZ5T1nNe6KxVW17PY",
+          "pre": "7603755261",
+          "post": "3169716029"
+        },
+        {
+          "time": 1797348856,
+          "slot": 481858723,
+          "sig": "3V26V8f8jrWKwHWYPp6AwcMPrvx8PGphBKDvPk971XFsrQ9FpDH5yQGSv29Pog3Np5aUWwLegiydtuf8TGweyXKk",
+          "pre": "3169716029",
+          "post": "0"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "J8inUaRqgGtHX6VvcQCLFvYAVkKnM6PxSZQP1fiqwj32",
+      "account": "9iC9vibpZECUCqVZYQPNv9tzGAHhmkyTtfTeH9EMFJZ7",
+      "start": "2589762876",
+      "entry": 1797348205,
+      "first": "wsNLMbdYP8sLJpHkMWiBMADmfL54u7aZTaDtnKQVyapmRA2kg6p7KJCzpxgFweR2fRmpekQKT6ejfVmV5XbZTLy",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348205,
+          "slot": 481855708,
+          "sig": "wsNLMbdYP8sLJpHkMWiBMADmfL54u7aZTaDtnKQVyapmRA2kg6p7KJCzpxgFweR2fRmpekQKT6ejfVmV5XbZTLy",
+          "pre": "2589762876",
+          "post": "5243261291"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "4auqBLTjgXbxRxeap8HptpF7vVEBMJacPjWgeiDU8c8G",
+      "account": "Fffq51hoXhm3BuDv3G8MNcN14Ry2uzp7TEPsg1L9iJuB",
+      "start": "833918881",
+      "entry": 1797348206,
+      "first": "2EqfzVrLjocZPd5FvC76NBRfETcRxexn59eRg5Z2TpHSU8wDTZL7x4DfBKNb6PArsoPtRgkEzJoK2YRRzJszEsVK",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348188,
+          "slot": 481855630,
+          "sig": "4jYx3YRcmsY7HMyUzwfD93kPTjgh9H1mhxEGbnRJSWFYESUrfSQZXqkcnYSNewiZNRTQgPtnyCzkhS4vjgthbHV5",
+          "pre": "833918881",
+          "post": "0"
+        },
+        {
+          "time": 1797348206,
+          "slot": 481855714,
+          "sig": "2EqfzVrLjocZPd5FvC76NBRfETcRxexn59eRg5Z2TpHSU8wDTZL7x4DfBKNb6PArsoPtRgkEzJoK2YRRzJszEsVK",
+          "pre": "0",
+          "post": "530363768"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "D9Yz2AYq8cuTTZrTga1BpXYGEBSg2ASVBpBaS1aaT49p",
+      "account": "2WdKK4k2dgXFjf64LyUV7eFWpeG6T3e9w1NxfT2aDkRo",
+      "start": "0",
+      "entry": 1797348207,
+      "first": "2sUvsXpBzy3MWWikEybHJkW3cKQgPPGLo8r2zMx1tqkRGg7wS7pQjxiDevdN23TdcrQvnTZTVt9Miz8h4nbG4DNp",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348207,
+          "slot": 481855720,
+          "sig": "2sUvsXpBzy3MWWikEybHJkW3cKQgPPGLo8r2zMx1tqkRGg7wS7pQjxiDevdN23TdcrQvnTZTVt9Miz8h4nbG4DNp",
+          "pre": "0",
+          "post": "30407495650"
+        },
+        {
+          "time": 1797348983,
+          "slot": 481859320,
+          "sig": "xJGJQcUw3D6jpdnY7JTcrRbwvmrQJGgcP7LiS8SnnW81K3UkCGqLPRgDxJBSgQ1D9U4Jzn4KFVfTJeG6R4RePQP",
+          "pre": "30407495650",
+          "post": "0"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "GBuqK1tCWyuHgcni94b4bZNaghHvynzUWKZk86Hz3daa",
+      "account": "AP6SBD36YHLVjbGnLRZrfrSmLbbdE53CzAMR4Z3aveU1",
+      "start": "32444999209",
+      "entry": 1797348221,
+      "first": "DTM5sNPBiBK3Cj7z6KMzXMTWuVq8fxL1NjiWGXkUepTBu5VQQZ15X3P29LC58VzJfVwRyHXY6wqtRSNNVjrLJba",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348039,
+          "slot": 481854946,
+          "sig": "yY7g1sbdkegcUGtsCUnCgW5uN5SBskfGowxGXv8pgyXRwVz2xdXjbTgckJRiiWFDntaomz7KzU4WggwfX8Qdi2T",
+          "pre": "32444999209",
+          "post": "43526602250"
+        },
+        {
+          "time": 1797348158,
+          "slot": 481855491,
+          "sig": "2wy82yEQwsNs2KrQee7e9D9Mr2GgpCmBoJLpPuEtYwc6rHciLsxiSLeJPSaumbVmMB5eaMw5byyEUvmkkcZen4cK",
+          "pre": "43526602250",
+          "post": "188584370265"
+        },
+        {
+          "time": 1797348221,
+          "slot": 481855781,
+          "sig": "DTM5sNPBiBK3Cj7z6KMzXMTWuVq8fxL1NjiWGXkUepTBu5VQQZ15X3P29LC58VzJfVwRyHXY6wqtRSNNVjrLJba",
+          "pre": "188584370265",
+          "post": "225796769305"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    },
+    {
+      "owner": "7whC7Q6SLCaGKSxiFAWwsc2ap2rSHHfDc4qjxNmVs164",
+      "account": "9XWCF94wZsfnYZxRsrF6oZrHp5xbttazHbD5dVGxheVV",
+      "start": "0",
+      "entry": 1797348227,
+      "first": "5GcnYDXjvSjUhRVVxZNcMghNq1xnPP1RfuEkkCAKqJZ1MjxkdWAbW8TRzzkZ8JwuTDJuB6Nb57UwmHRvhk5nhMbw",
+      "group": "later",
+      "steps": [
+        {
+          "time": 1797348227,
+          "slot": 481855807,
+          "sig": "5GcnYDXjvSjUhRVVxZNcMghNq1xnPP1RfuEkkCAKqJZ1MjxkdWAbW8TRzzkZ8JwuTDJuB6Nb57UwmHRvhk5nhMbw",
+          "pre": "0",
+          "post": "7793360267"
+        }
+      ],
+      "missing": [],
+      "sparse": false,
+      "baselineUnknown": false
+    }
+  ],
+  "points": [
+    {
+      "elapsed": 0,
+      "price": 0.0056283807129709,
+      "priceTime": 1797348006,
+      "priceSig": "5WrPp5BSvaT9VuZM3xnQyw5YajEyiPxyEczZTFxYYkmKrr9rYDCgnbBWAzRgqHqh3qtPE4WvmjRXoBuZKmMVdvtk",
+      "gap": false
+    },
+    {
+      "elapsed": 300,
+      "price": 0.005741981364957349,
+      "priceTime": 1797348304,
+      "priceSig": "4Qout57QfKF6MQxBMeXn4dja8bmYDXb1ZuQeKHYcEEqa5GJC1nzDRpMF3pWMouNhfUeEy3rRgHPMoWFbnsUENQbf",
+      "gap": false
+    },
+    {
+      "elapsed": 600,
+      "price": 0.005590109150001443,
+      "priceTime": 1797348606,
+      "priceSig": "2fgtTrY3vuVaeGAhzTYLgfU3rTQQYZKxSN2T28w6iaay7rHXbKxT3TP2Ywc5vBUxwEKMHsnymmAaBrX3z4LihaGM",
+      "gap": false
+    },
+    {
+      "elapsed": 900,
+      "price": 0.0054462640408497786,
+      "priceTime": 1797348904,
+      "priceSig": "2qaf53uzrz5mN91SNjeFEmWMyBhLMDZPzKqh88CGXGnnDdGJ1qZQTv3UKUteUjWJ1SfuT1V4NRUhjx4n26ZpUBjq",
+      "gap": false
+    },
+    {
+      "elapsed": 1200,
+      "price": 0.0054057694457256,
+      "priceTime": 1797349204,
+      "priceSig": "Zr7fwSC6aKecW5wf3HVcCUZkPotDgLfoUkxUjgoLpWa4UUzqnnTGP3w5S6ZCpPe9DVxwdecrUKZgfRV3tTkV9bY",
+      "gap": false
+    }
+  ],
+  "decimals": 6,
+  "stamp": 1797349266,
+  "recorded": false,
+  "saturated": true,
+  "gap": false,
+  "consecutive": false
+}

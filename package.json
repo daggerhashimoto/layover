@@ -1,0 +1,48 @@
+{
+  "name": "layover-solana",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run build && wrangler dev --local --port 8788 --ip 127.0.0.1",
+    "start": "npm run dev",
+    "web": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test": "node --import tsx --test tests/*.test.ts tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test && npm run build",
+    "deploy": "npm run check && wrangler deploy",
+    "test:browser": "playwright test",
+    "telegram": "node scripts/telegram.mjs",
+    "format": "prettier --write 'src/**/*.ts' 'web/**/*.{ts,tsx,css,html}' 'tests/*.{ts,mjs}' 'scripts/*.mjs' *.config.ts package.json wrangler.jsonc tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist-mono": "5.3.1",
+    "lucide-react": "1.92.0",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261214.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "22.20.8",
+    "@types/pngjs": "6.0.5",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "jsqr": "1.4.0",
+    "pngjs": "7.0.0",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vite": "8.4.4",
+    "wrangler": "4.173.1"
+  }
+}

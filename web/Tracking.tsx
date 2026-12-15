@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, ChevronRight, RefreshCw, Radio, Trash2, Tag } from 'lucide-react'
+import { ArrowRight, ChevronRight, RefreshCw, Radio, Remove, Tag, Sweep } from './Icons'
 import type { Check, Tracked } from '../src/shared/check'
 import { checkPath, changesText, sizeChange } from '../src/shared/check'
 import { short } from '../src/shared/types'
@@ -234,7 +234,9 @@ export function TrackingList({
   return (
     <section className={'trackingList' + (compact ? ' frontList' : '')} aria-label="Watched buyers">
       <div className="row between trackingHead">
-        <h2>Since you saved them</h2>
+        <h2>
+          <Sweep /> Since you saved them
+        </h2>
         {compact ? (
           <button className="text" onClick={() => navigate('/following')}>
             All {list.length} <ArrowRight size={15} />
@@ -250,7 +252,7 @@ export function TrackingList({
           <div key={x.group} className="watchGroup">
             <button className="trackGo" onClick={() => navigate(checkPath(x.latest))}>
               <div className="row">
-                <Avatar symbol={x.symbol} small />
+                <Avatar mint={x.mint} symbol={x.symbol} small />
                 <b>{x.symbol}</b>
                 <span className="minor">{short(x.mint, 4)}</span>
                 <ChevronRight size={16} className="push muted" />
@@ -290,7 +292,7 @@ export function TrackingList({
                   aria-label={'Remove ' + x.symbol + ' watch'}
                   onClick={() => confirm(removing === x.group ? '' : x.group)}
                 >
-                  <Trash2 size={15} />
+                  <Remove size={15} />
                 </button>
               )}
             </div>

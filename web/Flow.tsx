@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, MousePointer2 } from 'lucide-react'
+import { ArrowUpRight, Pointer } from './Icons'
 import { duration, short } from '../src/shared/types'
 import type { Account } from '../src/shared/types'
 import type { Reading } from '../src/shared/analysis'
@@ -10,7 +10,7 @@ type Line = { a: Account; k: Kind; d: string; x1: number; y1: number; x2: number
 const color: Record<Kind, string> = {
   kept: 'var(--mint)',
   joined: 'var(--orange)',
-  left: '#879698',
+  left: '#8f9299',
   unknown: '#c39ce8',
   returned: 'var(--sky)',
 }
@@ -144,12 +144,12 @@ export function Flow({ reading: r, select }: { reading: Reading; select: (a: Acc
       >
         <defs>
           <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-            <circle cx="10" cy="10" r="0.9" fill="#6a8988" opacity=".32" />
+            <circle cx="10" cy="10" r="0.9" fill="#949799" opacity=".32" />
           </pattern>
           <linearGradient id="fade">
-            <stop stopColor="#0e1518" stopOpacity="0" />
-            <stop offset=".5" stopColor="#0e1518" stopOpacity=".72" />
-            <stop offset="1" stopColor="#0e1518" stopOpacity="0" />
+            <stop stopColor="var(--bg)" stopOpacity="0" />
+            <stop offset=".5" stopColor="var(--bg)" stopOpacity=".72" />
+            <stop offset="1" stopColor="var(--bg)" stopOpacity="0" />
           </linearGradient>
         </defs>
         <rect x="12" y="8" width="656" height="255" fill="url(#grid)" />
@@ -271,7 +271,7 @@ export function Flow({ reading: r, select }: { reading: Reading; select: (a: Acc
               {!!r.goneUnknown.length && <span>{r.goneUnknown.length} unknown</span>}
             </div>
             <span className="flowHint">
-              <MousePointer2 size={13} /> Inspect a path
+              <Pointer size={13} /> Inspect a path
             </span>
           </>
         )}

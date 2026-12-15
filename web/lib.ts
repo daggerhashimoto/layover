@@ -70,12 +70,15 @@ export function useFeed<T>(path: string | null, delay?: number | ((data: T) => n
     refresh: () => setNonce((n) => n + 1),
   }
 }
-export function navigate(path: string, replace = false) {
+export function navigate(
+  path: string,
+  { replace, keepScroll }: { replace?: boolean; keepScroll?: boolean } = {},
+) {
   const changed = location.pathname !== new URL(path, location.origin).pathname
   if (replace) history.replaceState({}, '', path)
   else history.pushState({}, '', path)
   window.dispatchEvent(new Event('layover'))
-  if (changed) window.scrollTo({ top: 0, behavior: 'instant' })
+  if (changed && !keepScroll) window.scrollTo({ top: 0, behavior: 'instant' })
 }
 export function useLocation() {
   const [url, set] = useState(() => new URL(location.href))
@@ -114,6 +117,8 @@ export const timeAgo = (s: number) => {
         ? Math.floor(span / 3600) + 'h ago'
         : date(s)
 }
+export const localLink = (url: string) =>
+  ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(url).hostname)
 export const poolLink = (p: string) => 'https://www.geckoterminal.com/solana/pools/' + p
 export const sol = (s: string, type: 'tx' | 'account' | 'token' = 'tx') =>
   'https://solscan.io/' + type + '/' + s

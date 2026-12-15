@@ -1,12 +1,22 @@
-import { useEffect, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Bell, Check as Done, RefreshCw, Share2 } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { recordedCheck } from '../src/shared/recordedCheck'
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Bell,
+  Branch,
+  Check as Done,
+  RefreshCw,
+  ShareArrow,
+  ClockFace,
+} from './Icons'
 import {
   changesText,
   checkPath,
   EXAMPLE_FIRST,
   EXAMPLE_SECOND,
   EXAMPLE_CONFIRMED,
-  isExample,
   rate,
   summarize,
   type Check,
@@ -43,13 +53,22 @@ function windowAge(check: Check) {
 }
 
 export function CheckView({ id, tracking, refresh, market }: Props) {
-  const feed = useFeed<Check>('checks/' + id)
+  const recording = useMemo(() => recordedCheck(id), [id])
+  const example = !!recording
+  const feed = useFeed<Check>(example ? null : 'checks/' + id)
   const [busy, start] = useState('')
   const [issue, warn] = useState('')
   const [active, pick] = useState<number>()
   const [exclude, omit] = useState(false)
   const [sharing, shareOpen] = useState(false)
-  const item = feed.data
+  const [preview, trace] = useState<number>()
+  const item = recording ?? feed.data
+  useEffect(() => {
+    trace(undefined)
+    pick(undefined)
+    warn('')
+    shareOpen(false)
+  }, [id])
   useEffect(() => {
     document.title = (item ? item.pool.symbol + ' · Buyer check' : 'Buyer check') + ' · Layover'
   }, [item])
@@ -85,7 +104,6 @@ export function CheckView({ id, tracking, refresh, market }: Props) {
     largest,
   } = stats
   const watch = tracking?.find((w) => w.group === item.group)
-  const example = isExample(id)
   const older = watch && watch.at > current.at
   const previousSize = exclude ? stats.priorRest : stats.priorShare
   const size = exclude ? rest : share
@@ -112,12 +130,58 @@ export function CheckView({ id, tracking, refresh, market }: Props) {
       target?.scrollIntoView({ block: 'center' })
     })
   }
+  const chart = total > 0 && (
+    <div className="checkChart">
+      <div className="row between checkStamp">
+        <span className="cap">
+          <Branch size={18} /> Balance check
+        </span>
+        <span>{when(current.at)}</span>
+      </div>
+      <BuyerFlow
+        rows={rows}
+        select={inspect}
+        active={active}
+        preview={preview}
+        changes={changes}
+        prior={stats.prior ?? (example ? rows : undefined)}
+      />
+      <div className="checkNumbers">
+        <div>
+          <span>Price change</span>
+          <b className={priceChange === null ? 'muted' : priceChange < 0 ? 'orange' : 'mint'}>
+            {pct(priceChange)}
+          </b>
+          <small>{priceChange === null ? 'No later trade' : 'Since the last sampled buy'}</small>
+        </div>
+        <div className="sizeResult">
+          <span>Buy size left</span>
+          <b>
+            {previousSize !== null && size !== null && <span>{rate(previousSize)} → </span>}
+            {size === null ? 'Unknown' : rate(size)}
+          </b>
+          <small>{exclude ? 'Without the largest buyer' : 'Capped at each buyer’s total'}</small>
+        </div>
+      </div>
+      {rest !== null && share !== null && (
+        <div className="largestRead">
+          <button role="switch" aria-checked={exclude} className="switch" onClick={() => omit(!exclude)}>
+            <span className="knob" />
+            Exclude largest buyer
+          </button>
+          <button className="text" onClick={() => inspect(largest)}>
+            Buyer {largest + 1} <ArrowUpRight size={14} />
+          </button>
+        </div>
+      )}
+    </div>
+  )
   return (
     <div className="checkPage">
       <div className="row between checkTop">
         {home}
         <button className="btn" onClick={() => shareOpen(true)}>
-          <Share2 size={15} />
+          <ShareArrow size={15} />
           Share
         </button>
       </div>
@@ -129,13 +193,15 @@ export function CheckView({ id, tracking, refresh, market }: Props) {
       {example && (
         <div className="recordedPair">
           <div>
-            <span className="cap">Recorded watch · {when(item.current.at)}</span>
-            <b>
+            <span className="cap">
+              <ClockFace size={14} /> Recorded watch <span>· {when(item.current.at)}</span>
+            </span>
+            <b aria-live="polite">
               {id === EXAMPLE_FIRST
                 ? 'The first reading'
                 : id === EXAMPLE_SECOND
                   ? 'Two buyers changed sides'
-                  : 'The change lasted two checks. Layover sent an alert.'}
+                  : 'The change held. Layover sent an alert.'}
             </b>
           </div>
           <div className="row">
@@ -148,7 +214,10 @@ export function CheckView({ id, tracking, refresh, market }: Props) {
                 key={key}
                 className="chip"
                 aria-pressed={id === key}
-                onClick={() => navigate(checkPath(key))}
+                onClick={() => {
+                  if (id !== key && !busy) navigate(checkPath(key), { keepScroll: true })
+                }}
+                disabled={!!busy}
               >
                 {label}
               </button>
@@ -156,10 +225,10 @@ export function CheckView({ id, tracking, refresh, market }: Props) {
           </div>
         </div>
       )}
-      <div className="checkHero">
-        <div className="answer">
+      <div className="checkHero answer">
+        <div className="reading">
           <div className="row tokenHead">
-            <Avatar symbol={pool.symbol} />
+            <Avatar mint={pool.mint} symbol={pool.symbol} />
             <div>
               <div className="row">
                 <strong>
@@ -208,86 +277,6 @@ export function CheckView({ id, tracking, refresh, market }: Props) {
                   . Excluded from the count.
                 </p>
               )}
-              {previous && (
-                <div className="comparison">
-                  <b>
-                    {stats.sameCount ? 'Same count, different buyers.' : 'Since ' + when(previous.at)}
-                  </b>
-                  {stats.sameCount &&
-                    stats.priorShare !== null &&
-                    share !== null &&
-                    rate(share) !== rate(stats.priorShare) && (
-                      <p>
-                        The share of tokens left went from {rate(stats.priorShare)} to {rate(share)}.
-                      </p>
-                    )}
-                  {changes.length > 0 && changes.length <= 2 ? (
-                    changes.map((change) => {
-                      const i = item.buyers.indexOf(change.buyer)
-                      return (
-                        <button key={i} className="moveProof" onClick={() => inspect(i)}>
-                          <span>
-                            Buyer {i + 1} <span>({money(stats.dollars[i])})</span>{' '}
-                            {change.up ? 'reached half again' : 'fell below half'}
-                          </span>
-                          <ArrowUpRight size={14} />
-                        </button>
-                      )
-                    })
-                  ) : (
-                    <p>{changesText({ ...stats, comparable: comparable ?? 0 })}</p>
-                  )}
-                  {comparable !== total && !!comparable && (
-                    <span>
-                      Compared {comparable} of {total}.{' '}
-                    </span>
-                  )}
-                  {stats.sameCount && <span>Compared with {when(previous.at)}</span>}
-                </div>
-              )}
-              <div className="row actions">
-                {example ? null : watch ? (
-                  <button className="btn watched" onClick={() => navigate('/following')}>
-                    <Done size={16} />
-                    {watch.due ? 'Watching' : 'Saved'} <ArrowRight size={15} />
-                  </button>
-                ) : (
-                  <button
-                    className="btn primary"
-                    onClick={() => act('save')}
-                    disabled={!!busy || !tracking}
-                  >
-                    <Bell size={17} />
-                    {busy === 'save' ? 'Saving…' : 'Watch for 24h'}
-                  </button>
-                )}
-                <button
-                  className={'btn' + (example ? ' primary' : '')}
-                  disabled={!!busy}
-                  onClick={() => act('again')}
-                >
-                  <RefreshCw size={15} className={busy === 'again' ? 'spinner' : ''} />
-                  {busy === 'again' ? 'Checking…' : example ? 'Check these buyers now' : 'Check again'}
-                </button>
-              </div>
-              {issue && <Warning message={issue} />}
-              <div className="actionHelp">
-                {example ? (
-                  'Compare this recording with a fresh Solana balance check.'
-                ) : watch ? (
-                  <>
-                    {nextUpdate(watch)} ·{' '}
-                    <button className="text" onClick={() => navigate('/following')}>
-                      Manage in Following
-                    </button>
-                  </>
-                ) : (
-                  'Get a 24-hour recap in your Inbox here. We’ll flag the first change that lasts two checks.'
-                )}
-              </div>
-              {watch && tracking && !example && (
-                <SourceLabel watch={watch} refresh={refresh} choices={tracking} />
-              )}
             </>
           ) : (
             <>
@@ -299,54 +288,99 @@ export function CheckView({ id, tracking, refresh, market }: Props) {
             </>
           )}
         </div>
+        {example && chart}
         {total > 0 && (
-          <div className="checkChart">
-            <div className="row between checkStamp">
-              <span className="cap">Balance check</span>
-              <span>{when(current.at)}</span>
-            </div>
-            <BuyerFlow
-              rows={rows}
-              select={inspect}
-              active={active}
-              changes={changes}
-              prior={stats.prior}
-            />
-            <div className="checkNumbers">
-              <div>
-                <span>Price change</span>
-                <b className={priceChange === null ? 'muted' : priceChange < 0 ? 'orange' : 'mint'}>
-                  {pct(priceChange)}
-                </b>
-                <small>{priceChange === null ? 'No later trade' : 'Since the last sampled buy'}</small>
+          <div className="followup">
+            {previous && (
+              <div className="comparison">
+                <b>{stats.sameCount ? 'Same count, different buyers.' : 'Since ' + when(previous.at)}</b>
+                {stats.sameCount &&
+                  stats.priorShare !== null &&
+                  share !== null &&
+                  rate(share) !== rate(stats.priorShare) && (
+                    <p>
+                      The share of tokens left went from {rate(stats.priorShare)} to {rate(share)}.
+                    </p>
+                  )}
+                {changes.length > 0 && changes.length <= 2 ? (
+                  changes.map((change) => {
+                    const i = item.buyers.indexOf(change.buyer)
+                    return (
+                      <button
+                        key={i}
+                        className={'moveProof ' + (change.up ? 'rise' : 'fall')}
+                        onFocus={() => trace(i)}
+                        onBlur={() => trace(undefined)}
+                        onMouseEnter={() => trace(i)}
+                        onMouseLeave={() => trace(undefined)}
+                        onClick={() => inspect(i)}
+                      >
+                        <ArrowUpRight size={15} />
+                        <span>
+                          Buyer {i + 1} <span>({money(stats.dollars[i])})</span>{' '}
+                          {change.up ? 'reached half again' : 'fell below half'}
+                        </span>
+                        <span className="inspectLabel">Details</span>
+                      </button>
+                    )
+                  })
+                ) : (
+                  <p>{changesText({ ...stats, comparable: comparable ?? 0 })}</p>
+                )}
+                {comparable !== total && !!comparable && (
+                  <span>
+                    Compared {comparable} of {total}.{' '}
+                  </span>
+                )}
+                {stats.sameCount && <span>Compared with {when(previous.at)}</span>}
               </div>
-              <div className="sizeResult">
-                <span>Buy size left</span>
-                <b>
-                  {previousSize !== null && size !== null && <span>{rate(previousSize)} → </span>}
-                  {size === null ? 'Unknown' : rate(size)}
-                </b>
-                <small>{exclude ? 'Without the largest buyer' : 'Capped at each buyer’s total'}</small>
-              </div>
-            </div>
-            {rest !== null && share !== null && (
-              <div className="largestRead">
+            )}
+            <div className="row actions">
+              {example ? null : watch ? (
+                <button className="btn watched" onClick={() => navigate('/following')}>
+                  <Done size={16} />
+                  {watch.due ? 'Watching' : 'Saved'} <ArrowRight size={15} />
+                </button>
+              ) : (
                 <button
-                  role="switch"
-                  aria-checked={exclude}
-                  className="switch"
-                  onClick={() => omit(!exclude)}
+                  className="btn primary"
+                  onClick={() => act('save')}
+                  disabled={!!busy || !tracking}
                 >
-                  <span className="knob" />
-                  Exclude largest buyer
+                  <Bell size={17} />
+                  {busy === 'save' ? 'Saving…' : 'Watch for 24h'}
                 </button>
-                <button className="text" onClick={() => inspect(largest)}>
-                  Buyer {largest + 1} <ArrowUpRight size={14} />
-                </button>
-              </div>
+              )}
+              <button
+                className={'btn' + (example ? ' primary' : '')}
+                disabled={!!busy}
+                onClick={() => act('again')}
+              >
+                <RefreshCw size={15} className={busy === 'again' ? 'spinner' : ''} />
+                {busy === 'again' ? 'Checking…' : example ? 'Check these buyers now' : 'Check again'}
+              </button>
+            </div>
+            {issue && <Warning message={issue} />}
+            <div className="actionHelp">
+              {example ? (
+                'Compare this recording with a fresh Solana balance check.'
+              ) : watch ? (
+                <>
+                  {nextUpdate(watch)} ·{' '}
+                  <button className="text" onClick={() => navigate('/following')}>
+                    Manage in Following
+                  </button>
+                </>
+              ) : (
+                'Get a 24-hour recap in your Inbox here. We’ll flag the first change that lasts two checks.'
+              )}
+            </div>
+            {watch && tracking && !example && (
+              <SourceLabel watch={watch} refresh={refresh} choices={tracking} />
             )}
           </div>
         )}
+        {!example && chart}
       </div>
       <div className="checkBottom">
         {watch && <History watch={watch} id={item.id} />}

@@ -13,9 +13,9 @@ import {
   Play,
   Radio,
   RotateCcw,
-  Share2,
-  UsersRound,
-} from 'lucide-react'
+  ShareArrow,
+  Buyers,
+} from './Icons'
 import type { Account, Move, Watch, Reply } from '../src/shared/types'
 import { duration, short } from '../src/shared/types'
 import type { Reading } from '../src/shared/analysis'
@@ -373,7 +373,7 @@ export function Receipt({ data: { move: m, next, delayed }, url, watch, save, ma
   }, [elapsed, end])
   const choose = (t: number, floor = min) => {
     const query = new URLSearchParams({ t: String(t), min: String(floor) })
-    navigate(url.pathname + '?' + query, true)
+    navigate(url.pathname + '?' + query, { replace: true })
   }
   useEffect(() => {
     if (!playing) return
@@ -416,7 +416,7 @@ export function Receipt({ data: { move: m, next, delayed }, url, watch, save, ma
     <div className="receipt">
       <div className="row between marketbar">
         <div className="row pairHead">
-          <Avatar symbol={m.pool.symbol} />
+          <Avatar mint={m.pool.mint} symbol={m.pool.symbol} />
           <div className="asset">
             <div className="row assetLine">
               <h2>
@@ -454,7 +454,7 @@ export function Receipt({ data: { move: m, next, delayed }, url, watch, save, ma
               modal('share')
             }}
           >
-            <Share2 size={16} /> Share
+            <ShareArrow size={16} /> Share
           </button>
           <button className={'btn ' + (live && !watch ? 'primary' : 'subtle')} onClick={follow}>
             {watch ? <Check size={16} /> : live ? <BellPlus size={16} /> : <Bookmark size={16} />}
@@ -524,11 +524,11 @@ export function Receipt({ data: { move: m, next, delayed }, url, watch, save, ma
               onClick={toggle}
             >
               {playing ? (
-                <Pause size={15} fill="currentColor" />
+                <Pause size={15} />
               ) : elapsed === end ? (
                 <RotateCcw size={16} />
               ) : (
-                <Play size={15} fill="currentColor" />
+                <Play size={15} />
               )}
             </button>
             <div ref={rail} className="rail">
@@ -576,7 +576,7 @@ export function Receipt({ data: { move: m, next, delayed }, url, watch, save, ma
       </div>
       <Evidence move={m} r={r} select={select} tab={tab} set={setTab} />
       <div className="moreMove">
-        <UsersRound />
+        <Buyers />
         <div>
           <h3>What happened to a move you saw?</h3>
           <p>Choose any Solana pool with enough recent trades to follow its buyers.</p>
@@ -601,7 +601,7 @@ export function Receipt({ data: { move: m, next, delayed }, url, watch, save, ma
                 modal(undefined)
               }}
             >
-              <Avatar symbol="santa" small />
+              <Play size={16} />
               santa · 13 then, 13 now
               <ChevronRight size={15} />
             </button>
@@ -611,7 +611,7 @@ export function Receipt({ data: { move: m, next, delayed }, url, watch, save, ma
                 modal(undefined)
               }}
             >
-              <Avatar symbol="TRUMP" small />
+              <Play size={16} />
               TRUMP · 13 buys, one account
               <ChevronRight size={15} />
             </button>
@@ -621,7 +621,7 @@ export function Receipt({ data: { move: m, next, delayed }, url, watch, save, ma
                 modal(undefined)
               }}
             >
-              <Avatar symbol="PENGUIN" small />
+              <Play size={16} />
               PENGUIN · A 24-hour replay
               <ChevronRight size={15} />
             </button>

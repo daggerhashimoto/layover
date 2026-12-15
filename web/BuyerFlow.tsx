@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { Holding } from '../src/shared/check'
 import { short } from '../src/shared/types'
 
@@ -35,6 +35,10 @@ function lanes(rows: Holding[]) {
   return { kept, below, unknown, label, at: (row: Holding) => position(sorted.indexOf(row)) }
 }
 
+function pathBetween(a: number, b: number) {
+  return ['M', 9, a, 'C', 184, a, 201, b, 397, b].join(' ')
+}
+
 export function buyerPaths(rows: Holding[], prior?: Holding[]) {
   const before = prior && lanes(prior)
   const after = lanes(rows)
@@ -42,7 +46,7 @@ export function buyerPaths(rows: Holding[], prior?: Holding[]) {
     const a =
       before && prior ? before.at(prior[i]) : rows.length < 2 ? 100 : 20 + (i * 160) / (rows.length - 1)
     const b = after.at(row)
-    const d = ['M', 9, a, 'C', 184, a, 201, b, 397, b].join(' ')
+    const d = pathBetween(a, b)
     return { row, a, b, d, original: prior?.[i] }
   })
   return { ...after, paths }
@@ -54,6 +58,7 @@ export function BuyerFlow({
   rows,
   select,
   active,
+  preview,
   changes = [],
   prior,
 }: {
@@ -61,10 +66,11 @@ export function BuyerFlow({
   prior?: Holding[]
   select: (index: number) => void
   active?: number
+  preview?: number
   changes?: { buyer: Holding['buyer']; up: boolean }[]
 }) {
   const [over, hover] = useState<number>()
-  const focus = over ?? active
+  const focus = over ?? preview ?? active
   const { kept, below, unknown, label, paths } = buyerPaths(rows, prior)
   if (!rows.length) return null
   return (
@@ -85,6 +91,15 @@ export function BuyerFlow({
               <g
                 key={row.buyer.account}
                 className="buyerStrand"
+                style={
+                  changed
+                    ? ({
+                        '--origin-path': 'path("' + pathBetween(a, a) + '")',
+                        '--origin-y': a + 'px',
+                      } as CSSProperties)
+                    : undefined
+                }
+                data-crossing={changed ? '' : undefined}
                 role="button"
                 tabIndex={0}
                 aria-label={'Buyer ' + (i + 1) + ' · ' + short(row.buyer.owner) + ' · ' + portion(row)}
@@ -130,7 +145,15 @@ export function BuyerFlow({
                   strokeWidth="1.65"
                   fill={row.state === 'half' ? color : 'var(--surface)'}
                 />
-                {changed && <circle cx="397" cy={b} r="7.3" fill="none" stroke={color} />}
+                <circle
+                  cx="397"
+                  cy={b}
+                  r="7.3"
+                  fill="none"
+                  stroke={color}
+                  opacity={changed ? 1 : 0}
+                  pointerEvents="none"
+                />
               </g>
             )
           })}
@@ -156,7 +179,7 @@ export function BuyerFlow({
       <div className="flowNote">
         {focus !== undefined && rows[focus] ? (
           <>
-            <span>{short(rows[focus].buyer.owner)}</span> ·{' '}
+            Buyer {focus + 1} · <span>{short(rows[focus].buyer.owner)}</span> ·{' '}
             <strong style={{ color: stroke(rows[focus]) }}>{portion(rows[focus])}</strong>
           </>
         ) : changes.length ? (

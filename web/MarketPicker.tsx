@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ChevronRight, Clock3, Flame, LoaderCircle, Search } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronRight, ClockFace, Trend, LoaderCircle, Search } from './Icons'
 import type { Pool, Tape, Print, Search as Results } from '../src/shared/types'
 import { BUY_COUNTS, short } from '../src/shared/types'
 import { identifier } from '../src/shared/lookup'
@@ -87,7 +87,7 @@ export function MarketPicker({ close, query = '', pool }: Props) {
                     close()
                   }}
                 >
-                  <Clock3 size={15} />
+                  <ClockFace size={15} />
                   {name}
                   <ArrowRight size={13} />
                 </button>
@@ -100,7 +100,7 @@ export function MarketPicker({ close, query = '', pool }: Props) {
                 'Matching pools'
               ) : (
                 <>
-                  <Flame size={16} /> Trending on Solana
+                  <Trend size={16} /> Trending on Solana
                 </>
               )}
             </h3>
@@ -123,7 +123,7 @@ export function MarketPicker({ close, query = '', pool }: Props) {
               {results.pools.map((x) => (
                 <div role="listitem" key={x.address}>
                   <button className="poolOption" onClick={() => choose(x)}>
-                    <Avatar symbol={x.symbol} small />
+                    <Avatar mint={x.mint} symbol={x.symbol} small />
                     <span>
                       <strong>
                         {x.symbol} <small>/ {x.quote}</small>
@@ -233,7 +233,7 @@ function TapePicker({ sheet, txSig, close, refresh, until, setUntil }: SheetProp
   return (
     <>
       <div className="row poolName">
-        <Avatar symbol={p.symbol} />
+        <Avatar mint={p.mint} symbol={p.symbol} />
         <div>
           <h3>
             {p.symbol} <small>/ {p.quote}</small>

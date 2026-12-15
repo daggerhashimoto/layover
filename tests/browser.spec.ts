@@ -132,6 +132,10 @@ test('small screens, chart navigation, and keyboard access', async ({ page }) =>
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'How Layover works' }).click()
   await expect(page.locator('dialog')).toContainText('Choose the moment')
+  await expect(page.getByRole('link', { name: /Watch a buyer check/ })).toHaveAttribute(
+    'href',
+    '/layover-tour.mp4',
+  )
   await expect(page.getByRole('link', { name: /Watch the demo/ })).toHaveAttribute(
     'href',
     '/layover-demo.mp4',

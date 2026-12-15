@@ -4,6 +4,10 @@
 
 Paste a Solana token address or a tip containing one. Layover checks a small group of recent buyers, shows how many still have at least half their purchase above their starting balance, and follows the same accounts for a day if you choose. No wallet needed.
 
+[Watch the 43-second buyer check](web/public/layover-tour.mp4) · [Captions](web/public/layover-tour.vtt) · [View an exported receipt](docs/buyer-receipt.png)
+
+![Layover’s buyer check with a jet taking off over a runway drawn in ASCII](docs/home.png)
+
 ## Try the buyer check
 
 Start the [local app](#run-locally). The hosted links below show the earlier full replay. The buyer check runs from this checkout.
@@ -46,17 +50,23 @@ These are reproducible recordings of public transactions. They open without a ke
 
 Press **/** to search. Paste a mint, pool, Solscan transaction link or message containing an address. The browser extracts the identifier locally. Choose a settled trade on the chart and select the last 5, 10, 13 or 20 buy transactions up to its slot.
 
-![A real CoinGecko trade window on Solana with the selected buy sample](docs/market.png)
+![A GeckoTerminal trade window on Solana with the selected buy sample](docs/market.png)
 
 Use **Follow while checking** if the shared RPC is busy. Once verified, select an alert rule and optionally add a private label such as *Morning scan*. Close the tab. **Following** keeps the receipt, and **Inbox** records changes that persist across two observations. A follow runs until 24 hours after the selected trade. Save up to 12 moves per browser.
 
 A label also answers a useful question about the calls you save. At 15 minutes, how often did at least half the original accounts still qualify? The comparison separates buy sample sizes, fixes the minimum at zero, and excludes incomplete observations and groups below five originals. Expand a label to audit the individual receipts.
 
-![Comparing two real calls from the same private label at 15 minutes](docs/following.png)
+![Earlier interface comparing two real calls from the same private label at 15 minutes](docs/following.png)
 
 In the [TWO observation](https://layover-solana.cagindonmez.workers.dev/r/f8270833c78f5f204c274296?t=600&min=0), 26 later accounts qualified at five minutes. At ten minutes, 25 of those same accounts still qualified. The browser was closed during those checks. The server generated this single alert. The [archived balances](tests/fixtures/two.json) and [alert test](tests/analysis.test.ts) reproduce the event offline after the live receipt expires.
 
-![A real inbox alert from two consecutive Solana balance checks](docs/inbox.png)
+![Earlier interface showing a real inbox alert from two consecutive Solana balance checks](docs/inbox.png)
+
+## Design
+
+The [runway](web/Runway.tsx) renders an original night scene as characters using [Bayer ASCII Art](https://github.com/kimbotai1337/kimbot-skills/tree/main/skills/bayer-ascii-art). Runway lights and reflections pause offscreen and respect reduced motion. The aircraft lights up during a lookup.
+
+The [43 pictograms](docs/pictograms.png) use a shared [24-unit drawing grid](web/Icons.tsx). Each mint gets a deterministic [pixel mark](web/tone.ts) so two tokens with the same symbol can look different. Always confirm the full address when choosing a token.
 
 ## Run locally
 

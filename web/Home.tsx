@@ -2,14 +2,16 @@ import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
+  Branch,
   ChevronRight,
-  Clock3,
+  ClockFace,
   LoaderCircle,
   Pause,
   Play,
   Search,
+  Trend,
   X,
-} from 'lucide-react'
+} from './Icons'
 import type { Move, Pool, Reply, Search as Markets } from '../src/shared/types'
 import { POOL_RE, SIG_RE, duration, short } from '../src/shared/types'
 import {
@@ -26,6 +28,7 @@ import { api, errorText, jump, money, navigate, price, useFeed } from './lib'
 import { Attribution, Avatar, Busy, Warning } from './pieces'
 import { BuyerFlow } from './BuyerFlow'
 import { TrackingList } from './Tracking'
+import { Runway } from './Runway'
 
 const times = [0, 300, 600, 900, 1800, 3600]
 function Example({ m }: { m: Move }) {
@@ -56,17 +59,23 @@ function Example({ m }: { m: Move }) {
   const kept = rows.filter((x) => x.state === 'half').length
   return (
     <section className="demoCheck" aria-label="Recorded example">
-      <div className="row between demoTop">
+      <div className="boardHead">
+        <h2>
+          <Branch /> Buyer replay
+        </h2>
+        <span className="cap">
+          <ClockFace size={14} /> Recorded example
+        </span>
+      </div>
+      <div className="demoTop">
         <div className="row">
-          <Avatar symbol={m.pool.symbol} small />
+          <Avatar mint={m.pool.mint} symbol={m.pool.symbol} small />
           <b>
             {m.pool.symbol}
             <span> / {m.pool.quote}</span>
           </b>
         </div>
-        <span className="cap">
-          <Clock3 size={13} /> Recorded example
-        </span>
+        <span>Same {rows.length} buyers at every step</span>
       </div>
       <div className="demoAnswer row between">
         <div aria-live="polite">
@@ -96,7 +105,7 @@ function Example({ m }: { m: Move }) {
           }}
           aria-label={playing ? 'Pause example' : 'Play example'}
         >
-          {playing ? <Pause size={15} /> : <Play size={15} fill="currentColor" />}
+          {playing ? <Pause size={15} /> : <Play size={15} />}
         </button>
         {times.map((t) => (
           <button
@@ -112,7 +121,7 @@ function Example({ m }: { m: Move }) {
         ))}
       </div>
       <div className="row between demoFoot">
-        <span>Same {rows.length} buyers at every step</span>
+        <span>Solana · {m.pool.venue}</span>
         <button className="text" onClick={() => navigate(jump(m.id, time))}>
           Full replay <ArrowUpRight size={15} />
         </button>
@@ -134,31 +143,46 @@ function Pools({
 }) {
   return (
     <div className={results ? 'chooseToken' : 'hotPools'}>
+      {!results && (
+        <div className="marketKeys" aria-hidden="true">
+          <span>Token</span>
+          <span>Market</span>
+          <span>Price</span>
+          <span>24h</span>
+        </div>
+      )}
       {pools.map((pool) => (
         <button
           key={pool.address}
           onClick={() => choose(pool)}
           disabled={busy}
-          aria-label={'Check ' + pool.symbol + ' on ' + pool.venue + ' · ' + short(pool.mint)}
+          aria-label={
+            'Check ' +
+            pool.symbol +
+            ' on ' +
+            pool.venue +
+            ' · ' +
+            (results ? pool.mint : short(pool.mint))
+          }
+          title={pool.symbol + ' · ' + pool.mint + ' · ' + price(pool.price)}
         >
-          <Avatar symbol={pool.symbol} />
+          <Avatar mint={pool.mint} symbol={pool.symbol} />
           <div className="poolLabel">
             <b>{pool.symbol}</b> <span>/ {pool.quote}</span>
-            <small>
-              {short(pool.mint, 4)} · {pool.venue}
-            </small>
+            <small>{results ? pool.venue : short(pool.mint, 4)}</small>
           </div>
+          {!results && <span className="marketVenue">{pool.venue}</span>}
           <div className="hotPrice">
             {results ? money(pool.liquidity) : price(pool.price)}
-            {results ? (
-              <small>Liquidity</small>
-            ) : (
-              <small className={pool.change < 0 ? 'orange' : 'mint'}>
-                {pct(pool.change)} <span>24h</span>
-              </small>
-            )}
+            {results && <small>Liquidity</small>}
           </div>
+          {!results && (
+            <span className={'priceChange ' + (pool.change < 0 ? 'orange' : 'mint')}>
+              {pct(pool.change)}
+            </span>
+          )}
           <ChevronRight size={16} />
+          {results && <span className="choiceMint">{pool.mint}</span>}
         </button>
       ))}
     </div>
@@ -167,17 +191,24 @@ function Pools({
 
 function Lookup({
   open,
+  status,
+  setStatus,
   chooseRef,
 }: {
   open: (s: string) => void
+  status: string
+  setStatus: (message: string) => void
   chooseRef: React.MutableRefObject<((x: Pool) => void) | null>
 }) {
   const [input, set] = useState('')
   const [matches, show] = useState<Markets>()
-  const [status, setStatus] = useState('')
   const [delay, slow] = useState(false)
   const [issue, warn] = useState('')
   const request = useRef<AbortController | undefined>(undefined)
+  const lookup = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (matches || status || issue) lookup.current?.scrollIntoView({ block: 'nearest' })
+  }, [matches, status, issue])
   const retry = useRef<Pool | undefined>(undefined)
   const field = useRef<HTMLInputElement>(null)
   const stop = () => {
@@ -242,7 +273,6 @@ function Lookup({
   }
   useEffect(() => {
     chooseRef.current = (pool) => {
-      field.current?.scrollIntoView({ block: 'center' })
       void check(pool)
     }
     return () => {
@@ -258,7 +288,7 @@ function Lookup({
     field.current?.focus()
   }
   return (
-    <div className="lookup">
+    <div className="lookup" ref={lookup}>
       <form
         className="lookupForm"
         onSubmit={(e) => {
@@ -271,13 +301,14 @@ function Lookup({
         <input
           type="text"
           autoCapitalize="none"
+          enterKeyHint="search"
           spellCheck={false}
           autoComplete="off"
           ref={field}
           aria-label="Solana token address or symbol"
           value={input}
           maxLength={4096}
-          placeholder="Token address or $symbol"
+          placeholder="Paste address or $symbol"
           onChange={(e) => {
             stop()
             set(e.target.value)
@@ -303,7 +334,12 @@ function Lookup({
             <X size={16} />
           </button>
         )}
-        <button type="submit" className="btn primary" disabled={!!status}>
+        <button
+          type="submit"
+          className="btn primary"
+          aria-label={status ? 'Checking' : undefined}
+          disabled={!!status}
+        >
           {status ? (
             <LoaderCircle className="spinner" size={18} />
           ) : (
@@ -321,11 +357,7 @@ function Lookup({
               Cancel
             </button>
           </div>
-          <p>
-            {delay
-              ? 'Still waiting for Solana. You can cancel and retry.'
-              : 'Reading the buys and checking each account’s balance.'}
-          </p>
+          {delay && <p>Still waiting for Solana. You can cancel and retry.</p>}
         </div>
       ) : issue ? (
         <Warning message={issue} retry={() => check(retry.current)} />
@@ -337,13 +369,16 @@ function Lookup({
               Clear
             </button>
           </div>
-          <p>Symbols repeat. Match the address before you pick.</p>
+          <p>Tokens can share a symbol. Check the full address.</p>
           <Pools pools={matches.pools} choose={check} busy={false} results />
           <Attribution terminal={matches.source === 'GeckoTerminal'} />
         </div>
       ) : (
         <div className="lookupHelp">
-          Watch the same buyers for 24 hours <span>·</span> No wallet needed
+          <button type="button" className="text" onClick={() => navigate(checkPath(EXAMPLE_SECOND))}>
+            <Play size={13} /> See an example
+          </button>
+          <span>No wallet needed</span>
         </div>
       )}
     </div>
@@ -359,6 +394,7 @@ export function Home({
   tracking: Tracked[]
   refresh: () => void
 }) {
+  const [status, setStatus] = useState('')
   const example = useFeed<Reply>(tracking.length ? null : 'moves/santa')
   const trends = useFeed<Markets>('search?q=', 90000)
   const chooseRef = useRef<((pool: Pool) => void) | null>(null)
@@ -366,26 +402,32 @@ export function Home({
     .filter((p, i, list) => list.findIndex((x) => x.mint === p.mint) === i)
     .slice(0, 6)
   return (
-    <div className="home">
-      <div className={'front' + (tracking.length ? ' returning' : '')}>
+    <div className={'home' + (tracking.length ? ' returning' : '')}>
+      <section className="front" aria-labelledby="buyer-question">
+        <Runway scanning={!!status} />
         <div className="intro">
           <div className="cap">
             <span className="chainBars" aria-hidden="true">
               <i />
               <i />
               <i />
-            </span>{' '}
+            </span>
             Solana buyer check
           </div>
-          <h1>
-            Who’s still <em>holding?</em>
+          <h1 id="buyer-question">
+            Who’s still{' '}
+            <em>
+              holding<span>?</span>
+            </em>
           </h1>
           <p>
-            Paste a token address or a message. See how many recent buyers still hold at least half of
-            what they bought.
+            See how many recent buyers still hold at least half of what they bought. Track them for 24
+            hours.
           </p>
-          <Lookup open={open} chooseRef={chooseRef} />
+          <Lookup open={open} chooseRef={chooseRef} status={status} setStatus={setStatus} />
         </div>
+      </section>
+      <div className="boards">
         {tracking.length ? (
           <TrackingList list={tracking} refresh={refresh} compact />
         ) : example.data ? (
@@ -395,28 +437,27 @@ export function Home({
         ) : (
           <Busy>Opening a real example…</Busy>
         )}
-      </div>
-      <section className="popular">
-        <div className="row between">
-          <div className="row">
-            <h2>Trending on Solana</h2>
-            <span>Choose a token to check its buyers</span>
+        <section className="popular">
+          <div className="boardHead">
+            <h2>
+              <Trend /> Trending on Solana
+            </h2>
+            {trends.data && <Attribution terminal={trends.data.source === 'GeckoTerminal'} />}
           </div>
-          {trends.data && <Attribution terminal={trends.data.source === 'GeckoTerminal'} />}
-        </div>
-        {trends.error && <Warning message={trends.error} retry={trends.refresh} />}
-        {unique?.length ? (
-          <Pools pools={unique} choose={(pool) => chooseRef.current?.(pool)} busy={false} />
-        ) : (
-          !trends.error &&
-          (unique ? <p>No trending pools available.</p> : <Busy>Finding active pools…</Busy>)
-        )}
-      </section>
+          {trends.error && <Warning message={trends.error} retry={trends.refresh} />}
+          {unique?.length ? (
+            <Pools pools={unique} choose={(pool) => chooseRef.current?.(pool)} busy={false} />
+          ) : (
+            !trends.error &&
+            (unique ? <p>No trending pools available.</p> : <Busy>Finding active pools…</Busy>)
+          )}
+        </section>
+      </div>
       <button className="watchTeaser" onClick={() => navigate(checkPath(EXAMPLE_SECOND))}>
         <span className="cap">
-          <Clock3 size={14} /> Five minutes apart · Recorded
+          <ClockFace size={14} /> Five minutes apart · Recorded
         </span>
-        <b>6 of 10 both times. Buy size left jumped from 16% to 66%.</b>
+        <b>6 of 10 both times. The share they held rose from 16% to 66%.</b>
         <span className="text">
           See who changed <ArrowRight size={15} />
         </span>

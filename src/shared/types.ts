@@ -83,6 +83,7 @@ export type Comparison =
   'waiting' | 'incomplete' | 'small' | { original: number; retained: number; later: number }
 export type Watch = Preferences & {
   id: string
+  mint?: string
   symbol: string
   quote: string
   venue: string
@@ -103,6 +104,7 @@ export type Watch = Preferences & {
 export type Message = {
   key: string
   id: string
+  mint?: string
   symbol: string
   time: number
   elapsed: number
@@ -136,6 +138,7 @@ export type Progress = {
   failed: boolean
   reason?: string
   retryAt?: number | null
+  mint?: string
   symbol?: string
   at?: number
   sample?: number

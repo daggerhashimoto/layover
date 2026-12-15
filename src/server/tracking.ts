@@ -232,6 +232,7 @@ export function finishTracking(repo: Repository, row: TrackingRow, next: Check) 
     id: row.group_id,
     checkId: next.id,
     symbol: first.pool.symbol,
+    mint: first.pool.mint,
     time: next.current.at,
     elapsed,
     read: false,

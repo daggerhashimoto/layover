@@ -1,7 +1,10 @@
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/geist'
 import '@fontsource-variable/geist-mono'
+import '@fontsource-variable/archivo/standard.css'
+import '@fontsource-variable/archivo/standard-italic.css'
 import './style.css'
 import './buyer.css'
+import './home.css'
 import { App } from './App'
 createRoot(document.getElementById('root')!).render(<App />)

@@ -185,6 +185,7 @@ export function signals(move: Move, prefs: Preferences): Message[] {
       key: move.id + '-' + kind,
       id: move.id,
       symbol: move.pool.symbol,
+      mint: move.pool.mint,
       time: b.when,
       elapsed: b.point.elapsed,
       read: false,

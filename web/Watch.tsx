@@ -6,22 +6,24 @@ import {
   BellRing,
   Bookmark,
   Check,
-  CircleHelp,
-  Clock3,
-  Copy,
+  HelpIcon,
+  Market,
+  Passport,
+  Play,
+  Search,
   ExternalLink,
-  Link2,
+  ChainLink,
   MailOpen,
   Plus,
   Radio,
   Send,
-  Trash2,
+  Remove,
   Unlink,
-} from 'lucide-react'
+} from './Icons'
 import { duration } from '../src/shared/types'
 import type { DeskData, Move, Watch, Preferences, LinkResult } from '../src/shared/types'
 import { brief, pct } from '../src/shared/analysis'
-import { api, clock, date, errorText, jump, navigate, timeAgo } from './lib'
+import { api, clock, date, errorText, jump, localLink, navigate, timeAgo } from './lib'
 import { Avatar, CopyButton, Modal, Switch, Warning } from './pieces'
 import { TrackingList } from './Tracking'
 import {
@@ -147,7 +149,7 @@ export function WatchSheet({
       <div className="row end formEnd">
         {active && (
           <button className="btn muted" disabled={busy} onClick={() => go(true)}>
-            <Trash2 size={15} />
+            <Remove size={15} />
             {done ? 'Remove' : 'Unfollow'}
           </button>
         )}
@@ -198,10 +200,12 @@ export function Share({
     }
   }, [m.id, url, elapsed, min])
   return (
-    <Modal title={quick ? 'Share this buyer check' : 'Share a receipt'} close={close}>
+    <Modal title={quick ? 'Share this buyer check' : 'Share a receipt'} close={close} wide>
       <p className="smallCopy">
-        Anyone with this link can check the public accounts. Your labels, Inbox and Following list stay
-        private.
+        {localLink(url)
+          ? 'This link and QR code open on this computer only. Save the PNG to share the result.'
+          : 'Anyone with this link can check the public accounts.'}{' '}
+        Your labels, Inbox and Following list stay private.
       </p>
       {poster ? (
         <img className="poster" src={poster} alt={summary} />
@@ -367,9 +371,11 @@ export function Following({
               {d.telegram.linked ? 'Telegram linked' : 'Telegram'}
             </button>
           )}
-          <button onClick={open} className="btn primary">
-            <Plus size={17} /> New check
-          </button>
+          {!!(d.watches.length || d.tracking?.length || d.pending?.length) && (
+            <button onClick={open} className="btn primary">
+              <Plus size={17} /> New check
+            </button>
+          )}
         </div>
       </div>
       {d.telegram.failed && (
@@ -380,7 +386,7 @@ export function Following({
       {!!d.tracking?.length && <TrackingList list={d.tracking} refresh={refresh} />}
       {d.pending?.map((job) => (
         <button className="inboxRow" key={job.id} onClick={() => navigate(jump(job.id))}>
-          <Avatar symbol={job.symbol ?? '?'} />
+          <Avatar mint={job.mint} symbol={job.symbol ?? '?'} />
           <div>
             <h3>
               {job.symbol} · {job.sample} buys {job.at ? '· ' + clock(job.at) + ' UTC' : ''}
@@ -403,7 +409,7 @@ export function Following({
                 key={w.id}
                 onClick={() => navigate(jump(w.id, undefined, w.min))}
               >
-                <Avatar symbol={w.symbol} />
+                <Avatar mint={w.mint} symbol={w.symbol} />
                 <div>
                   <h3>
                     {w.symbol} <small>/ {w.quote}</small>
@@ -434,7 +440,7 @@ export function Following({
                     </>
                   ) : w.delayed ? (
                     <>
-                      <CircleHelp size={16} /> Delayed
+                      <HelpIcon size={16} /> Delayed
                     </>
                   ) : w.next ? (
                     <>
@@ -460,8 +466,8 @@ export function Following({
       ) : (
         !d.pending?.length &&
         !d.tracking?.length && (
-          <div className="blank">
-            <Bookmark size={28} />
+          <div className="blank airWatch">
+            <img src="/art/radar.png" width="792" height="792" alt="" />
             <h2>Your first move starts here.</h2>
             <p>
               Paste a token and tap “Watch for 24h”. You’ll see what changed for those same buyers here.
@@ -501,7 +507,7 @@ export function Inbox({ d, read }: { d: DeskData; read: (key?: string) => void }
                 navigate(x.checkId ? checkPath(x.checkId) : jump(x.id, x.elapsed, x.min))
               }}
             >
-              <Avatar symbol={x.symbol} />
+              <Avatar mint={x.mint} symbol={x.symbol} />
               <div>
                 <div className="cap">
                   {x.symbol} · {timeAgo(x.time)}
@@ -516,8 +522,8 @@ export function Inbox({ d, read }: { d: DeskData; read: (key?: string) => void }
           ))}
         </div>
       ) : (
-        <div className="blank">
-          <Bell size={28} />
+        <div className="blank airWatch">
+          <img src="/art/tower.png" width="792" height="792" alt="" />
           <h2>No changes to report.</h2>
           <p>
             Watch a group for 24 hours to get a recap here. We’ll also flag the first change that lasts
@@ -584,7 +590,7 @@ export function Telegram({ d, refresh, close }: { d: DeskData; refresh: () => vo
             </>
           ) : (
             <button className="btn primary full" onClick={pair} disabled={busy}>
-              <Link2 size={16} /> Create private link
+              <ChainLink size={16} /> Create private link
             </button>
           )}
         </>
@@ -608,15 +614,21 @@ export function Help({ close, clear }: { close: () => void; clear: () => void })
   const [confirm, show] = useState(false)
   return (
     <Modal title="How Layover works" close={close}>
+      <a className="tourLink" href="/layover-tour.mp4" target="_blank" rel="noreferrer">
+        <Play size={21} />
+        <span>
+          Watch a buyer check<small>43 seconds · Captioned</small>
+        </span>
+        <img src="/art/print-flight.png" alt="" />
+      </a>
       <div className="guide">
         <div>
-          <Radio />
+          <Search />
           <div>
             <b>Check a token</b>
             <p>
-              Paste a Solana address or choose a token. We look at recent buys and check each receiving
-              account. If it added 100 tokens, it counts when it’s still at least 50 above its starting
-              balance. Transfers and later deposits can change the result.
+              Paste a Solana token address. If an account bought 100 tokens, it counts when it still has
+              at least 50 above its starting balance. Transfers and new deposits can affect the result.
             </p>
           </div>
         </div>
@@ -625,39 +637,38 @@ export function Help({ close, clear }: { close: () => void; clear: () => void })
           <div>
             <b>Watch the same buyers</b>
             <p>
-              Watch for 24 hours to get a recap in this browser. If a buyer crosses halfway and stays
-              there for two scheduled checks, we send one early update to your Inbox.
+              Get a recap after 24 hours. If a buyer crosses halfway and stays there for two checks,
+              you’ll get an earlier update in your Inbox.
             </p>
           </div>
         </div>
         <div>
-          <Clock3 />
+          <Market />
           <div>
             <b>Choose the moment</b>
             <p>
-              For a detailed replay, use “Pick a trade”. Select a market and time. A replay counts any
-              increase above the starting balance, with an optional $5 minimum.
+              Use “Pick a trade” to replay a market at a specific time. A full replay counts any increase
+              over the starting balance, with an optional $5 minimum.
             </p>
           </div>
         </div>
         <div>
-          <Copy />
+          <Passport />
           <div>
             <b>Check the evidence</b>
             <p>
-              Compare original accounts with later arrivals. Select a path for the underlying
-              transactions. The Method tab explains balances and limits.
+              Select a line to see the account’s balance and transactions. In a full replay, the Method
+              tab explains how we count later arrivals.
             </p>
           </div>
         </div>
       </div>
-      <a className="btn full" href="/layover-demo.mp4" target="_blank" rel="noreferrer">
+      <a className="text fullReplayLink" href="/layover-demo.mp4" target="_blank" rel="noreferrer">
         Watch the demo · Full replay · 1m 52s <ExternalLink size={15} />
       </a>
       <p className="helper">
-        A private cookie identifies your browser. Clearing it loses access to your follows. Market
-        receipts contain public blockchain data and are accessible by link. This is research, and no
-        wallet connection is required.
+        No wallet needed. A private cookie keeps your follows in this browser. Clearing it removes access.
+        Anyone with a receipt link can see the public on-chain data.
       </p>
       {confirm ? (
         <div className="row formEnd">
@@ -670,7 +681,7 @@ export function Help({ close, clear }: { close: () => void; clear: () => void })
         </div>
       ) : (
         <button className="text muted" onClick={() => show(true)}>
-          <Trash2 size={14} /> Clear my private data
+          <Remove size={14} /> Clear my private data
         </button>
       )}
     </Modal>

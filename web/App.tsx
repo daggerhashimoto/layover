@@ -1,5 +1,15 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, Bell, Bookmark, CircleHelp, Compass, ExternalLink, Radio, Check } from 'lucide-react'
+import {
+  ArrowRight,
+  InboxTray,
+  Sweep,
+  Bookmark,
+  HelpIcon,
+  Airfield,
+  ExternalLink,
+  Radio,
+  Check,
+} from './Icons'
 import type { DeskData, Progress, Result } from '../src/shared/types'
 import { ID_RE } from '../src/shared/types'
 import { api, clock, errorText, navigate, useFeed, useLocation } from './lib'
@@ -10,7 +20,7 @@ import { MarketPicker } from './MarketPicker'
 import { Receipt } from './Receipt'
 import { Home } from './Home'
 import { CheckView } from './CheckView'
-import { CHECK_ID } from '../src/shared/check'
+import { CHECK_ID, isExample } from '../src/shared/check'
 
 function ProgressView({
   job,
@@ -215,28 +225,28 @@ export function App() {
           </button>
           <nav className="nav" aria-label="Primary">
             <button aria-current={tab === 'Explore' ? 'page' : undefined} onClick={() => navigate('/')}>
-              <Compass />
+              <Airfield />
               Home
             </button>
             <button
               aria-current={tab === 'Following' ? 'page' : undefined}
               onClick={() => navigate('/following')}
             >
-              <Bookmark />
+              <Sweep />
               Following{!!saved && <span className="count">{saved}</span>}
             </button>
             <button
               aria-current={tab === 'Inbox' ? 'page' : undefined}
               onClick={() => navigate('/inbox')}
             >
-              <Bell />
+              <InboxTray />
               Inbox{!!unread && <span className="count mint">{unread}</span>}
             </button>
           </nav>
           <div className="row navEnd">
             <Finder open={() => open()} />
             <button onClick={() => show('help')} aria-label="How Layover works" className="icon">
-              <CircleHelp size={20} />
+              <HelpIcon size={20} />
             </button>
           </div>
         </div>
@@ -256,7 +266,7 @@ export function App() {
             />
           ) : CHECK_ID.test(quick) ? (
             <CheckView
-              key={quick}
+              key={isExample(quick) ? 'recorded' : quick}
               id={quick}
               tracking={data?.tracking}
               refresh={desk.refresh}
@@ -310,7 +320,9 @@ export function App() {
       </main>
       <footer className="wrap row between">
         <div className="row">
-          <span className="footmark">Layover</span>
+          <a className="footmark" href="/" aria-label="Back to Layover home">
+            <Logo />
+          </a>
           <span>Solana · UTC</span>
         </div>
         <div className="row sources">

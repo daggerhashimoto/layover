@@ -72,11 +72,14 @@ test('one paste extracts just the address from a private message and skips marke
   await home(page)
   await input(page).evaluate(
     (target, text) => {
-      const data = new DataTransfer()
-      data.setData('text/plain', text)
-      target.dispatchEvent(
-        new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }),
-      )
+      const paste = new ClipboardEvent('paste', {
+        clipboardData: new DataTransfer(),
+        bubbles: true,
+        cancelable: true,
+      })
+      // Firefox creates a separate DataTransfer for a synthetic paste.
+      paste.clipboardData!.setData('text/plain', text)
+      target.dispatchEvent(paste)
     },
     'private-feed-1937 ' + token + '?partner=private-link',
   )

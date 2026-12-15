@@ -137,6 +137,7 @@ export class Repository implements Store {
       reason: t.issue ?? undefined,
       retryAt: t.issue ? t.due : null,
       symbol: seed?.pool.symbol,
+      mint: seed?.pool.mint,
       at: seed?.at,
       sample: seed?.sample,
     }
@@ -242,6 +243,7 @@ export class Repository implements Store {
         {
           id: m.id,
           symbol: m.pool.symbol,
+          mint: m.pool.mint,
           quote: m.pool.quote,
           venue: m.pool.venue,
           at: m.at,

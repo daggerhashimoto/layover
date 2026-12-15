@@ -1,4 +1,4 @@
-import { ChevronDown, ArrowUpRight } from 'lucide-react'
+import { ChevronDown, ArrowUpRight, Passport } from './Icons'
 import type { Check, Summary } from '../src/shared/check'
 import { clock, date, money, poolLink, price } from './lib'
 import { Attribution, ID } from './pieces'
@@ -38,7 +38,9 @@ export function BuyerDetails({
       {!!rows.length && (
         <>
           <div className="row between proofTitle">
-            <h2>Buyer balances</h2>
+            <h2>
+              <Passport /> Buyer balances
+            </h2>
             <span>Amounts in {pool.symbol}</span>
           </div>
           <p>

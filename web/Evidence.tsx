@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, ChevronDown, ChevronRight, ExternalLink, Search } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, ChevronRight, ExternalLink, Search } from './Icons'
 import type { Move, Account } from '../src/shared/types'
 import { duration, short } from '../src/shared/types'
 import { lastStep } from '../src/shared/analysis'

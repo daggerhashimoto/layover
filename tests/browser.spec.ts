@@ -23,19 +23,25 @@ test('shared replay opens at the advertised checkpoint with its own preview', as
     'summary_large_image',
   )
   const image = await page.locator('meta[property="og:image"]').getAttribute('content')
-  const url = new URL(image!)
-  expect(url.origin).toBe('https://layover.watch')
-  const preview = await page.request.get(url.pathname)
+  expect(image).toBe('https://layover.watch/art/layover-night-flight.png')
+  if (!process.env.LIVE) return
+  const preview = await page.request.get(image!)
   expect(preview.headers()['content-type']).toContain('image/png')
   const { width, height } = PNG.sync.read(await preview.body())
   expect([width, height]).toEqual([1600, 900])
 })
-test('both videos support the Safari probe, skips, suffixes, and invalid seeks', async ({ request }) => {
+test('hosted videos support the Safari probe, skips, suffixes, and invalid seeks', async ({
+  request,
+}) => {
+  test.skip(!process.env.LIVE, 'Set LIVE=1 to check hosted playback')
   for (const name of ['layover-demo.mp4', 'layover-tour.mp4']) {
-    const video = await readFile(new URL('../web/public/' + name, import.meta.url))
+    const url = 'https://layover.watch/' + name
+    const response = await request.get(url)
+    expect(response.status()).toBe(200)
+    expect(response.headers()['content-type']).toContain('video/mp4')
+    const video = await response.body()
     const size = video.length
-    const fetchRange = (range: string) =>
-      request.get('/' + name, { headers: { Range: 'bytes=' + range } })
+    const fetchRange = (range: string) => request.get(url, { headers: { Range: 'bytes=' + range } })
     for (const [range, start, end] of [
       ['0-1', 0, 1],
       ['65525-65560', 65525, 65560],
@@ -179,13 +185,13 @@ test('small screens, chart navigation, and keyboard access', async ({ page }) =>
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'How Layover works' }).click()
   await expect(page.locator('dialog')).toContainText('Choose the moment')
-  await expect(page.getByRole('link', { name: /Watch a buyer check/ })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: /Watch a buyer check/ })).toHaveJSProperty(
     'href',
-    '/layover-tour.mp4',
+    'https://layover.watch/layover-tour.mp4',
   )
-  await expect(page.getByRole('link', { name: /Watch the demo.*2m 39s/ })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: /Watch the demo.*2m 39s/ })).toHaveJSProperty(
     'href',
-    '/layover-demo.mp4',
+    'https://layover.watch/layover-demo.mp4',
   )
 })
 test('a live market produces an actual followable receipt', async ({ page }) => {

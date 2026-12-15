@@ -18,6 +18,14 @@ When configuring a dedicated Solana provider, enable finalized parsed transactio
 
 Both `layover.watch` and `www.layover.watch` are custom domains on the `layover-solana` Worker. Page visits to `www` redirect to the apex with the path and query intact. The original Workers URL stays available for older QR codes. The Worker uses the existing Desk binding on each host. Private follows use a host-specific browser cookie.
 
+The Help links and sharing preview use files hosted on `layover.watch`. Development and tests run from a clean checkout. For production, keep the site's existing files in the ignored paths under `web/public/`. Before deploying from a new checkout, restore them from the running site or your local copies.
+
+```sh
+for file in layover-tour.mp4 layover-demo.mp4 layover-tour.vtt layover-demo.vtt art/layover-night-flight.png; do
+  curl --fail --show-error --silent "https://layover.watch/$file" --output "web/public/$file" || exit 1
+done
+```
+
 ## Deploy a separate Worker
 
 1. Install dependencies, run `npm run check`, and sign in with `npx wrangler login` if needed.

@@ -614,7 +614,12 @@ export function Help({ close, clear }: { close: () => void; clear: () => void })
   const [confirm, show] = useState(false)
   return (
     <Modal title="How Layover works" close={close}>
-      <a className="tourLink" href="/layover-tour.mp4" target="_blank" rel="noreferrer">
+      <a
+        className="tourLink"
+        href="https://layover.watch/layover-tour.mp4"
+        target="_blank"
+        rel="noreferrer"
+      >
         <Play size={21} />
         <span>
           Watch a buyer check<small>43 seconds · Captioned</small>
@@ -663,7 +668,12 @@ export function Help({ close, clear }: { close: () => void; clear: () => void })
           </div>
         </div>
       </div>
-      <a className="text fullReplayLink" href="/layover-demo.mp4" target="_blank" rel="noreferrer">
+      <a
+        className="text fullReplayLink"
+        href="https://layover.watch/layover-demo.mp4"
+        target="_blank"
+        rel="noreferrer"
+      >
         Watch the demo · Buyer check to replay · 2m 39s <ExternalLink size={15} />
       </a>
       <p className="helper">

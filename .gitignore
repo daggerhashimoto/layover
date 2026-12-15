@@ -9,3 +9,12 @@ test-results
 playwright-report
 *.log
 *.local
+*.zip
+*.mp4
+*.mov
+*.vtt
+*.srt
+/docs/*.png
+/web/public/art/layover-night-flight.png
+/twitter-brandkit/
+/founder-demo/
